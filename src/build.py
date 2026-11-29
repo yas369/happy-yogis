@@ -901,8 +901,8 @@ def nav(home=False, words=None, links_data=None, trial_msg=None,
 
 
 def welcome_popup():
-    """Modern online-class invitation, shared by the English and Tamil pages."""
-    return f"""
+    """.replace("__ONLINE_CLASSES_WA__", wa("Hello Happy Yogis! I would like to join your online yoga classes. Please share the available batches."))Modern online-class invitation, shared by the English and Tamil pages."""
+    return """
     <div id="hy-welcome-popup" class="hy-welcome" aria-hidden="true">
         <div class="hy-welcome__stage">
             <div class="hy-welcome__confetti" aria-hidden="true"></div>
@@ -928,7 +928,7 @@ def welcome_popup():
                 <p id="hy-welcome-copy">Let's make some <strong>happy moves!</strong><br><br>
                     You're invited to join our online yoga classes. Move, breathe and feel good
                     with our happy yoga community — wherever you are.</p>
-                <a id="hy-welcome-cta" href="{wa('Hello Happy Yogis! I would like to join your online yoga classes. Please share the available batches.')}"
+                <a id="hy-welcome-cta" href="__ONLINE_CLASSES_WA__"
                    target="_blank" rel="noopener" class="hy-welcome__cta">Join our online classes <span aria-hidden="true">→</span></a>
                 <button id="hy-welcome-later" class="hy-welcome__later" type="button">Maybe later</button>
             </section>
@@ -1078,8 +1078,13 @@ SCRIPT = """    <script>
                 if (!AudioContextClass) return;
                 try {
                     audioContext = audioContext || new AudioContextClass();
-                    if (audioContext.state === 'suspended') audioContext.resume();
-                    soundUnlocked = audioContext.state === 'running';
+                    if (audioContext.state === 'suspended') {
+                        audioContext.resume().then(function () {
+                            soundUnlocked = audioContext.state === 'running';
+                        }).catch(function () {});
+                    } else {
+                        soundUnlocked = audioContext.state === 'running';
+                    }
                 } catch (e) {}
             }
             ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (name) {
