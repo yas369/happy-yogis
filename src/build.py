@@ -958,12 +958,101 @@ def footer():
             {icon('message-circle', 'w-5 h-5')}<span class="hidden sm:inline">WhatsApp</span>
         </a>
     </aside>
+
+    <div id="stay-popup" class="fixed inset-0 z-[70] hidden items-center justify-center bg-ink/45 backdrop-blur-sm px-4 py-6"
+         role="dialog" aria-modal="true" aria-labelledby="stay-popup-title"
+         aria-describedby="stay-popup-copy" aria-hidden="true">
+        <div class="relative w-full max-w-md rounded-2xl border border-line bg-paper p-6 sm:p-8 shadow-2xl">
+            <button id="stay-popup-close" type="button"
+                    class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-sand hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+                    aria-label="Close message">
+                <span aria-hidden="true" class="text-2xl leading-none">&times;</span>
+            </button>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-blue">Happy Yogis Yoga Centre</p>
+            <h2 id="stay-popup-title" class="display mt-3 pr-8 text-d2 text-ink">Thinking about starting yoga?</h2>
+            <p id="stay-popup-copy" class="mt-3 text-[15px] leading-relaxed text-ink/80">
+                Come and experience a friendly class at Happy Yogis. Ask us about our 2-day trial, class timings and online sessions.
+            </p>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a id="stay-popup-cta"
+                   href="{wa('Hello Happy Yogis! I would like to know about the 2-day trial, class timings and online yoga sessions.')}"
+                   target="_blank" rel="noopener"
+                   class="inline-flex flex-1 items-center justify-center rounded-lg bg-ink px-5 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue">
+                    Ask about the 2-day trial
+                </a>
+                <button id="stay-popup-later" type="button"
+                        class="inline-flex items-center justify-center rounded-lg border border-line px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue">
+                    Maybe later
+                </button>
+            </div>
+        </div>
+    </div>
 """
 
 
 SCRIPT = """    <script>
     (function () {
         'use strict';
+
+        /* Show once per tab after 30 seconds of foreground browsing. */
+        (function () {
+            var popup = document.getElementById('stay-popup');
+            if (!popup || document.documentElement.lang !== 'en') return;
+            var close = document.getElementById('stay-popup-close');
+            var later = document.getElementById('stay-popup-later');
+            var cta = document.getElementById('stay-popup-cta');
+            var key = 'happyYogisStayPopupShown';
+            var elapsed = 0, last = Date.now(), opened = false, previousFocus;
+            try { if (sessionStorage.getItem(key) === '1') return; } catch (e) {}
+
+            function dismiss() {
+                if (!opened) return;
+                opened = false;
+                popup.classList.add('hidden');
+                popup.classList.remove('flex');
+                popup.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('overflow-hidden');
+                if (previousFocus && previousFocus.focus) previousFocus.focus();
+            }
+            function show() {
+                opened = true;
+                previousFocus = document.activeElement;
+                try { sessionStorage.setItem(key, '1'); } catch (e) {}
+                popup.classList.remove('hidden');
+                popup.classList.add('flex');
+                popup.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('overflow-hidden');
+                close.focus();
+            }
+            close.addEventListener('click', dismiss);
+            later.addEventListener('click', dismiss);
+            popup.addEventListener('click', function (e) {
+                if (e.target === popup) dismiss();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (!opened) return;
+                if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
+                if (e.key === 'Tab') {
+                    var controls = [close, cta, later];
+                    if (e.shiftKey && document.activeElement === controls[0]) {
+                        e.preventDefault(); controls[2].focus();
+                    } else if (!e.shiftKey && document.activeElement === controls[2]) {
+                        e.preventDefault(); controls[0].focus();
+                    }
+                }
+            });
+            var timer = window.setInterval(function () {
+                var now = Date.now();
+                if (!document.hidden) elapsed += Math.min(Math.max(now - last, 0), 1000);
+                last = now;
+                if (elapsed >= 30000) {
+                    window.clearInterval(timer);
+                    show();
+                }
+            }, 250);
+            document.addEventListener('visibilitychange', function () { last = Date.now(); });
+        })();
+
         var navbar = document.getElementById('navbar');
         var ticking = false;
         window.addEventListener('scroll', function () {
