@@ -986,85 +986,113 @@
             var close = document.getElementById('hy-welcome-close');
             var later = document.getElementById('hy-welcome-later');
             var cta = document.getElementById('hy-welcome-cta');
-            var shownKey = 'happyYogisWelcomePopupShown';
-            var soundKey = 'happyYogisWelcomeSoundPlayed';
+            /* Versioned keys reset stale "already shown/played" flags from earlier builds. */
+            var shownKey = 'happyYogisWelcomePopupShownV2';
+            var soundKey = 'happyYogisWelcomeSoundPlayedV2';
             var elapsed = 0, last = Date.now(), opened = false, previousFocus = null;
-            var audioContext = null, audioUnlockPromise = null, cleanupTimer = null;
+            var audioContext = null, soundPending = false, soundStarted = false, cleanupTimer = null;
             try { if (sessionStorage.getItem(shownKey) === '1') return; } catch (e) {}
 
-            /* Resume on every real gesture, not just the first one. On mobile,
-               the first resume() can finish asynchronously after the scroll
-               threshold has already opened the popup. */
-            function unlockAudio() {
-                var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) return Promise.resolve(false);
+            function playFirecrackerBurst() {
+                if (!soundPending || soundStarted || !audioContext || audioContext.state !== 'running') return;
                 try {
-                    audioContext = audioContext || new AudioContextClass();
-                    if (audioContext.state === 'running') return Promise.resolve(true);
-                    if (!audioUnlockPromise) {
-                        audioUnlockPromise = audioContext.resume().then(function () {
-                            return audioContext.state === 'running';
-                        }).catch(function () {
-                            audioUnlockPromise = null;
-                            return false;
-                        });
-                    }
-                    return audioUnlockPromise;
+                    var now = audioContext.currentTime;
+                    var master = audioContext.createGain();
+                    var compressor = audioContext.createDynamicsCompressor();
+                    master.gain.setValueAtTime(0.95, now);
+                    compressor.threshold.setValueAtTime(-14, now);
+                    compressor.knee.setValueAtTime(8, now);
+                    compressor.ratio.setValueAtTime(5, now);
+                    compressor.attack.setValueAtTime(0.003, now);
+                    compressor.release.setValueAtTime(0.22, now);
+                    master.connect(compressor);
+                    compressor.connect(audioContext.destination);
+
+                    /* Three loud, broadband firecracker cracks with a short sizzling tail. */
+                    [0, 0.16, 0.34].forEach(function (offset, index) {
+                        var duration = 0.62;
+                        var length = Math.floor(audioContext.sampleRate * duration);
+                        var buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+                        var samples = buffer.getChannelData(0);
+                        for (var i = 0; i < length; i++) {
+                            var t = i / audioContext.sampleRate;
+                            var attack = Math.min(1, t / 0.003);
+                            var decay = Math.exp(-t * (index === 0 ? 8 : 10));
+                            samples[i] = (Math.random() * 2 - 1) * attack * decay;
+                        }
+                        var source = audioContext.createBufferSource();
+                        source.buffer = buffer;
+                        var filter = audioContext.createBiquadFilter();
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(8500, now + offset);
+                        var gain = audioContext.createGain();
+                        gain.gain.setValueAtTime(0.0001, now + offset);
+                        gain.gain.exponentialRampToValueAtTime(index === 0 ? 0.95 : 0.78, now + offset + 0.004);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + duration);
+                        source.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(master);
+                        source.start(now + offset);
+                        source.stop(now + offset + duration);
+                    });
+
+                    /* Low thump underneath the first crack for a fuller firework pop. */
+                    var boom = audioContext.createOscillator();
+                    var boomGain = audioContext.createGain();
+                    boom.type = 'sine';
+                    boom.frequency.setValueAtTime(105, now);
+                    boom.frequency.exponentialRampToValueAtTime(38, now + 0.24);
+                    boomGain.gain.setValueAtTime(0.0001, now);
+                    boomGain.gain.exponentialRampToValueAtTime(0.48, now + 0.008);
+                    boomGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+                    boom.connect(boomGain);
+                    boomGain.connect(master);
+                    boom.start(now);
+                    boom.stop(now + 0.26);
+
+                    soundStarted = true;
+                    soundPending = false;
+                    try { sessionStorage.setItem(soundKey, '1'); } catch (e) {}
                 } catch (e) {
-                    audioUnlockPromise = null;
-                    return Promise.resolve(false);
+                    /* Keep it pending so a later gesture can retry if audio setup failed. */
+                    soundStarted = false;
                 }
             }
-            ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (name) {
-                document.addEventListener(name, function () { unlockAudio(); }, { passive: true });
+
+            /* Call resume() synchronously inside each real user gesture.
+               Do not cache a rejected/suspended promise: mobile browsers can
+               reject the first attempt and allow a later touch to unlock audio. */
+            function unlockAudio() {
+                var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                try {
+                    audioContext = audioContext || new AudioContextClass();
+                    if (audioContext.state === 'running') {
+                        playFirecrackerBurst();
+                        return;
+                    }
+                    var resumeResult = audioContext.resume();
+                    if (resumeResult && typeof resumeResult.then === 'function') {
+                        resumeResult.then(function () {
+                            if (audioContext && audioContext.state === 'running') playFirecrackerBurst();
+                        }).catch(function () {});
+                    } else if (audioContext.state === 'running') {
+                        playFirecrackerBurst();
+                    }
+                } catch (e) {}
+            }
+
+            /* Pointer/touch starts cover mobile; click covers browsers with stricter activation rules. */
+            ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'wheel', 'click'].forEach(function (name) {
+                document.addEventListener(name, unlockAudio, { passive: true, capture: true });
             });
 
             function fireworksSound() {
                 var alreadyPlayed = false;
                 try { alreadyPlayed = sessionStorage.getItem(soundKey) === '1'; } catch (e) {}
                 if (alreadyPlayed) return;
-
-                /* Wait for the browser to finish resuming Web Audio before
-                   scheduling the firecracker burst; otherwise the first sound
-                   can be silently dropped on mobile browsers. */
-                unlockAudio().then(function (ready) {
-                    if (!ready || !audioContext || audioContext.state !== 'running') return;
-                    try {
-                        var now = audioContext.currentTime;
-                        var buffer = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate * .48), audioContext.sampleRate);
-                        var data = buffer.getChannelData(0);
-                        for (var i = 0; i < data.length; i++) {
-                            var decay = Math.pow(1 - i / data.length, 2.8);
-                            data[i] = (Math.random() * 2 - 1) * decay;
-                        }
-                        /* A bright, sharp noise crack with a short sizzling tail. */
-                        [0, .13, .29].forEach(function (offset, index) {
-                            var source = audioContext.createBufferSource();
-                            source.buffer = buffer;
-                            var filter = audioContext.createBiquadFilter();
-                            filter.type = 'highpass';
-                            filter.frequency.setValueAtTime(index === 0 ? 900 : 1300, now + offset);
-                            var gain = audioContext.createGain();
-                            gain.gain.setValueAtTime(.0001, now + offset);
-                            gain.gain.exponentialRampToValueAtTime(index === 0 ? .34 : .22, now + offset + .006);
-                            gain.gain.exponentialRampToValueAtTime(.0001, now + offset + .46);
-                            source.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
-                            source.start(now + offset); source.stop(now + offset + .48);
-                        });
-                        /* A brief low thump gives the crack its firework-launch body. */
-                        var osc = audioContext.createOscillator();
-                        var thump = audioContext.createGain();
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(115, now);
-                        osc.frequency.exponentialRampToValueAtTime(48, now + .18);
-                        thump.gain.setValueAtTime(.0001, now);
-                        thump.gain.exponentialRampToValueAtTime(.18, now + .008);
-                        thump.gain.exponentialRampToValueAtTime(.0001, now + .2);
-                        osc.connect(thump); thump.connect(audioContext.destination);
-                        osc.start(now); osc.stop(now + .21);
-                        try { sessionStorage.setItem(soundKey, '1'); } catch (e) {}
-                    } catch (e) {}
-                });
+                soundPending = true;
+                unlockAudio();
             }
 
             function launchConfetti() {
