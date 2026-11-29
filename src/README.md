@@ -46,6 +46,12 @@ out of the stylesheet as class names, and each build would drift from the last.
 | `make_portrait.py` | Teacher portraits: `<source> <stem>` → 4:5 at 720/560/300 |
 | `tw.config.js` | Colour tokens, the display/body faces and the type scale |
 
+The shared shell also owns the animated online-class welcome popup. It is added to
+English and Tamil content pages, appears once per browser tab session after
+30 seconds of foreground browsing, and clears its confetti after three seconds.
+The privacy policy and terms pages deliberately omit it. The standalone Hatha
+yoga article includes the same popup markup and behaviour.
+
 Design changes usually belong in **two** places: the colour tokens and type
 scale in `tw.config.js`, and the hand-written CSS at the top of `build.py`.
 The `:root` block there mirrors the Tailwind tokens and is read by the
