@@ -901,7 +901,7 @@ def nav(home=False, words=None, links_data=None, trial_msg=None,
 
 
 def welcome_popup():
-    """.replace("__ONLINE_CLASSES_WA__", wa("Hello Happy Yogis! I would like to join your online yoga classes. Please share the available batches."))Modern online-class invitation, shared by the English and Tamil pages."""
+    """Modern online-class invitation, shared by the English and Tamil pages."""
     return """
     <div id="hy-welcome-popup" class="hy-welcome" aria-hidden="true">
         <div class="hy-welcome__stage">
@@ -986,7 +986,7 @@ def welcome_popup():
       @media(prefers-reduced-motion:reduce){.hy-welcome,.hy-welcome *{animation:none!important;transition:none!important}
         .hy-welcome.is-visible .hy-welcome__card{opacity:1;transform:none}}
     </style>
-    """
+    """.replace("__ONLINE_CLASSES_WA__", wa("Hello Happy Yogis! I would like to join your online yoga classes. Please share the available batches."))
 
 def footer(include_popup=True):
     return f"""    <footer class="bg-ink text-white/65 mt-px">
