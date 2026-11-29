@@ -529,5 +529,128 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
      "related": ("online-yoga-classes-near-me-how-to-choose.html",
                  "Online yoga classes near me: how to choose",
                  "Live or recorded, and what to check.")},
+
+    # ------------------------------------------------------------------ 11
+    {**base,
+     "date": "2026-11-29", "date_text": "29 November 2026", "photo": "ima10",
+     "slug": "yoga-for-women-over-40.html",
+     "title": "Yoga for women over 40: how to start gently",
+     "standfirst": ("A practical guide to beginning or returning to yoga after 40: "
+                    "how to choose a pace, build a routine and practise safely."),
+     "meta": ("Yoga for women over 40: a beginner-friendly guide to starting gently, "
+              "choosing a class, adapting movements and building a steady routine."),
+     "short": [
+        "You do not need to be flexible or fit before your first class.",
+        "Start at a comfortable pace and build consistency gradually.",
+        "Tell your teacher about injuries or health conditions before class.",
+     ],
+     "body": [
+      ("Start with the body you have today",
+       para("There is no age at which you are supposed to become flexible before "
+            "you begin yoga. If you are returning after a break, start with "
+            "comfortable movements, use support when you need it and leave "
+            "enough room to breathe normally. A pose is not a test of how far "
+            "you can stretch; it is a way to practise attention and controlled movement.")
+       + photo("ima10", "Women practising a gentle movement sequence at Happy Yogis.")),
+      ("Build a routine you can keep",
+       para("A short, repeatable routine is more useful than an ambitious plan "
+            "that lasts a week. Choose class times that fit your work, family "
+            "and travel commitments. Consistency matters more than trying to "
+            "make every session intense. Yoga can contribute to regular physical "
+            "activity, but it does not replace other movement or medical care.")
+       + para("The " + cite("who_pa", "World Health Organization's physical activity guidance")
+              + " is a useful reminder that adults benefit from regular movement "
+              "across the week. Choose activities and intensity that suit your "
+              "current ability.")),
+      ("Choose a class that adapts to you",
+       para("Look for a teacher who explains alternatives, notices when a "
+            "movement is uncomfortable and does not push students into deeper "
+            "stretches. Tell the teacher about joint pain, a recent operation, "
+            "pregnancy, blood-pressure concerns or any other relevant condition "
+            "before you begin. Ask your doctor whether particular movements "
+            "need to be avoided.")
+       + para("The " + cite("nccih_safe", "NCCIH's yoga safety guidance")
+              + " recommends learning with an appropriately trained instructor "
+              "and adapting practice to individual needs.")),
+      ("What yoga can and cannot promise",
+       para("Yoga is a form of movement and a mind-body practice. Some research "
+            "suggests it may help with stress, sleep and certain kinds of pain, "
+            "but results vary. It is not a treatment for menopause, PCOD, thyroid "
+            "conditions or any other medical diagnosis, and it should not replace "
+            "care prescribed by your clinician. Be cautious of anyone promising "
+            "a cure or a guaranteed result.")
+       + para("For a balanced overview, read "
+              + a("yoga-for-good-health.html", "what the evidence says about yoga and health")
+              + ".")),
+      ("Find a class and a time that works",
+       para("At Happy Yogis, women can join the ladies-only 10:00&ndash;11:00 am "
+            "batch at SSM Nagar or the mixed morning and evening batches. The "
+            "Park 63 centre has an early-morning batch, and online sessions are "
+            "also available. See " + a("yoga-classes-near-me-for-women-chennai.html",
+            "the guide to women's yoga classes") + " and "
+            + a("yoga-classes-perungalathur.html", "centre details") + ".")
+       + para("If you are new to yoga, read " + FIRST + " and ask about the "
+              "2-day trial before choosing a regular batch.")),
+     ],
+     "related": ("yoga-classes-near-me-for-women-chennai.html",
+                 "Yoga classes near me for women in Chennai",
+                 "See the ladies-only batch, mixed sessions and available timings.")},
+
+    # ------------------------------------------------------------------ 12
+    {**base,
+     "date": "2026-11-29", "date_text": "29 November 2026", "photo": "ima8",
+     "slug": "kids-yoga-parent-guide.html",
+     "title": "Kids yoga: a parent's guide to starting safely",
+     "standfirst": ("How to make children's yoga playful, choose simple movements, "
+                    "build a short routine and know when to ask a teacher for help."),
+     "meta": ("A parent's guide to kids yoga: keep practice playful, choose simple "
+              "movements, build a short routine and put children's safety first."),
+     "short": [
+        "Keep sessions playful, brief and free from pressure.",
+        "Practise with your child and use simple, comfortable movements.",
+        "Avoid advanced poses at home and stop if anything hurts.",
+     ],
+     "body": [
+      ("Make it playful, not a performance",
+       para("Children do not need a perfect pose or a long routine. Start with "
+            "a few minutes of simple movement, breathing and rest. Let your "
+            "child choose a comfortable range of movement, take breaks and "
+            "stop when they lose interest. Avoid comparing one child with "
+            "another or treating flexibility as a goal.")
+       + photo("ima8", "Children practising yoga together at Happy Yogis.")),
+      ("Practise alongside your child",
+       para("A parent or responsible adult should stay nearby and join in "
+            "where possible. Use a clear, non-slip space and a mat or firm "
+            "surface. Demonstrate slowly, give simple instructions and allow "
+            "your child to rest whenever they want. Keep the atmosphere calm "
+            "and encouraging rather than correcting every small movement.")),
+      ("Choose simple movements first",
+       para("Begin with easy shapes such as a comfortable seated position, "
+            "gentle cat-cow movement, butterfly legs or a supported tree pose. "
+            "Keep the movement pain-free and do not press a child deeper into "
+            "a stretch. Our separate guide to " + a("children-yoga-poses-at-home.html",
+            "six simple yoga poses for children") + " explains a few options "
+            "to try with an adult beside them.")),
+      ("Know what to leave out",
+       para("Do not teach headstands, shoulder stands, deep backbends or "
+            "weight-bearing movements on the neck at home. Avoid pulling, "
+            "pushing or forcing a pose. If your child has an injury, pain or a "
+            "health condition, check with a healthcare professional before "
+            "starting. The " + cite("nccih_safe", "NCCIH's guidance on yoga safety")
+            + " explains why suitable instruction and adapting practice matter.")),
+      ("When a guided class may help",
+       para("A teacher can demonstrate movements, offer easier alternatives "
+            "and help a child learn the basics in a structured setting. At "
+            "Happy Yogis, children practise in the regular batches alongside "
+            "a parent; we do not advertise a separate children-only batch. "
+            "Read " + a("yoga-classes-for-children-perungalathur.html",
+            "how children's participation works at our centre") + " before "
+            "you enquire. The 2-day trial is a chance for a parent and child "
+            "to see whether the class feels comfortable.")),
+     ],
+     "related": ("children-yoga-poses-at-home.html",
+                 "Kids yoga: six easy poses to try at home",
+                 "A parent-led introduction to simple, comfortable movements.")},
+
     ]
     return posts
