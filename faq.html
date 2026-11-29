@@ -1302,6 +1302,7 @@
                     with our happy yoga community — wherever you are.</p>
                 <a id="hy-welcome-cta" href="https://wa.me/919994247450?text=Hello%20Happy%20Yogis%21%20I%20would%20like%20to%20join%20your%20online%20yoga%20classes.%20Please%20share%20the%20available%20batches."
                    target="_blank" rel="noopener" class="hy-welcome__cta">Join our online classes <span aria-hidden="true">→</span></a>
+                <button id="hy-welcome-sound" class="hy-welcome__sound" type="button" hidden>Tap to play celebration sound</button>
                 <button id="hy-welcome-later" class="hy-welcome__later" type="button">Maybe later</button>
             </section>
         </div>
@@ -1335,6 +1336,9 @@
         background:linear-gradient(100deg,#7955f6,#ff5278 58%,#ff9b38);color:#fff;text-decoration:none;
         font-size:14px;font-weight:800;box-shadow:0 9px 24px rgba(121,85,246,.2);transition:transform .2s ease,filter .2s ease}
       .hy-welcome__cta:hover{transform:translateY(-2px);filter:saturate(1.12)}
+      .hy-welcome__sound{display:block;margin:9px auto 0;padding:9px 15px;border:1px solid #b9a7ff;border-radius:999px;
+        background:#fff;color:#5432b8;font-size:12px;font-weight:750;cursor:pointer}
+      .hy-welcome__sound[hidden]{display:none}
       .hy-welcome__later{position:relative;margin:10px auto 0;padding:9px 15px;border:0;background:transparent;
         color:#817995;font-size:12px;font-weight:650;cursor:pointer}
       .hy-welcome__popper{position:absolute;z-index:4;top:0;width:76px;height:76px;opacity:0;pointer-events:none}
@@ -1374,6 +1378,7 @@
             var close = document.getElementById('hy-welcome-close');
             var later = document.getElementById('hy-welcome-later');
             var cta = document.getElementById('hy-welcome-cta');
+            var soundFallback = document.getElementById('hy-welcome-sound');
             /* Versioned keys reset stale "already shown/played" flags from earlier builds. */
             var shownKey = 'happyYogisWelcomePopupShownV2';
             var soundKey = 'happyYogisWelcomeSoundPlayedV2';
@@ -1440,6 +1445,7 @@
 
                     soundStarted = true;
                     soundPending = false;
+                    if (soundFallback) soundFallback.hidden = true;
                     try { sessionStorage.setItem(soundKey, '1'); } catch (e) {}
                 } catch (e) {
                     /* Keep it pending so a later gesture can retry if audio setup failed. */
@@ -1524,7 +1530,13 @@
                 /* Sound is attempted only after a real visitor gesture and only once per session. */
                 var alreadyPlayed = false;
                 try { alreadyPlayed = sessionStorage.getItem(soundKey) === '1'; } catch (e) {}
-                if (!alreadyPlayed) fireworksSound();
+                if (!alreadyPlayed) {
+                    fireworksSound();
+                    /* If autoplay is blocked, expose a one-tap fallback. */
+                    window.setTimeout(function () {
+                        if (soundPending && !soundStarted && soundFallback) soundFallback.hidden = false;
+                    }, 750);
+                }
                 window.setTimeout(function () { popup.classList.add('is-popping'); }, 30);
                 window.setTimeout(function () {
                     popup.classList.add('is-card-in');
