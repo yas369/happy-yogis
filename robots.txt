@@ -4,8 +4,8 @@
 User-agent: *
 Allow: /
 
-# Nothing on this site is private or paginated, so the whole site is
-# crawlable. Keep this file permissive - a stray Disallow here is the
-# single fastest way to remove the site from Google.
+# The public website is crawlable. The personal food-tracker app is
+# intentionally excluded from search crawling; this is not a security control.
+Disallow: /food-tracker/
 
 Sitemap: https://happyyogis.in/sitemap.xml
