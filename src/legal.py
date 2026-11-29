@@ -205,7 +205,7 @@ for slug, cfg in PAGES.items():
 
     </main>
 
-{footer()}
+{footer(include_popup=False)}
 {SCRIPT}"""
 
     open(path, "w").write(h + body)
