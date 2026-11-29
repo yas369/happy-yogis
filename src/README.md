@@ -16,6 +16,8 @@ npm run build        # regenerates every page into the repo root
 npm run check        # validate: links, canonicals, schema, sitemap, dates
 ```
 
+GitHub Actions also runs these build and validation steps automatically on pushes to `main`, then commits regenerated pages and the sitemap back to the branch.
+
 `npm run build` runs two passes, which is the one non-obvious thing about it.
 Tailwind needs the markup to know which classes to keep, and the markup needs
 the compiled CSS to inline. So `buildall.py`:
