@@ -89,6 +89,7 @@ def footer():
             </div>
         </div>
     </footer>
+{B.welcome_popup()}
 """
 
 
