@@ -48,7 +48,7 @@ out of the stylesheet as class names, and each build would drift from the last.
 
 The shared shell also owns the animated online-class welcome popup. It is added to
 English and Tamil content pages, appears once per browser tab session after
-30 seconds of foreground browsing, and clears its confetti after three seconds.
+the visitor scrolls through 35% of the page, and clears its confetti after three seconds.
 The privacy policy and terms pages deliberately omit it. The standalone Hatha
 yoga article includes the same popup markup and behaviour.
 
