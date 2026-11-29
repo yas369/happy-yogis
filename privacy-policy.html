@@ -958,9 +958,166 @@
         </a>
     </aside>
 
+    
+
     <script>
     (function () {
         'use strict';
+
+        /* Online-class celebration: once per session after 35% page scroll depth. */
+        (function () {
+            var popup = document.getElementById('hy-welcome-popup');
+            if (!popup) return;
+            var stage = popup.querySelector('.hy-welcome__stage');
+            var confetti = popup.querySelector('.hy-welcome__confetti');
+            var card = popup.querySelector('.hy-welcome__card');
+            var close = document.getElementById('hy-welcome-close');
+            var later = document.getElementById('hy-welcome-later');
+            var cta = document.getElementById('hy-welcome-cta');
+            var shownKey = 'happyYogisWelcomePopupShown';
+            var soundKey = 'happyYogisWelcomeSoundPlayed';
+            var elapsed = 0, last = Date.now(), opened = false, previousFocus = null;
+            var audioContext = null, soundUnlocked = false, cleanupTimer = null;
+            try { if (sessionStorage.getItem(shownKey) === '1') return; } catch (e) {}
+
+            function unlockAudio() {
+                if (soundUnlocked) return;
+                var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                try {
+                    audioContext = audioContext || new AudioContextClass();
+                    if (audioContext.state === 'suspended') {
+                        audioContext.resume().then(function () {
+                            soundUnlocked = audioContext.state === 'running';
+                        }).catch(function () {});
+                    } else {
+                        soundUnlocked = audioContext.state === 'running';
+                    }
+                } catch (e) {}
+            }
+            ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (name) {
+                document.addEventListener(name, unlockAudio, { once: true, passive: true });
+            });
+
+            function fireworksSound() {
+                if (!soundUnlocked || !audioContext || audioContext.state !== 'running') return;
+                try {
+                    var now = audioContext.currentTime;
+                    var buffer = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate * .22), audioContext.sampleRate);
+                    var data = buffer.getChannelData(0);
+                    for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2);
+                    var source = audioContext.createBufferSource();
+                    source.buffer = buffer;
+                    var filter = audioContext.createBiquadFilter();
+                    filter.type = 'lowpass'; filter.frequency.setValueAtTime(1900, now);
+                    var popGain = audioContext.createGain();
+                    popGain.gain.setValueAtTime(.0001, now);
+                    popGain.gain.exponentialRampToValueAtTime(.2, now + .012);
+                    popGain.gain.exponentialRampToValueAtTime(.0001, now + .22);
+                    source.connect(filter); filter.connect(popGain); popGain.connect(audioContext.destination);
+                    source.start(now); source.stop(now + .23);
+                    [880, 1174.66, 1567.98, 1318.51].forEach(function (frequency, index) {
+                        var oscillator = audioContext.createOscillator();
+                        var gain = audioContext.createGain();
+                        var startAt = now + .08 + index * .105;
+                        oscillator.type = 'sine';
+                        oscillator.frequency.setValueAtTime(frequency, startAt);
+                        gain.gain.setValueAtTime(.0001, startAt);
+                        gain.gain.exponentialRampToValueAtTime(.05, startAt + .025);
+                        gain.gain.exponentialRampToValueAtTime(.0001, startAt + .48);
+                        oscillator.connect(gain); gain.connect(audioContext.destination);
+                        oscillator.start(startAt); oscillator.stop(startAt + .5);
+                    });
+                    try { sessionStorage.setItem(soundKey, '1'); } catch (e) {}
+                } catch (e) {}
+            }
+
+            function launchConfetti() {
+                var colours = ['#ff477e', '#ff9b38', '#ffdb4d', '#8b5cf6', '#30cfc0',
+                               '#ff6fba', '#4d9cff', '#b5ed58', '#f36a45', '#c77dff'];
+                confetti.innerHTML = '';
+                for (var i = 0; i < 96; i++) {
+                    var paper = document.createElement('i');
+                    paper.className = 'hy-welcome__paper';
+                    paper.style.width = (4 + Math.random() * 8) + 'px';
+                    paper.style.height = (7 + Math.random() * 13) + 'px';
+                    paper.style.background = colours[i % colours.length];
+                    paper.style.borderRadius = Math.random() > .5 ? '2px' : '50%';
+                    paper.style.setProperty('--hy-x', (Math.random() * 600 - 300) + 'px');
+                    paper.style.setProperty('--hy-y', (Math.random() * 520 - 260) + 'px');
+                    paper.style.setProperty('--hy-r', (Math.random() * 1080 - 540) + 'deg');
+                    paper.style.animationDelay = (Math.random() * .22) + 's';
+                    confetti.appendChild(paper);
+                    (function (node) { requestAnimationFrame(function () { node.classList.add('is-flying'); }); })(paper);
+                }
+            }
+
+            function dismiss() {
+                if (!opened) return;
+                opened = false;
+                popup.classList.remove('is-visible', 'is-popping', 'is-card-in');
+                popup.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('overflow-hidden');
+                confetti.innerHTML = '';
+                if (previousFocus && previousFocus.focus) previousFocus.focus();
+            }
+            function show() {
+                opened = true;
+                previousFocus = document.activeElement;
+                try { sessionStorage.setItem(shownKey, '1'); } catch (e) {}
+                popup.classList.add('is-visible');
+                popup.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('overflow-hidden');
+                popup.classList.remove('is-popping', 'is-card-in');
+                launchConfetti();
+                /* Sound is attempted only after a real visitor gesture and only once per session. */
+                var alreadyPlayed = false;
+                try { alreadyPlayed = sessionStorage.getItem(soundKey) === '1'; } catch (e) {}
+                if (!alreadyPlayed) fireworksSound();
+                window.setTimeout(function () { popup.classList.add('is-popping'); }, 30);
+                window.setTimeout(function () {
+                    popup.classList.add('is-card-in');
+                    close.focus();
+                }, 620);
+                cleanupTimer = window.setTimeout(function () {
+                    confetti.innerHTML = '';
+                    popup.classList.remove('is-popping');
+                }, 3000);
+            }
+            close.addEventListener('click', dismiss);
+            later.addEventListener('click', dismiss);
+            popup.addEventListener('click', function (event) {
+                if (event.target === popup) dismiss();
+            });
+            document.addEventListener('keydown', function (event) {
+                if (!opened) return;
+                if (event.key === 'Escape') { event.preventDefault(); dismiss(); return; }
+                if (event.key === 'Tab') {
+                    var controls = [close, cta, later];
+                    if (event.shiftKey && document.activeElement === controls[0]) {
+                        event.preventDefault(); controls[2].focus();
+                    } else if (!event.shiftKey && document.activeElement === controls[2]) {
+                        event.preventDefault(); controls[0].focus();
+                    }
+                }
+            });
+            /* Trigger after the visitor has read through 35% of the page's
+               scrollable length. This adapts to short and long pages. */
+            function checkScrollDepth() {
+                var scrollable = Math.max(
+                    document.documentElement.scrollHeight,
+                    document.body ? document.body.scrollHeight : 0
+                ) - window.innerHeight;
+                if (scrollable <= 0) return;
+                var scrolled = window.scrollY || window.pageYOffset || 0;
+                if (scrolled / scrollable >= 0.35) {
+                    window.removeEventListener('scroll', checkScrollDepth);
+                    show();
+                }
+            }
+            window.addEventListener('scroll', checkScrollDepth, { passive: true });
+        })();
+
         var navbar = document.getElementById('navbar');
         var ticking = false;
         window.addEventListener('scroll', function () {

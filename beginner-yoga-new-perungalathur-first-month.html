@@ -921,9 +921,250 @@
         </a>
     </aside>
 
+    
+    <div id="hy-welcome-popup" class="hy-welcome" aria-hidden="true">
+        <div class="hy-welcome__stage">
+            <div class="hy-welcome__confetti" aria-hidden="true"></div>
+            <svg class="hy-welcome__popper hy-welcome__popper--left" viewBox="0 0 90 90" aria-hidden="true">
+                <path d="M17 70 42 40 58 54 34 82Z" fill="#FF5278"/>
+                <path d="m42 40 8-9 16 14-8 9Z" fill="#FFD84D"/>
+                <path d="m16 70 18 12-8 5Z" fill="#7D4CFF"/>
+                <path d="M13 37 4 29M32 25l-1-13M58 27l7-11M72 44l12-4" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="20" cy="48" r="4" fill="#28C8C0"/><circle cx="69" cy="25" r="3" fill="#FF5278"/>
+            </svg>
+            <svg class="hy-welcome__popper hy-welcome__popper--right" viewBox="0 0 90 90" aria-hidden="true">
+                <path d="M17 70 42 40 58 54 34 82Z" fill="#FF5278"/>
+                <path d="m42 40 8-9 16 14-8 9Z" fill="#FFD84D"/>
+                <path d="m16 70 18 12-8 5Z" fill="#7D4CFF"/>
+                <path d="M13 37 4 29M32 25l-1-13M58 27l7-11M72 44l12-4" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="20" cy="48" r="4" fill="#28C8C0"/><circle cx="69" cy="25" r="3" fill="#FF5278"/>
+            </svg>
+            <section class="hy-welcome__card" role="dialog" aria-modal="true"
+                     aria-labelledby="hy-welcome-title" aria-describedby="hy-welcome-copy">
+                <button id="hy-welcome-close" class="hy-welcome__close" type="button" aria-label="Close invitation">&times;</button>
+                <p class="hy-welcome__eyebrow">✦ A HAPPY LITTLE INVITATION ✦</p>
+                <h2 id="hy-welcome-title">Hey, welcome<br>to <span>Happy Yogis!</span></h2>
+                <p id="hy-welcome-copy">Let's make some <strong>happy moves!</strong><br><br>
+                    You're invited to join our online yoga classes. Move, breathe and feel good
+                    with our happy yoga community — wherever you are.</p>
+                <a id="hy-welcome-cta" href="https://wa.me/919994247450?text=Hello%20Happy%20Yogis%21%20I%20would%20like%20to%20join%20your%20online%20yoga%20classes.%20Please%20share%20the%20available%20batches."
+                   target="_blank" rel="noopener" class="hy-welcome__cta">Join our online classes <span aria-hidden="true">→</span></a>
+                <button id="hy-welcome-later" class="hy-welcome__later" type="button">Maybe later</button>
+            </section>
+        </div>
+    </div>
+    <style>
+      .hy-welcome{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+        padding:20px;background:rgba(13,9,29,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+        opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
+      .hy-welcome.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+      .hy-welcome__stage{position:relative;width:min(100%,440px);isolation:isolate}
+      .hy-welcome__card{position:relative;z-index:2;overflow:hidden;border:1px solid rgba(255,255,255,.9);
+        border-radius:28px;padding:34px 28px 25px;text-align:center;color:#211a39;
+        background:linear-gradient(145deg,#fff8fb 0%,#f7f1ff 56%,#eafffc 100%);
+        box-shadow:0 24px 90px rgba(0,0,0,.28);opacity:0;transform:translateY(28px) scale(.9) rotate(-1deg)}
+      .hy-welcome.is-card-in .hy-welcome__card{animation:hyWelcomeCard .68s cubic-bezier(.18,.9,.25,1.15) forwards}
+      .hy-welcome__card:before{content:"";position:absolute;width:170px;height:170px;right:-85px;top:-95px;border-radius:50%;
+        background:linear-gradient(135deg,#ffdc57,#ff9b38);opacity:.35;pointer-events:none}
+      .hy-welcome__close{position:absolute;z-index:3;right:12px;top:12px;width:38px;height:38px;border:0;border-radius:50%;
+        background:rgba(33,26,57,.07);color:#51476d;font-size:27px;line-height:1;cursor:pointer}
+      .hy-welcome__eyebrow{position:relative;display:inline-block;margin:0;padding:8px 12px;border-radius:999px;
+        background:rgba(125,76,255,.12);color:#6944df;font-size:10px;font-weight:800;letter-spacing:.13em}
+      .hy-welcome__card h2{position:relative;margin:19px 0 0;font-size:clamp(36px,9vw,49px);line-height:1.02;
+        letter-spacing:-.055em;font-weight:800;color:#211a39}
+      .hy-welcome__card h2 span{background:linear-gradient(90deg,#ff4f79,#8753f7,#1dbdb1);
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+      .hy-welcome__card p:not(.hy-welcome__eyebrow){position:relative;margin:17px auto 0;max-width:340px;
+        color:#625b77;font-size:14px;line-height:1.7}
+      .hy-welcome__card p strong{color:#31284d}
+      .hy-welcome__cta{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+        width:100%;max-width:310px;margin:24px auto 0;padding:15px 18px;border-radius:16px;
+        background:linear-gradient(100deg,#7955f6,#ff5278 58%,#ff9b38);color:#fff;text-decoration:none;
+        font-size:14px;font-weight:800;box-shadow:0 9px 24px rgba(121,85,246,.2);transition:transform .2s ease,filter .2s ease}
+      .hy-welcome__cta:hover{transform:translateY(-2px);filter:saturate(1.12)}
+      .hy-welcome__later{position:relative;margin:10px auto 0;padding:9px 15px;border:0;background:transparent;
+        color:#817995;font-size:12px;font-weight:650;cursor:pointer}
+      .hy-welcome__popper{position:absolute;z-index:4;top:0;width:76px;height:76px;opacity:0;pointer-events:none}
+      .hy-welcome__popper--left{left:-27px;transform:translate(-28px,22px) rotate(-28deg)}
+      .hy-welcome__popper--right{right:-27px;transform:translate(28px,22px) scaleX(-1) rotate(-28deg)}
+      .hy-welcome.is-popping .hy-welcome__popper--left{animation:hyWelcomePopLeft .55s cubic-bezier(.2,.8,.2,1) forwards}
+      .hy-welcome.is-popping .hy-welcome__popper--right{animation:hyWelcomePopRight .55s cubic-bezier(.2,.8,.2,1) forwards}
+      .hy-welcome__confetti{position:absolute;z-index:5;inset:-35px;overflow:visible;pointer-events:none}
+      .hy-welcome__paper{position:absolute;left:50%;top:50%;opacity:0;will-change:transform,opacity}
+      .hy-welcome__paper.is-flying{animation:hyWelcomePaper 2.75s cubic-bezier(.12,.65,.2,1) forwards}
+      @keyframes hyWelcomeCard{0%{opacity:0;transform:translateY(28px) scale(.9) rotate(-1deg)}
+        65%{opacity:1;transform:translateY(-5px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+      @keyframes hyWelcomePopLeft{0%{opacity:0;transform:translate(-28px,22px) rotate(-28deg) scale(.55)}
+        65%{opacity:1;transform:translate(5px,-5px) rotate(-28deg) scale(1.08)}100%{opacity:1;transform:translate(0,0) rotate(-28deg) scale(1)}}
+      @keyframes hyWelcomePopRight{0%{opacity:0;transform:translate(28px,22px) scaleX(-1) rotate(-28deg) scale(.55)}
+        65%{opacity:1;transform:translate(-5px,-5px) scaleX(-1) rotate(-28deg) scale(1.08)}100%{opacity:1;transform:translate(0,0) scaleX(-1) rotate(-28deg) scale(1)}}
+      @keyframes hyWelcomePaper{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}
+        12%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(var(--hy-x),var(--hy-y)) rotate(var(--hy-r)) scale(1)}}
+      @media(max-width:380px){.hy-welcome__card{padding:30px 20px 21px}.hy-welcome__popper{width:58px;height:58px}
+        .hy-welcome__popper--left{left:-15px}.hy-welcome__popper--right{right:-15px}}
+      @media(prefers-reduced-motion:reduce){.hy-welcome,.hy-welcome *{animation:none!important;transition:none!important}
+        .hy-welcome.is-visible .hy-welcome__card{opacity:1;transform:none}}
+    </style>
+    
+
     <script>
     (function () {
         'use strict';
+
+        /* Online-class celebration: once per session after 35% page scroll depth. */
+        (function () {
+            var popup = document.getElementById('hy-welcome-popup');
+            if (!popup) return;
+            var stage = popup.querySelector('.hy-welcome__stage');
+            var confetti = popup.querySelector('.hy-welcome__confetti');
+            var card = popup.querySelector('.hy-welcome__card');
+            var close = document.getElementById('hy-welcome-close');
+            var later = document.getElementById('hy-welcome-later');
+            var cta = document.getElementById('hy-welcome-cta');
+            var shownKey = 'happyYogisWelcomePopupShown';
+            var soundKey = 'happyYogisWelcomeSoundPlayed';
+            var elapsed = 0, last = Date.now(), opened = false, previousFocus = null;
+            var audioContext = null, soundUnlocked = false, cleanupTimer = null;
+            try { if (sessionStorage.getItem(shownKey) === '1') return; } catch (e) {}
+
+            function unlockAudio() {
+                if (soundUnlocked) return;
+                var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                try {
+                    audioContext = audioContext || new AudioContextClass();
+                    if (audioContext.state === 'suspended') {
+                        audioContext.resume().then(function () {
+                            soundUnlocked = audioContext.state === 'running';
+                        }).catch(function () {});
+                    } else {
+                        soundUnlocked = audioContext.state === 'running';
+                    }
+                } catch (e) {}
+            }
+            ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (name) {
+                document.addEventListener(name, unlockAudio, { once: true, passive: true });
+            });
+
+            function fireworksSound() {
+                if (!soundUnlocked || !audioContext || audioContext.state !== 'running') return;
+                try {
+                    var now = audioContext.currentTime;
+                    var buffer = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate * .22), audioContext.sampleRate);
+                    var data = buffer.getChannelData(0);
+                    for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2);
+                    var source = audioContext.createBufferSource();
+                    source.buffer = buffer;
+                    var filter = audioContext.createBiquadFilter();
+                    filter.type = 'lowpass'; filter.frequency.setValueAtTime(1900, now);
+                    var popGain = audioContext.createGain();
+                    popGain.gain.setValueAtTime(.0001, now);
+                    popGain.gain.exponentialRampToValueAtTime(.2, now + .012);
+                    popGain.gain.exponentialRampToValueAtTime(.0001, now + .22);
+                    source.connect(filter); filter.connect(popGain); popGain.connect(audioContext.destination);
+                    source.start(now); source.stop(now + .23);
+                    [880, 1174.66, 1567.98, 1318.51].forEach(function (frequency, index) {
+                        var oscillator = audioContext.createOscillator();
+                        var gain = audioContext.createGain();
+                        var startAt = now + .08 + index * .105;
+                        oscillator.type = 'sine';
+                        oscillator.frequency.setValueAtTime(frequency, startAt);
+                        gain.gain.setValueAtTime(.0001, startAt);
+                        gain.gain.exponentialRampToValueAtTime(.05, startAt + .025);
+                        gain.gain.exponentialRampToValueAtTime(.0001, startAt + .48);
+                        oscillator.connect(gain); gain.connect(audioContext.destination);
+                        oscillator.start(startAt); oscillator.stop(startAt + .5);
+                    });
+                    try { sessionStorage.setItem(soundKey, '1'); } catch (e) {}
+                } catch (e) {}
+            }
+
+            function launchConfetti() {
+                var colours = ['#ff477e', '#ff9b38', '#ffdb4d', '#8b5cf6', '#30cfc0',
+                               '#ff6fba', '#4d9cff', '#b5ed58', '#f36a45', '#c77dff'];
+                confetti.innerHTML = '';
+                for (var i = 0; i < 96; i++) {
+                    var paper = document.createElement('i');
+                    paper.className = 'hy-welcome__paper';
+                    paper.style.width = (4 + Math.random() * 8) + 'px';
+                    paper.style.height = (7 + Math.random() * 13) + 'px';
+                    paper.style.background = colours[i % colours.length];
+                    paper.style.borderRadius = Math.random() > .5 ? '2px' : '50%';
+                    paper.style.setProperty('--hy-x', (Math.random() * 600 - 300) + 'px');
+                    paper.style.setProperty('--hy-y', (Math.random() * 520 - 260) + 'px');
+                    paper.style.setProperty('--hy-r', (Math.random() * 1080 - 540) + 'deg');
+                    paper.style.animationDelay = (Math.random() * .22) + 's';
+                    confetti.appendChild(paper);
+                    (function (node) { requestAnimationFrame(function () { node.classList.add('is-flying'); }); })(paper);
+                }
+            }
+
+            function dismiss() {
+                if (!opened) return;
+                opened = false;
+                popup.classList.remove('is-visible', 'is-popping', 'is-card-in');
+                popup.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('overflow-hidden');
+                confetti.innerHTML = '';
+                if (previousFocus && previousFocus.focus) previousFocus.focus();
+            }
+            function show() {
+                opened = true;
+                previousFocus = document.activeElement;
+                try { sessionStorage.setItem(shownKey, '1'); } catch (e) {}
+                popup.classList.add('is-visible');
+                popup.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('overflow-hidden');
+                popup.classList.remove('is-popping', 'is-card-in');
+                launchConfetti();
+                /* Sound is attempted only after a real visitor gesture and only once per session. */
+                var alreadyPlayed = false;
+                try { alreadyPlayed = sessionStorage.getItem(soundKey) === '1'; } catch (e) {}
+                if (!alreadyPlayed) fireworksSound();
+                window.setTimeout(function () { popup.classList.add('is-popping'); }, 30);
+                window.setTimeout(function () {
+                    popup.classList.add('is-card-in');
+                    close.focus();
+                }, 620);
+                cleanupTimer = window.setTimeout(function () {
+                    confetti.innerHTML = '';
+                    popup.classList.remove('is-popping');
+                }, 3000);
+            }
+            close.addEventListener('click', dismiss);
+            later.addEventListener('click', dismiss);
+            popup.addEventListener('click', function (event) {
+                if (event.target === popup) dismiss();
+            });
+            document.addEventListener('keydown', function (event) {
+                if (!opened) return;
+                if (event.key === 'Escape') { event.preventDefault(); dismiss(); return; }
+                if (event.key === 'Tab') {
+                    var controls = [close, cta, later];
+                    if (event.shiftKey && document.activeElement === controls[0]) {
+                        event.preventDefault(); controls[2].focus();
+                    } else if (!event.shiftKey && document.activeElement === controls[2]) {
+                        event.preventDefault(); controls[0].focus();
+                    }
+                }
+            });
+            /* Trigger after the visitor has read through 35% of the page's
+               scrollable length. This adapts to short and long pages. */
+            function checkScrollDepth() {
+                var scrollable = Math.max(
+                    document.documentElement.scrollHeight,
+                    document.body ? document.body.scrollHeight : 0
+                ) - window.innerHeight;
+                if (scrollable <= 0) return;
+                var scrolled = window.scrollY || window.pageYOffset || 0;
+                if (scrolled / scrollable >= 0.35) {
+                    window.removeEventListener('scroll', checkScrollDepth);
+                    show();
+                }
+            }
+            window.addEventListener('scroll', checkScrollDepth, { passive: true });
+        })();
+
         var navbar = document.getElementById('navbar');
         var ticking = false;
         window.addEventListener('scroll', function () {
