@@ -1649,7 +1649,7 @@
         .hy-welcome.is-visible .hy-welcome__card{opacity:1;transform:none}}
     </style>
     <script>
-        /* Online-class celebration: once per session after 30 seconds of active browsing. */
+        /* Online-class celebration: once per session after 35% page scroll depth. */
         (function () {
             var popup = document.getElementById('hy-welcome-popup');
             if (!popup) return;
@@ -1786,16 +1786,21 @@
                     }
                 }
             });
-            var timer = window.setInterval(function () {
-                var now = Date.now();
-                if (!document.hidden) elapsed += Math.min(Math.max(now - last, 0), 1000);
-                last = now;
-                if (elapsed >= 30000) {
-                    window.clearInterval(timer);
+            /* Trigger after the visitor has read through 35% of the page's
+               scrollable length. This adapts to short and long pages. */
+            function checkScrollDepth() {
+                var scrollable = Math.max(
+                    document.documentElement.scrollHeight,
+                    document.body ? document.body.scrollHeight : 0
+                ) - window.innerHeight;
+                if (scrollable <= 0) return;
+                var scrolled = window.scrollY || window.pageYOffset || 0;
+                if (scrolled / scrollable >= 0.35) {
+                    window.removeEventListener('scroll', checkScrollDepth);
                     show();
                 }
-            }, 250);
-            document.addEventListener('visibilitychange', function () { last = Date.now(); });
+            }
+            window.addEventListener('scroll', checkScrollDepth, { passive: true });
         })();
 
     </script>
