@@ -600,7 +600,7 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
     {**base,
      "date": "2026-11-29", "date_text": "29 November 2026", "photo": "ima8",
      "slug": "kids-yoga-parent-guide.html",
-     "title": "Kids yoga: a parent's guide to starting safely",
+     "title": "Kids yoga: a parent's safe-start guide",
      "standfirst": ("How to make children's yoga playful, choose simple movements, "
                     "build a short routine and know when to ask a teacher for help."),
      "meta": ("A parent's guide to kids yoga: keep practice playful, choose simple "
