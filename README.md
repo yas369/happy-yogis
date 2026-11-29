@@ -33,7 +33,7 @@ These were confirmed by the owner and must not be changed without asking:
 - **Four batches, Monday to Friday:** 5:30–6:15 am (45 min) · 6:15–7:15 am ·
   10:00–11:00 am (**women only**) · 5:00–6:00 pm. There is no 8–9 am batch.
 - **Opening hours 5:30 am – 7:00 pm**, Mon–Fri. Closed weekends and public holidays.
-- **A 3-day trial. The price is deliberately not published anywhere on the site**,
+- **A 2-day trial. The price is deliberately not published anywhere on the site**,
   and no fees of any kind appear on the site.
 - T-shirt provided to every student · mats can be left at the centre · online and
   in-person both offered, and students may switch between them.
@@ -183,6 +183,14 @@ titled with the alt text written from the real photo.
 Adding a page means adding it to the `PAGES` list in the generator (with a
 priority and change frequency) and re-running it. Submit the sitemap once at
 <https://happyyogis.in/sitemap.xml>; after that Google re-reads it on its own.
+
+## Image-use rule
+
+**Use only Happy Yogis' own photographs** — images created for, supplied by,
+or owned by Happy Yogis. Do not use stock photographs, images downloaded from
+the internet, third-party photographs, or AI-generated images. If a suitable
+Happy Yogis photograph is not available, leave the image out or ask the owner
+to provide one; do not substitute an outside image.
 
 ## Images
 
