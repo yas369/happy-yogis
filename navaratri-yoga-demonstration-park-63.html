@@ -968,7 +968,6 @@
                     with our happy yoga community — wherever you are.</p>
                 <a id="hy-welcome-cta" href="https://wa.me/919994247450?text=Hello%20Happy%20Yogis%21%20I%20would%20like%20to%20join%20your%20online%20yoga%20classes.%20Please%20share%20the%20available%20batches."
                    target="_blank" rel="noopener" class="hy-welcome__cta">Join our online classes <span aria-hidden="true">→</span></a>
-                <button id="hy-welcome-sound" class="hy-welcome__sound" type="button" hidden>Tap to play celebration sound</button>
                 <button id="hy-welcome-later" class="hy-welcome__later" type="button">Maybe later</button>
             </section>
         </div>
@@ -1002,9 +1001,6 @@
         background:linear-gradient(100deg,#7955f6,#ff5278 58%,#ff9b38);color:#fff;text-decoration:none;
         font-size:14px;font-weight:800;box-shadow:0 9px 24px rgba(121,85,246,.2);transition:transform .2s ease,filter .2s ease}
       .hy-welcome__cta:hover{transform:translateY(-2px);filter:saturate(1.12)}
-      .hy-welcome__sound{display:block;margin:9px auto 0;padding:9px 15px;border:1px solid #b9a7ff;border-radius:999px;
-        background:#fff;color:#5432b8;font-size:12px;font-weight:750;cursor:pointer}
-      .hy-welcome__sound[hidden]{display:none}
       .hy-welcome__later{position:relative;margin:10px auto 0;padding:9px 15px;border:0;background:transparent;
         color:#817995;font-size:12px;font-weight:650;cursor:pointer}
       .hy-welcome__popper{position:absolute;z-index:4;top:0;width:76px;height:76px;opacity:0;pointer-events:none}
@@ -1044,7 +1040,6 @@
             var close = document.getElementById('hy-welcome-close');
             var later = document.getElementById('hy-welcome-later');
             var cta = document.getElementById('hy-welcome-cta');
-            var soundFallback = document.getElementById('hy-welcome-sound');
             /* Versioned keys reset stale "already shown/played" flags from earlier builds. */
             var shownKey = 'happyYogisWelcomePopupShownV2';
             var soundKey = 'happyYogisWelcomeSoundPlayedV2';
@@ -1058,63 +1053,72 @@
                     var now = audioContext.currentTime;
                     var master = audioContext.createGain();
                     var compressor = audioContext.createDynamicsCompressor();
-                    master.gain.setValueAtTime(0.95, now);
-                    compressor.threshold.setValueAtTime(-14, now);
-                    compressor.knee.setValueAtTime(8, now);
-                    compressor.ratio.setValueAtTime(5, now);
-                    compressor.attack.setValueAtTime(0.003, now);
-                    compressor.release.setValueAtTime(0.22, now);
+                    master.gain.setValueAtTime(0.9, now);
+                    compressor.threshold.setValueAtTime(-18, now);
+                    compressor.knee.setValueAtTime(10, now);
+                    compressor.ratio.setValueAtTime(6, now);
+                    compressor.attack.setValueAtTime(0.002, now);
+                    compressor.release.setValueAtTime(0.18, now);
                     master.connect(compressor);
                     compressor.connect(audioContext.destination);
 
-                    /* Three loud, broadband firecracker cracks with a short sizzling tail. */
-                    [0, 0.16, 0.34].forEach(function (offset, index) {
-                        var duration = 0.62;
+                    /* Four quick rocket shots: rising launch whistle, sharp report and bass pop. */
+                    [0, 0.22, 0.44, 0.66].forEach(function (offset, index) {
+                        var launch = audioContext.createOscillator();
+                        var launchGain = audioContext.createGain();
+                        launch.type = 'sawtooth';
+                        launch.frequency.setValueAtTime(260 + index * 28, now + offset);
+                        launch.frequency.exponentialRampToValueAtTime(1450 + index * 90, now + offset + 0.105);
+                        launchGain.gain.setValueAtTime(0.0001, now + offset);
+                        launchGain.gain.exponentialRampToValueAtTime(0.16, now + offset + 0.025);
+                        launchGain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.13);
+                        launch.connect(launchGain);
+                        launchGain.connect(master);
+                        launch.start(now + offset);
+                        launch.stop(now + offset + 0.14);
+
+                        var duration = 0.24;
                         var length = Math.floor(audioContext.sampleRate * duration);
                         var buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
                         var samples = buffer.getChannelData(0);
                         for (var i = 0; i < length; i++) {
                             var t = i / audioContext.sampleRate;
-                            var attack = Math.min(1, t / 0.003);
-                            var decay = Math.exp(-t * (index === 0 ? 8 : 10));
-                            samples[i] = (Math.random() * 2 - 1) * attack * decay;
+                            var envelope = Math.exp(-t * (index === 0 ? 24 : 29));
+                            samples[i] = (Math.random() * 2 - 1) * envelope;
                         }
-                        var source = audioContext.createBufferSource();
-                        source.buffer = buffer;
-                        var filter = audioContext.createBiquadFilter();
-                        filter.type = 'lowpass';
-                        filter.frequency.setValueAtTime(8500, now + offset);
-                        var gain = audioContext.createGain();
-                        gain.gain.setValueAtTime(0.0001, now + offset);
-                        gain.gain.exponentialRampToValueAtTime(index === 0 ? 0.95 : 0.78, now + offset + 0.004);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + duration);
-                        source.connect(filter);
-                        filter.connect(gain);
-                        gain.connect(master);
-                        source.start(now + offset);
-                        source.stop(now + offset + duration);
-                    });
+                        var crack = audioContext.createBufferSource();
+                        crack.buffer = buffer;
+                        var highPass = audioContext.createBiquadFilter();
+                        highPass.type = 'highpass';
+                        highPass.frequency.setValueAtTime(650, now + offset + 0.115);
+                        var crackGain = audioContext.createGain();
+                        crackGain.gain.setValueAtTime(0.0001, now + offset + 0.115);
+                        crackGain.gain.exponentialRampToValueAtTime(index === 0 ? 0.95 : 0.82, now + offset + 0.119);
+                        crackGain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.115 + duration);
+                        crack.connect(highPass);
+                        highPass.connect(crackGain);
+                        crackGain.connect(master);
+                        crack.start(now + offset + 0.115);
+                        crack.stop(now + offset + 0.115 + duration);
 
-                    /* Low thump underneath the first crack for a fuller firework pop. */
-                    var boom = audioContext.createOscillator();
-                    var boomGain = audioContext.createGain();
-                    boom.type = 'sine';
-                    boom.frequency.setValueAtTime(105, now);
-                    boom.frequency.exponentialRampToValueAtTime(38, now + 0.24);
-                    boomGain.gain.setValueAtTime(0.0001, now);
-                    boomGain.gain.exponentialRampToValueAtTime(0.48, now + 0.008);
-                    boomGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
-                    boom.connect(boomGain);
-                    boomGain.connect(master);
-                    boom.start(now);
-                    boom.stop(now + 0.26);
+                        var boom = audioContext.createOscillator();
+                        var boomGain = audioContext.createGain();
+                        boom.type = 'sine';
+                        boom.frequency.setValueAtTime(125 - index * 5, now + offset + 0.115);
+                        boom.frequency.exponentialRampToValueAtTime(42, now + offset + 0.31);
+                        boomGain.gain.setValueAtTime(0.0001, now + offset + 0.115);
+                        boomGain.gain.exponentialRampToValueAtTime(index === 0 ? 0.52 : 0.42, now + offset + 0.125);
+                        boomGain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.32);
+                        boom.connect(boomGain);
+                        boomGain.connect(master);
+                        boom.start(now + offset + 0.115);
+                        boom.stop(now + offset + 0.33);
+                    });
 
                     soundStarted = true;
                     soundPending = false;
-                    if (soundFallback) soundFallback.hidden = true;
                     try { sessionStorage.setItem(soundKey, '1'); } catch (e) {}
                 } catch (e) {
-                    /* Keep it pending so a later gesture can retry if audio setup failed. */
                     soundStarted = false;
                 }
             }
@@ -1193,15 +1197,11 @@
                 document.body.classList.add('overflow-hidden');
                 popup.classList.remove('is-popping', 'is-card-in');
                 launchConfetti();
-                /* Sound is attempted only after a real visitor gesture and only once per session. */
+                /* Play the four-shot rocket burst immediately; once per session. */
                 var alreadyPlayed = false;
                 try { alreadyPlayed = sessionStorage.getItem(soundKey) === '1'; } catch (e) {}
                 if (!alreadyPlayed) {
                     fireworksSound();
-                    /* If autoplay is blocked, expose a one-tap fallback. */
-                    window.setTimeout(function () {
-                        if (soundPending && !soundStarted && soundFallback) soundFallback.hidden = false;
-                    }, 750);
                 }
                 window.setTimeout(function () { popup.classList.add('is-popping'); }, 30);
                 window.setTimeout(function () {
