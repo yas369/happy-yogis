@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Ten posts for people searching for yoga near them.
+"""Twelve posts for people searching for yoga near them.
 
 Written for what a person types when they are choosing a class - near me,
 near Perungalathur, a yoga instructor, online - and each one answers a
