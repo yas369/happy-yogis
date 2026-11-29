@@ -58,6 +58,8 @@ PAGES = [
     ("navaratri-yoga-demonstration-park-63.html",   "0.7", "yearly"),
     ("why-yoga-is-good-for-children.html",          "0.8", "yearly"),
     ("children-yoga-poses-at-home.html",            "0.7", "yearly"),
+    ("yoga-for-women-over-40.html",                 "0.7", "yearly"),
+    ("kids-yoga-parent-guide.html",                  "0.7", "yearly"),
     ("yoga-for-mind-relaxation.html",               "0.7", "yearly"),
     ("yoga-for-good-health.html",                   "0.7", "yearly"),
     ("yoga-classes-near-me-questions-to-ask.html",    "0.8", "yearly"),
