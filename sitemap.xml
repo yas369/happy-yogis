@@ -818,4 +818,26 @@
     <priority>0.2</priority>
   </url>
 
+  <url>
+    <loc>https://happyyogis.in/kids-yoga-parent-guide.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima8.jpeg</image:loc>
+      <image:title>Children practising cobra pose in a class at Happy Yogis</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/yoga-for-women-over-40.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima10.jpeg</image:loc>
+      <image:title>Ladies batch moving through cat-cow stretches</image:title>
+    </image:image>
+  </url>
+
 </urlset>
