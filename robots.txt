@@ -4,8 +4,4 @@
 User-agent: *
 Allow: /
 
-# The public website is crawlable. The personal food-tracker app is
-# intentionally excluded from search crawling; this is not a security control.
-Disallow: /food-tracker/
-
 Sitemap: https://happyyogis.in/sitemap.xml
