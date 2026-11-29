@@ -1025,8 +1025,8 @@
             var later = document.getElementById('hy-welcome-later');
             var cta = document.getElementById('hy-welcome-cta');
             /* Versioned keys reset stale "already shown/played" flags from earlier builds. */
-            var shownKey = 'happyYogisWelcomePopupShownV2';
-            var soundKey = 'happyYogisWelcomeSoundPlayedV2';
+            var shownKey = 'happyYogisWelcomePopupShownV3';
+            var soundKey = 'happyYogisWelcomeSoundPlayedV3';
             var elapsed = 0, last = Date.now(), opened = false, previousFocus = null;
             var audioContext = null, soundPending = false, soundStarted = false, cleanupTimer = null;
             try { if (sessionStorage.getItem(shownKey) === '1') return; } catch (e) {}
