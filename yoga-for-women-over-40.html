@@ -917,18 +917,18 @@
         <div class="hy-welcome__stage">
             <div class="hy-welcome__confetti" aria-hidden="true"></div>
             <svg class="hy-welcome__popper hy-welcome__popper--left" viewBox="0 0 90 90" aria-hidden="true">
-                <path d="M17 70 42 40 58 54 34 82Z" fill="#FF5278"/>
-                <path d="m42 40 8-9 16 14-8 9Z" fill="#FFD84D"/>
-                <path d="m16 70 18 12-8 5Z" fill="#7D4CFF"/>
-                <path d="M13 37 4 29M32 25l-1-13M58 27l7-11M72 44l12-4" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="20" cy="48" r="4" fill="#28C8C0"/><circle cx="69" cy="25" r="3" fill="#FF5278"/>
+                <path d="M17 70 42 40 58 54 34 82Z" fill="#1479b8"/>
+                <path d="m42 40 8-9 16 14-8 9Z" fill="#ff841f"/>
+                <path d="m16 70 18 12-8 5Z" fill="#45c7ff"/>
+                <path d="M13 37 4 29M32 25l-1-13M58 27l7-11M72 44l12-4" fill="none" stroke="#ff841f" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="20" cy="48" r="4" fill="#9ce8ff"/><circle cx="69" cy="25" r="3" fill="#1479b8"/>
             </svg>
             <svg class="hy-welcome__popper hy-welcome__popper--right" viewBox="0 0 90 90" aria-hidden="true">
-                <path d="M17 70 42 40 58 54 34 82Z" fill="#FF5278"/>
-                <path d="m42 40 8-9 16 14-8 9Z" fill="#FFD84D"/>
-                <path d="m16 70 18 12-8 5Z" fill="#7D4CFF"/>
-                <path d="M13 37 4 29M32 25l-1-13M58 27l7-11M72 44l12-4" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="20" cy="48" r="4" fill="#28C8C0"/><circle cx="69" cy="25" r="3" fill="#FF5278"/>
+                <path d="M17 70 42 40 58 54 34 82Z" fill="#1479b8"/>
+                <path d="m42 40 8-9 16 14-8 9Z" fill="#ff841f"/>
+                <path d="m16 70 18 12-8 5Z" fill="#45c7ff"/>
+                <path d="M13 37 4 29M32 25l-1-13M58 27l7-11M72 44l12-4" fill="none" stroke="#ff841f" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="20" cy="48" r="4" fill="#9ce8ff"/><circle cx="69" cy="25" r="3" fill="#1479b8"/>
             </svg>
             <section class="hy-welcome__card" role="dialog" aria-modal="true"
                      aria-labelledby="hy-welcome-title" aria-describedby="hy-welcome-copy">
@@ -946,35 +946,35 @@
     </div>
     <style>
       .hy-welcome{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
-        padding:20px;background:rgba(13,9,29,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+        padding:20px;background:rgba(3,12,27,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
         opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
       .hy-welcome.is-visible{opacity:1;visibility:visible;pointer-events:auto}
       .hy-welcome__stage{position:relative;width:min(100%,440px);isolation:isolate}
-      .hy-welcome__card{position:relative;z-index:2;overflow:hidden;border:1px solid rgba(255,255,255,.9);
-        border-radius:28px;padding:34px 28px 25px;text-align:center;color:#211a39;
-        background:linear-gradient(145deg,#fff8fb 0%,#f7f1ff 56%,#eafffc 100%);
-        box-shadow:0 24px 90px rgba(0,0,0,.28);opacity:0;transform:translateY(28px) scale(.9) rotate(-1deg)}
+      .hy-welcome__card{position:relative;z-index:2;overflow:hidden;border:1px solid rgba(111,210,255,.48);
+        border-radius:28px;padding:34px 28px 25px;text-align:center;color:#f2f9ff;
+        background:linear-gradient(145deg,rgba(20,76,119,.82) 0%,rgba(8,38,68,.78) 58%,rgba(5,24,46,.86) 100%);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+        box-shadow:0 24px 90px rgba(0,0,0,.48),0 0 34px rgba(38,174,255,.2),inset 0 1px 0 rgba(255,255,255,.18);opacity:0;transform:translateY(28px) scale(.9) rotate(-1deg)}
       .hy-welcome.is-card-in .hy-welcome__card{animation:hyWelcomeCard .68s cubic-bezier(.18,.9,.25,1.15) forwards}
       .hy-welcome__card:before{content:"";position:absolute;width:170px;height:170px;right:-85px;top:-95px;border-radius:50%;
-        background:linear-gradient(135deg,#ffdc57,#ff9b38);opacity:.35;pointer-events:none}
+        background:radial-gradient(circle,#ff7a18 0%,rgba(255,122,24,.18) 48%,transparent 72%);opacity:.52;pointer-events:none}
       .hy-welcome__close{position:absolute;z-index:3;right:12px;top:12px;width:38px;height:38px;border:0;border-radius:50%;
-        background:rgba(33,26,57,.07);color:#51476d;font-size:27px;line-height:1;cursor:pointer}
+        background:rgba(221,244,255,.12);color:#f4fbff;border:1px solid rgba(154,224,255,.28);font-size:27px;line-height:1;cursor:pointer}
       .hy-welcome__eyebrow{position:relative;display:inline-block;margin:0;padding:8px 12px;border-radius:999px;
-        background:rgba(125,76,255,.12);color:#6944df;font-size:10px;font-weight:800;letter-spacing:.13em}
+        background:rgba(52,184,255,.13);color:#8be1ff;border:1px solid rgba(112,211,255,.3);font-size:10px;font-weight:800;letter-spacing:.13em}
       .hy-welcome__card h2{position:relative;margin:19px 0 0;font-size:clamp(36px,9vw,49px);line-height:1.02;
-        letter-spacing:-.055em;font-weight:800;color:#211a39}
-      .hy-welcome__card h2 span{background:linear-gradient(90deg,#ff4f79,#8753f7,#1dbdb1);
+        letter-spacing:-.055em;font-weight:800;color:#f4faff}
+      .hy-welcome__card h2 span{background:linear-gradient(90deg,#73dcff 0%,#d8f5ff 48%,#ff8a24 100%);
         -webkit-background-clip:text;background-clip:text;color:transparent}
       .hy-welcome__card p:not(.hy-welcome__eyebrow){position:relative;margin:17px auto 0;max-width:340px;
-        color:#625b77;font-size:14px;line-height:1.7}
-      .hy-welcome__card p strong{color:#31284d}
+        color:#d2e8f7;font-size:14px;line-height:1.7}
+      .hy-welcome__card p strong{color:#ffad57}
       .hy-welcome__cta{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
         width:100%;max-width:310px;margin:24px auto 0;padding:15px 18px;border-radius:16px;
-        background:linear-gradient(100deg,#7955f6,#ff5278 58%,#ff9b38);color:#fff;text-decoration:none;
-        font-size:14px;font-weight:800;box-shadow:0 9px 24px rgba(121,85,246,.2);transition:transform .2s ease,filter .2s ease}
+        background:linear-gradient(105deg,#ff7417 0%,#ff9b32 58%,#ffc06b 100%);color:#10263b;text-decoration:none;
+        font-size:14px;font-weight:800;box-shadow:0 0 22px rgba(255,122,24,.38),0 8px 28px rgba(0,0,0,.24);transition:transform .2s ease,filter .2s ease}
       .hy-welcome__cta:hover{transform:translateY(-2px);filter:saturate(1.12)}
       .hy-welcome__later{position:relative;margin:10px auto 0;padding:9px 15px;border:0;background:transparent;
-        color:#817995;font-size:12px;font-weight:650;cursor:pointer}
+        color:#b8d3e7;font-size:12px;font-weight:650;cursor:pointer}
       .hy-welcome__popper{position:absolute;z-index:4;top:0;width:76px;height:76px;opacity:0;pointer-events:none}
       .hy-welcome__popper--left{left:-27px;transform:translate(-28px,22px) rotate(-28deg)}
       .hy-welcome__popper--right{right:-27px;transform:translate(28px,22px) scaleX(-1) rotate(-28deg)}
@@ -1019,8 +1019,8 @@
             try { if (sessionStorage.getItem(shownKey) === '1') return; } catch (e) {}
 
             function launchConfetti() {
-                var colours = ['#ff477e', '#ff9b38', '#ffdb4d', '#8b5cf6', '#30cfc0',
-                               '#ff6fba', '#4d9cff', '#b5ed58', '#f36a45', '#c77dff'];
+                var colours = ['#ff7417', '#ff9b32', '#ffc06b', '#35a9ed', '#73dcff',
+                               '#0b5d96', '#bceeff', '#ff841f', '#4bc7ff', '#e8f8ff'];
                 confetti.innerHTML = '';
                 for (var i = 0; i < 96; i++) {
                     var paper = document.createElement('i');
