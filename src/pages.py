@@ -8,6 +8,7 @@ from build import (head, nav, footer, SCRIPT, icon, wa, BASE, PHONE_HREF,
                    PHONE_TEXT, MAPS, JOURNAL)
 import content as C
 from blog import newest_first
+from discovery import batch_panel, trial_picker, gallery_filters
 
 # The site root, derived from this file's location so a clone works
 # wherever it sits. HAPPY_YOGIS_ROOT overrides it if ever needed.
@@ -16,29 +17,6 @@ TRIAL_MSG = "Hello Happy Yogis! I would like to book a 2-day trial."
 
 
 # ------------------------------------------------------------------ fragments
-
-def batch_list():
-    """The timetable. A row per batch: the time set large and tabular because
-    that is what people scan for, a pill saying who it suits, the length, and
-    a note that opens on click. The page script marks the next one today with
-    .slot--next, so the row a visitor wants is the row that is lit."""
-    rows = []
-    for i, (t24, label, length, who, note) in enumerate(C.BATCHES):
-        plain = label.replace("&ndash;", "-")
-        pill = "pill--blue" if who == "Ladies only" else "pill--quiet"
-        rows.append(f"""                    <li>
-                        <button type="button" class="batch slot group w-full text-left" data-start="{t24}" data-label="{plain}"
-                                aria-expanded="false" aria-controls="batch-d{i}">
-                            <span class="slot__t">{label}</span>
-                            <span class="pill {pill}">{who}</span>
-                            <span class="slot__m">{length}</span>
-                        </button>
-                        <div id="batch-d{i}" class="batch-detail">
-                            <p class="px-[1.1rem] pb-4 text-[14px] leading-relaxed text-muted max-w-md">{note}</p>
-                        </div>
-                    </li>""")
-    return "\n".join(rows)
-
 
 def classes_section():
     """What we teach, as a grid of tiles rather than hairline rows. The rows
@@ -49,7 +27,7 @@ def classes_section():
     the list they act on."""
     groups = [g for g, _ in C.CLASS_GROUPS]
     def chip(g, label, on):
-        return (f'                    <button type="button" class="filter px-3.5 py-2 text-[13.5px] '
+        return (f'                    <button type="button" class="filter min-h-[44px] px-3.5 py-2 text-[13.5px] '
                 f'border border-line rounded-full text-ink transition-colors" '
                 f'data-group="{g}" aria-pressed="{"true" if on else "false"}">{label}</button>')
     filters = [chip("all", "Everything", True)]
@@ -70,6 +48,7 @@ def classes_section():
                         <span class="tile__i">{icon(ICON[g], 'w-[1.15rem] h-[1.15rem]')}</span>
                         <h3 class="display text-d3 text-ink">{name}</h3>
                         <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{desc}</p>
+                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about {name}</a>
                     </div>
                 </li>""")
     return "\n".join(filters), "\n".join(items)
@@ -96,7 +75,7 @@ def faq_list(level=3):
     would skip a rank."""
     return "\\n".join(f"""                <div class="faq-item border-b border-line">
                     <h{level}>
-                        <button type="button" class="faq-q w-full flex items-start justify-between gap-6 py-5 text-left">
+                        <button type="button" class="faq-q min-h-[44px] w-full flex items-start justify-between gap-6 py-5 text-left">
                             <span class="text-[16px] font-medium text-ink">{q}</span>
                             <span class="shrink-0 mt-0.5 text-muted">{icon('plus', 'w-5 h-5')}</span>
                         </button>
@@ -114,11 +93,13 @@ def gallery(limit=None):
     # that also carry them.
     for i, k in enumerate(C.GALLERY if limit is None else C.GALLERY[:limit]):
         w, h = Image.open(os.path.join(OUT, f"{k}-sm.jpg")).size
-        tiles.append(f"""                <button type="button" class="gallery-item group block w-full mb-4 break-inside-avoid overflow-hidden rounded reveal" style="--d:{i * 45}ms"
-                        data-full="{ASSET_PREFIX}{k}.jpeg" data-full-webp="{ASSET_PREFIX}{k}.webp" data-caption="{alt_text(k)}">
+        caption = alt_text(k)
+        category = "event" if k in C.BEACH or k in {"ima22", "ima23", "ima24", "ima25", "ima26"} else "studio" if k in {"ima1", "ima6", "ima8"} else "class"
+        tiles.append(f"""                <button type="button" data-gallery-group="{category}" class="gallery-item group block w-full mb-4 break-inside-avoid overflow-hidden rounded reveal" style="--d:{i * 45}ms"
+                        data-full="{ASSET_PREFIX}{k}.jpeg" data-full-webp="{ASSET_PREFIX}{k}.webp" data-caption="{caption}">
                     <picture>
                         <source srcset="{ASSET_PREFIX}{k}-sm.webp" type="image/webp">
-                        <img src="{ASSET_PREFIX}{k}-sm.jpg" width="{w}" height="{h}" alt="{alt_text(k)}"
+                        <img src="{ASSET_PREFIX}{k}-sm.jpg" width="{w}" height="{h}" alt="{caption}"
                              class="block w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
                              loading="lazy" decoding="async">
                     </picture>
@@ -158,7 +139,7 @@ def story_pills():
     ])
 
 
-def centre_cards():
+def centre_cards(level=2):
     """Both centres as cards, for directly under the hero.
 
     "Where are you?" is the first thing a local business is asked, and the
@@ -176,8 +157,8 @@ def centre_cards():
         out.append(f"""                <li>
                     <div class="card h-full p-5 sm:p-6">
                         <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
-                            <h2 class="display text-d3 text-ink">{c['name']}</h2>
-                            <span class="pill {'pill--blue' if i == 0 else 'pill--quiet'} shrink-0">{'All four batches' if i == 0 else '5:30 am'}</span>
+                            <h{level} class="display text-d3 text-ink">{c['name']}</h{level}>
+                            <span class="pill {'pill--blue' if i == 0 else 'pill--quiet'} shrink-0">{'All four batches' if i == 0 else '5:30–6:30 am IST'}</span>
                         </div>
                         <address class="mt-2 not-italic text-[14.5px] leading-relaxed text-muted">{c['street']}, Chennai {c['postal']}</address>
                         <p class="mt-2 text-[13.5px] text-muted">Taught by {c['teacher']}</p>
@@ -215,21 +196,8 @@ def review_cards(limit=None, *, prefix=""):
                 </li>""" for i, r in enumerate(picked))
 
 
-def reviews_section():
-    """Real Google reviews in an auto-advancing carousel, or an honest empty state.
-
-    No AggregateRating / Review schema is emitted. These reviews live on the
-    centre's Google profile; marking them up here and feeding them back to
-    Google is self-serving review markup, which its guidelines prohibit and
-    which risks a manual action. They are presented as attributed quotes.
-
-    The carousel is the site's one piece of continuous non-user-triggered
-    motion, so it carries the controls that make that defensible: it pauses on
-    hover and on keyboard focus, stops for good the moment a visitor takes
-    control, has a real pause button, and does not auto-advance at all under
-    prefers-reduced-motion. Without JavaScript the track is still a plain
-    horizontally scrollable row of quotes - nothing is hidden behind the script.
-    """
+def reviews_section(limit=3):
+    """A visitor-controlled selection of attributed Google reviews."""
     if not C.REVIEWS:
         return f"""            <div class="border border-line rounded lift p-8 sm:p-10 max-w-2xl">
                 <p class="text-[15px] leading-relaxed text-muted">
@@ -242,7 +210,8 @@ def reviews_section():
                 </a>
             </div>"""
 
-    n = len(C.REVIEWS)
+    picked = C.REVIEWS[:limit]
+    n = len(picked)
     slides = "\n".join(f"""                    <div class="rev-slide pr-4 flex" role="group" aria-roledescription="review" aria-label="Review {i} of {n}">
                         <figure class="flex-1 flex flex-col border border-line rounded lift p-6 sm:p-7 bg-paper">
                             <blockquote class="clamp-2 display text-[19px] leading-[1.55] text-ink">&ldquo;{r['text']}&rdquo;</blockquote>
@@ -254,7 +223,7 @@ def reviews_section():
                                 {r['name']} <span aria-hidden="true">&middot;</span> <span class="text-muted">{r['when']}</span>
                             </figcaption>
                         </figure>
-                    </div>""" for i, r in enumerate(C.REVIEWS, 1))
+                    </div>""" for i, r in enumerate(picked, 1))
 
     return f"""            <p class="text-[15px] leading-relaxed text-ink/75 max-w-2xl">
                 {C.REVIEW_COUNT_CLAIM}. A selection, quoted as written.
@@ -272,11 +241,6 @@ def reviews_section():
                     <button type="button" class="rev-btn" data-rev-next aria-label="Next reviews">
                         {icon('chevron-right', 'w-4 h-4')}
                     </button>
-                    <button type="button" class="rev-btn" data-rev-toggle aria-label="Pause the reviews">
-                        <span data-rev-pause>{icon('pause', 'w-4 h-4')}</span>
-                        <span data-rev-play hidden>{icon('play', 'w-4 h-4')}</span>
-                    </button>
-                    <div class="rev-dots flex items-center ml-1" data-rev-dots></div>
                 </div>
             </div>"""
 
@@ -384,7 +348,7 @@ def photo_cta(key):
                 <div class="mt-7 flex flex-wrap gap-3">
                     <a href="{wa(TRIAL_MSG)}" target="_blank" rel="noopener"
                        class="inline-flex items-center px-5 py-3 bg-white text-ink font-medium rounded hover:bg-sand transition-colors">
-                        Book a 2-day trial
+                        Find a batch for your trial
                     </a>
                     <a href="#schedule"
                        class="inline-flex items-center px-5 py-3 border border-white/40 text-white font-medium rounded hover:border-white transition-colors">
@@ -433,11 +397,18 @@ def areas_block():
     return chips, guides
 
 
-LIGHTBOX = f"""    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
-        <button id="lightbox-close" type="button" aria-label="Close photo"
+def lightbox(tamil=False):
+    close, label = ("படத்தை மூடு", "படங்கள்") if tamil else ("Close photo", "Photo viewer")
+    return f"""    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="{label}" aria-hidden="true">
+        <button id="lightbox-close" type="button" aria-label="{close}"
                 class="absolute top-5 right-5 p-2 text-white/80 hover:text-white">{icon('x', 'w-7 h-7')}</button>
         <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
              alt="" class="max-w-full max-h-[85vh] object-contain rounded" decoding="async">
+        <div class="gallery-controls">
+            <button type="button" data-photo-prev aria-label="{'முந்தைய படம்' if tamil else 'Previous photo'}">←</button>
+            <p data-caption-output aria-live="polite"></p>
+            <button type="button" data-photo-next aria-label="{'அடுத்த படம்' if tamil else 'Next photo'}">→</button>
+        </div>
     </div>
 """
 
@@ -502,19 +473,21 @@ def build_index():
                     Yoga classes in New Perungalathur, Chennai
                 </h1>
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">
-                    Four small batches a day, Monday to Friday, for ladies, gents and
-                    children &mdash; most of whom had never done yoga before.
+                    Small weekday classes at SSM Nagar and Park 63, with every batch available online.
                 </p>
                 <div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-                    <a id="batch-cta" href="{wa(TRIAL_MSG)}" data-base="{wa(TRIAL_MSG)}"
-                       target="_blank" rel="noopener"
+                    <a href="#enquire"
                        class="inline-flex items-center px-8 py-4 bg-ink text-white font-medium rounded text-[17px] hover:bg-blue transition-colors">
-                        Book a 2-day trial
+                        Request a 2-day trial
                     </a>
                     <a href="#schedule" class="cue px-1 py-2 text-[15px] font-medium text-ink/70 hover:text-ink transition-colors">
-                        See the timetable {icon('chevron-down', 'w-4 h-4')}
+                        Find a batch {icon('chevron-down', 'w-4 h-4')}
                     </a>
                 </div>
+            </div>
+
+            <div class="hero__shot grade par mt-8 lg:mt-10">
+                {photo('ima6', cls='object-[center_38%]', eager=True, sizes=HERO_SIZES)}
             </div>
 
             <!-- Both centres, directly under the hero. They used to live only
@@ -525,10 +498,6 @@ def build_index():
             <ul class="mt-8 lg:mt-10 grid sm:grid-cols-2 gap-3 lg:gap-4 text-left">
 {centre_cards()}
             </ul>
-
-            <div class="hero__shot grade par mt-10 lg:mt-14">
-                {photo('ima6', cls='object-[center_38%]', eager=True, sizes=HERO_SIZES)}
-            </div>
         </div>
     </section>
 
@@ -540,13 +509,13 @@ def build_index():
             <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                 <div class="lg:col-span-5">
                     <p class="lbl">One day at the centre</p>
-                    <h2 class="mt-3 text-d2 text-ink">The room fills four times over</h2>
+                    <h2 class="mt-3 text-d2 text-ink">Find a class time that works for you</h2>
                     <p class="mt-5 text-[17px] leading-relaxed text-ink/75">
                         Pick the hour that suits your life. You can move between
                         batches when your week changes.
                     </p>
                     <ul class="mt-7 space-y-2.5 text-[15px] text-ink/80">
-                        <li class="flex items-center gap-2.5">{icon('check', 'w-4 h-4 text-blue shrink-0')}Monday to Friday, four times a day</li>
+                        <li class="flex items-center gap-2.5">{icon('check', 'w-4 h-4 text-blue shrink-0')}Weekday batches at SSM Nagar and Park 63</li>
                         <li class="flex items-center gap-2.5">{icon('check', 'w-4 h-4 text-blue shrink-0')}A ladies-only batch mid-morning</li>
                         <li class="flex items-center gap-2.5">{icon('check', 'w-4 h-4 text-blue shrink-0')}Online and in person</li>
                     </ul>
@@ -555,14 +524,10 @@ def build_index():
                 <div class="lg:col-span-7">
                     <div class="card p-4 sm:p-5">
                         <div class="flex items-baseline justify-between gap-4 px-[1.1rem] pt-1">
-                            <h3 class="display text-d4 text-ink">Today at the centre</h3>
+                            <h3 class="display text-d4 text-ink">Find a trial batch</h3>
                             <span class="pill pill--quiet">Mon&ndash;Fri</span>
                         </div>
-                        <p id="next-class" class="px-[1.1rem] mt-1 text-[13.5px] text-muted">Batches run Monday to Friday.</p>
-
-                        <ul class="mt-3">
-{batch_list()}
-                        </ul>
+                        {batch_panel()}
 
                         <p class="mx-[1.1rem] mt-3 pt-3.5 border-t border-line text-[13px] leading-relaxed text-muted">
                             Every batch is warm-up, asanas, pranayama and relaxation.
@@ -592,7 +557,7 @@ def build_index():
 {filters}
             </div>
 
-            <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+            <p id="filter-status" class="mt-3 text-sm text-muted" role="status" aria-live="polite"></p>
             <ul class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 {class_items}
             </ul>
@@ -731,7 +696,8 @@ def build_index():
                     photo to see it larger.
                 </p>
             </div>
-            <div class="mt-8 columns-2 sm:columns-3 lg:columns-4 xl:columns-6 gap-3">
+            {gallery_filters()}
+<div class="mt-8 columns-2 sm:columns-3 lg:columns-4 xl:columns-6 gap-3">
 {gallery(12)}
             </div>
 
@@ -758,9 +724,7 @@ def build_index():
                     All {len(C.REVIEWS)} reviews {icon('arrow-right', 'w-4 h-4')}
                 </a>
             </div>
-            <ul class="mt-8 grid md:grid-cols-3 gap-4">
-{review_cards(3)}
-            </ul>
+{reviews_section()}
         </div>
     </section>
 
@@ -816,104 +780,19 @@ def build_index():
             <div class="lg:col-span-6 reveal" id="enquire">
                 <h2 id="visit-h" class="text-d2 text-ink">Book a 2-day trial</h2>
                 <p class="mt-3 text-[16px] leading-relaxed text-ink/75 max-w-lg">
-                    Fill this in and it opens WhatsApp with your details ready to send. We
-                    will tell you which batches have room.
+                    Choose a centre, format, and batch, then ask the centre owner about a trial.
                 </p>
 
-                <form id="enquiry-form" class="mt-7 space-y-4 max-w-lg" novalidate>
-                    <div>
-                        <label for="f-name" class="block text-[13.5px] font-medium text-ink">Your name</label>
-                        <input id="f-name" name="name" type="text" autocomplete="name" required
-                               class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink placeholder:text-muted">
-                    </div>
-                    <div>
-                        <label for="f-phone" class="block text-[13.5px] font-medium text-ink">Phone number</label>
-                        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required
-                               class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink placeholder:text-muted">
-                    </div>
-                    <div class="sm:grid sm:grid-cols-2 sm:gap-4 space-y-4 sm:space-y-0">
-                        <div>
-                            <label for="f-batch" class="block text-[13.5px] font-medium text-ink">Preferred batch</label>
-                            <select id="f-batch" name="batch"
-                                    class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink">
-                                <option value="">No preference</option>
-{chr(10).join(f'                                <option>{lbl.replace("&ndash;", "-")}{" (ladies only)" if who == "Ladies only" else ""}</option>' for _, lbl, _, who, _ in C.BATCHES)}
-                            </select>
-                        </div>
-                        <div>
-                            <label for="f-mode" class="block text-[13.5px] font-medium text-ink">Format</label>
-                            <select id="f-mode" name="mode"
-                                    class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink">
-                                <option value="">Either</option>
-                                <option>At the centre</option>
-                                <option>Online</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div>
-                        <label for="f-notes" class="block text-[13.5px] font-medium text-ink">
-                            Anything the teacher should know
-                            <span class="font-normal text-muted">(optional)</span>
-                        </label>
-                        <textarea id="f-notes" name="notes" rows="3"
-                                  class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink placeholder:text-muted"
-                                  placeholder="Knee pain, PCOD, pregnancy, a goal you have in mind&hellip;"></textarea>
-                        <p class="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-                            Only shared with your teacher. See our
-                            <a href="privacy-policy.html" class="underline hover:text-ink">privacy policy</a>.
-                        </p>
-                    </div>
-                    <button type="submit"
-                            class="inline-flex items-center gap-2 px-5 py-3 bg-[#17843F] text-white font-medium rounded hover:bg-[#126B33] transition-colors">
-                        {icon('message-circle', 'w-4 h-4')}Open WhatsApp with my details
-                    </button>
-                    <p id="form-note" hidden role="status"
-                       class="text-[13.5px] leading-relaxed text-ink bg-paper border border-line rounded lift px-4 py-3">
-                        WhatsApp should have opened in a new tab with your message ready.
-                        Press send there and we will get back to you. If nothing opened,
-                        call us on <a href="{PHONE_HREF}" class="underline">{PHONE_TEXT}</a>.
-                    </p>
-                </form>
+                {trial_picker()}
             </div>
 
             <div class="lg:col-span-6 reveal" style="--d:90ms">
                 <h2 class="text-d2 text-ink">Visit us</h2>
 
-                <!-- bento: the map holds the wide tile, the three facts sit under it -->
-                <div class="bento mt-6 sm:grid-cols-2">
-                    <div class="sm:col-span-2 bg-paper">
-                        <iframe title="Map showing the Happy Yogis centre at SSM Nagar, New Perungalathur"
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.8938068!2d80.1131382!3d12.8938068!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5259bd7762301f%3A0xbb838e445fc93a!2sHAPPY%20YOGIS%20YOGA%20CENTRE!5e0!3m2!1sen!2sin!4v1234567890"
-                                width="100%" height="280" style="border:0;display:block" allowfullscreen=""
-                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
-                    <div class="bg-paper p-6">
-                        <p class="text-[13px] text-muted">SSM Nagar &middot; all four batches</p>
-                        <address class="mt-1.5 not-italic display text-d3 text-ink">SSM Nagar, New Perungalathur,<br>Chennai, Tamil Nadu 600063</address>
-                        <p class="mt-2 text-[14px] text-muted">Taught by Karthika</p>
-                        <a href="{PHONE_HREF}" class="mt-1 block py-1 text-[15px] font-medium text-ink hover:text-blue transition-colors">{PHONE_TEXT}</a>
-                        <a href="{MAPS}" target="_blank" rel="noopener"
-                           class="mt-3 py-1 inline-flex items-center gap-1.5 text-[14px] font-medium text-blue hover:underline">
-                            Get directions {icon('arrow-up-right', 'w-4 h-4')}
-                        </a>
-                    </div>
-                    <div class="bg-paper p-6">
-                        <p class="text-[13px] text-muted">Park 63 &middot; 5:30 &ndash; 6:30 am</p>
-                        <address class="mt-1.5 not-italic display text-d3 text-ink">Yoga Room, Tower 20,<br>Park 63, New Perungalathur</address>
-                        <p class="mt-2 text-[14px] text-muted">Taught by Surekha &middot; open since October</p>
-                        <a href="{SRIRAM['phone_href']}" class="mt-1 block py-1 text-[15px] font-medium text-ink hover:text-blue transition-colors">{SRIRAM['phone_text']}</a>
-                        <a href="{SRIRAM['maps']}" target="_blank" rel="noopener"
-                           class="mt-3 py-1 inline-flex items-center gap-1.5 text-[14px] font-medium text-blue hover:underline">
-                            Get directions {icon('arrow-up-right', 'w-4 h-4')}
-                        </a>
-                    </div>
-                    <div class="sm:col-span-2 bg-paper p-6">
-                        <p class="text-[13px] text-muted">Open</p>
-                        <p class="mt-1.5 text-[15px] leading-relaxed text-ink">{C.HOURS_TEXT}</p>
-                        <p class="text-[14px] text-muted">{C.CLOSED_TEXT}</p>
-                        <p class="mt-2 text-[14px] text-muted">Online classes run at all four times, from either centre.</p>
-                    </div>
-                </div>
+                <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+{centre_cards(level=3)}
+                </ul>
+                <p class="mt-4 text-sm text-muted">{C.CLOSED_TEXT}. Every batch is available online.</p>
             </div>
         </div>
     </section>
@@ -921,7 +800,7 @@ def build_index():
     </main>
 
 {footer()}
-{LIGHTBOX}
+{lightbox()}
 {SCRIPT}"""
     return h + body
 
@@ -1154,6 +1033,12 @@ def build_location(slug, cfg):
         </div>
     </article>
 
+    <section class="mx-auto max-w-6xl px-5 pb-16 sm:px-8" aria-label="Visit a centre">
+        <h2 class="text-d3 text-ink">Visit either centre</h2>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+{centre_cards(level=3)}
+        </ul>
+    </section>
     </main>
 
 {footer()}

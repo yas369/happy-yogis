@@ -63,7 +63,7 @@ def main():
 
     print("compiling Tailwind from that markup")
     r = subprocess.run(
-        ["npx", "tailwindcss", "-c", "tw.config.js", "-i", "tw.in.css",
+        [shutil.which("npx.cmd" if os.name == "nt" else "npx"), "tailwindcss", "-c", "tw.config.js", "-i", "tw.in.css",
          "-o", OUT, "--minify", "--content", f"{SCAN}/*.html"],
         cwd=HERE, capture_output=True, text=True)
     if r.returncode:
@@ -73,10 +73,8 @@ def main():
     print("pass 2: regenerating with the stylesheet inlined")
     generate(OUT)
 
-    subprocess.run([sys.executable, "sync_sprite.py"], cwd=HERE,
-                   capture_output=True, text=True)
-    subprocess.run([sys.executable, "sitemap.py"], cwd=HERE,
-                   capture_output=True, text=True)
+    for script in ("sync_sprite.py", "sitemap.py"):
+        subprocess.run([sys.executable, script], cwd=HERE, check=True)
 
     shutil.rmtree(SCAN, ignore_errors=True)
     print(f"done - {size:,} bytes of CSS inlined into every page")

@@ -20,7 +20,7 @@ site.webmanifest                      Add-to-home-screen metadata
 
 These were confirmed by the owner and must not be changed without asking:
 
-- **Four batches, Monday to Friday:** 5:30–6:15 am (45 min) · 6:15–7:15 am ·
+- **SSM Nagar batches, Monday to Friday:** 5:30–6:15 am (45 min) · 6:15–7:15 am ·
   10:00–11:00 am (**women only**) · 5:00–6:00 pm. There is no 8–9 am batch.
 - **Opening hours 5:30 am – 7:00 pm**, Mon–Fri. Closed weekends and public holidays.
 - **A 2-day trial. The price is deliberately not published anywhere on the site**,
@@ -30,16 +30,12 @@ These were confirmed by the owner and must not be changed without asking:
 - **No social media links.** `sameAs` was removed from the schema at the owner's
   instruction — do not re-add unverified profiles.
 
-## One centre
+## Centres and online batches
 
-Happy Yogis has a **single centre**, in SSM Nagar, New Perungalathur. There are
-no branches. The homepage "Areas we teach" section, both location pages and the
-LocalBusiness schema all say this explicitly — please keep it that way, because
-a page that reads like a Tambaram branch is both misleading to visitors and a
-Google Business Profile problem (you can only verify a location you occupy).
-
-The neighbourhood list on the homepage is what it says it is: where students
-travel in from, not places we teach.
+Happy Yogis operates in SSM Nagar and Park 63, both in New Perungalathur.
+SSM Nagar runs the four weekday batches listed above. Park 63 runs a
+5:30–6:30 am weekday batch. All batches are available online. The centre owner
+confirms trial availability, fees and any enrolment arrangements directly.
 
 ## Location pages
 
@@ -70,17 +66,7 @@ These carried over from the previous version of the site and are worth a check:
   are truncated with "… More". The 12 shown are curated from the complete ones
   and quoted as written. **Never quote a truncated review**, and never invent
   one. To refresh them, edit `REVIEWS` in the page source.
-- The reviews are a **carousel**: a scroll-snap track, two cards at a time from
-  768px and one below that, so it swipes natively on touch and scrolls with the
-  arrow keys. It loops seamlessly — the script appends a copy of the first page
-  after the last, scrolls forward onto it, then resets to the real first page on
-  identical pixels. That reset must not use `scrollTo({behavior:'auto'})`:
-  `auto` defers to the CSS `scroll-behavior`, which is `smooth` here, and the
-  carousel visibly rewinds through every page. `jumpTo()` drops the CSS rule for
-  the one assignment instead. The script sets the track's height to the cards actually in view,
-  which is why one very long quote does not leave a dead band under every short
-  one. Without JavaScript the track is still a scrollable row of all 12 quotes
-  and the controls stay hidden — nothing is hidden behind the script.
+- Reviews can be scrolled or advanced by the visitor. The track remains readable without JavaScript.
 - **No `AggregateRating` or `Review` schema is emitted, deliberately.** These
   reviews live on the centre's Google profile; marking them up here and feeding
   them back to Google is self-serving review markup, which its guidelines
@@ -275,19 +261,7 @@ that page's sprite, then:
 
 ## Styling
 
-Tailwind loads from the Play CDN, which compiles classes in the browser — zero
-friction to edit, but it ships the compiler to every visitor. A purged build of
-this site is about **23 KB minified** versus roughly 400 KB of CDN JavaScript:
-
-```bash
-npm install -D tailwindcss@3
-npx tailwindcss -c tailwind.config.js -i src.css -o styles.css --minify
-```
-
-with `content: ['./*.html']` and the colour/font `theme.extend` block copied
-from the inline `tailwind.config` script, then swap the CDN `<script>` for
-`<link rel="stylesheet" href="styles.css">`. Trade-off: after that, new utility
-classes only work once you re-run the build.
+Tailwind is compiled at build time. The site ships static HTML with self-hosted fonts and a small shared script.
 
 ## House style
 
@@ -332,37 +306,22 @@ The design deliberately avoids the generic template look. Please keep to this:
    nothing is ever hidden when the script does not run, and the whole thing is
    disabled under `prefers-reduced-motion`. **Never mark hero content** — the
    first screen must not wait on a script.
-3. The reviews carousel advancing, which earns it by being controllable (see
-   below).
+3. User-controlled gallery and review navigation.
 
 Everything else responds to a real action: expanding a batch, filtering
 classes, opening the menu, submitting the form.
 
-## The hero schedule panel
+## Trial finder and privacy
 
-The hero is built around the schedule rather than around a headline. The panel
-reads the visitor's clock and names the next batch; on a weekend or after the
-last class it points at the next weekday morning. Selecting a batch expands it
-and rewrites the call to action to name that batch.
+The homepages share a centre-aware timetable and WhatsApp enquiry picker.
+Times are shown in IST. The next-batch label uses the regular timetable;
+public-holiday closures and availability are confirmed by the centre owner.
+The prefilled message contains the selected centre, format and batch.
+A plain WhatsApp link and the phone number work without JavaScript.
 
-If you change a batch time, update `BATCHES` — the 24-hour `data-start` value on
-each row is what the next-class logic reads, so it must match the label.
+Both languages of the Privacy Policy and Terms of Service are generated from
+`src/legal.py`. Optional Google Analytics loads only after the visitor
+enables it in the footer. The website does not request contact or health
+details in the trial picker. Google Maps opens from directions links.
 
-## The enquiry form
-
-The form does not post anywhere. On submit it composes a WhatsApp message from
-the fields and opens `wa.me` — nothing is stored on the site and nothing reaches
-you until the visitor presses send in WhatsApp. That trade-off is deliberate (no
-third-party service, no signup), but it does mean **abandoned submissions are
-lost**. If you later want every submission captured, Vercel supports form
-handling and the privacy policy would need revisiting.
-
-The optional health box is covered by a dedicated clause in the privacy policy —
-if you change what the form collects, update that clause too.
-
-Keep one `<h1>` per page, heading levels in order, `alt` text that describes the
-actual photo (`alt=""` for decorative logos), `aria-expanded` in sync on the FAQ
-and menu toggles, and the `prefers-reduced-motion` block in the page `<style>`.
-
-Header and footer are duplicated across all five pages — if you change one,
-change them all.
+See [the source guide](src/README.md) for the build and validation commands.
