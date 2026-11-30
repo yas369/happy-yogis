@@ -634,6 +634,77 @@ CSS = FONT_FACE + TAILWIND + """
             }
         }
 
+
+        /* A full-bleed class photograph with a separate, legible booking panel. */
+        .studio-hero { padding-top:4rem; }
+        .studio-hero__grid { display:grid; position:relative; isolation:isolate; }
+        .studio-hero .hero__shot { grid-row:1; aspect-ratio:1.68; border-radius:0; box-shadow:none; }
+        .studio-hero .hero__shot img { object-position:center 42%; }
+        .studio-hero__copy { grid-row:2; background:var(--ink); padding:1.45rem 1.25rem 1.75rem; min-width:0; }
+        .studio-hero .studio-hero__copy h1 { margin-inline:0; color:var(--paper); max-width:none;
+            font-size:clamp(2.65rem, 8vw, 4.35rem); line-height:.98; }
+        .studio-hero h1 span { display:block; color:var(--paper); }
+        :lang(ta) .studio-hero .studio-hero__copy h1 { font-size:clamp(1.9rem, 5.6vw, 3.25rem); line-height:1.17; }
+        .studio-hero .studio-hero__copy .lbl, .studio-hero .studio-hero__copy .lede { color:var(--line); }
+        .studio-hero .lede { margin-inline:0; max-width:36ch; }
+        .studio-hero .lbl { margin:0; }
+        .studio-hero .studio-hero__primary { background:var(--paper); color:var(--ink); min-height:44px; }
+        .studio-hero .studio-hero__primary:hover { background:var(--line); color:var(--ink); }
+        .studio-hero .studio-hero__secondary { min-height:44px; color:var(--paper); display:inline-flex;
+            align-items:center; text-decoration:underline; text-underline-offset:.28em; }
+        .studio-hero__copy a:focus-visible { outline-color:var(--paper); }
+        .studio-location-strip { background:var(--sand); border-bottom:1px solid var(--line); }
+        .studio-location-strip__inner { display:grid; max-width:72rem; margin:0 auto; padding-inline:1.25rem; }
+        .studio-location-strip__inner > li+li { border-top:1px solid var(--line); }
+        .studio-location-strip__inner .card { border:0; border-radius:0; background:transparent; padding:.9rem 0 1rem; }
+        @media (min-width:640px) {
+            .studio-location-strip__inner { grid-template-columns:1fr 1fr; gap:1.5rem; padding-inline:2rem; }
+            .studio-location-strip__inner > li+li { border-top:0; border-left:1px solid var(--line); padding-left:1.5rem; }
+        }
+        @media (min-width:900px) {
+            .studio-hero .hero__shot { grid-area:1/1; aspect-ratio:auto; height:clamp(31rem,45vw,43rem); }
+            .studio-hero .hero__shot img { object-position:50% 41%; }
+            .studio-hero__copy { grid-area:1/1; z-index:1; align-self:end; justify-self:start;
+                width:min(43vw,37rem); margin-left:max(2rem, calc((100% - 68rem)/2));
+                margin-bottom:clamp(1.2rem,3vw,3.5rem); padding:clamp(1.5rem,2.7vw,2.65rem); }
+            .studio-hero .studio-hero__copy h1 { font-size:clamp(2.8rem,4.3vw,4.35rem); }
+        }
+        @media (prefers-reduced-motion:no-preference) {
+            @keyframes studio-type-enter { from { transform:translateY(12px); } to { transform:translateY(0); } }
+            .js .studio-hero .enter > * { animation-name:studio-type-enter; animation-duration:.72s; }
+            .studio-hero .hero__shot picture { display:block; height:100%; animation:studio-photo-enter .95s var(--ease) both; }
+            @keyframes studio-photo-enter { from { scale:1.045; } to { scale:1; } }
+        }
+
+        /* The original photos keep their natural proportions in the moving rail. */
+        .studio-reel { position:relative; margin-top:1.15rem; }
+        @media (min-width:1100px) {
+            .studio-reel__track { margin-right:calc((100% - 100vw)/2 + 1rem); }
+        }
+        .studio-reel__hint { margin:0 0 .75rem; font-size:.875rem; color:var(--muted); }
+        .studio-reel__track { --reel-photo-height:clamp(11rem, 22vw, 18.5rem);
+            display:flex; align-items:center; gap:clamp(.6rem, 1.5vw, 1rem);
+            padding:.3rem .3rem .55rem; overflow-x:auto; overscroll-behavior-x:contain;
+            scroll-behavior:auto; outline-offset:4px; }
+        .studio-reel__track[data-moving] { scrollbar-width:none; }
+        .studio-reel__track[data-moving]::-webkit-scrollbar { display:none; }
+        .studio-reel__track .gallery-item { flex:0 0 auto;
+            width:min(calc(var(--reel-photo-height) * var(--photo-ratio)), 79vw);
+            padding:0; border:0; background:none; border-radius:.7rem; overflow:hidden;
+            cursor:zoom-in; }
+        .studio-reel__track[data-dragging], .studio-reel__track[data-dragging] .gallery-item {
+            cursor:grabbing; user-select:none;
+        }
+        .studio-reel__track .studio-reel__image { display:block; width:100%; height:auto;
+            transition:scale .35s var(--ease); }
+        @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+            .studio-reel__track .gallery-item:hover .studio-reel__image { scale:1.025; }
+        }
+        .studio-reel__pause { position:absolute; right:0; top:0; z-index:2; min-height:44px;
+            background:var(--paper); color:var(--ink); border:1px solid var(--line); padding:0 .7rem; border-radius:.35rem; }
+        .studio-reel__pause:not(:focus) { clip-path:inset(50%); pointer-events:none; }
+
+
         /* The scroll cue: a quiet second action beside the primary one. The
            chevron nudges on its own so the pair reads as "there is more
            below" rather than as two buttons of equal weight. */

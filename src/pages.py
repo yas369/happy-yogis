@@ -8,7 +8,7 @@ from build import (head, nav, footer, SCRIPT, icon, wa, BASE, PHONE_HREF,
                    PHONE_TEXT, MAPS, JOURNAL)
 import content as C
 from blog import newest_first
-from discovery import batch_panel, trial_picker, gallery_filters
+from discovery import batch_panel, trial_picker
 
 # The site root, derived from this file's location so a clone works
 # wherever it sits. HAPPY_YOGIS_ROOT overrides it if ever needed.
@@ -91,20 +91,37 @@ def gallery(limit=None):
     # whole page. Twelve still reads as "plenty of real photographs", and the
     # rest keep their sitemap entries through the blog, area and event pages
     # that also carry them.
-    for i, k in enumerate(C.GALLERY if limit is None else C.GALLERY[:limit]):
+    keys = C.GALLERY if limit is None else C.GALLERY[:limit]
+    # Open on a weekday class before introducing the event photographs.
+    for k in sorted(keys, key=lambda key: key in C.BEACH):
         w, h = Image.open(os.path.join(OUT, f"{k}-sm.jpg")).size
         caption = alt_text(k)
-        category = "event" if k in C.BEACH or k in {"ima22", "ima23", "ima24", "ima25", "ima26"} else "studio" if k in {"ima1", "ima6", "ima8"} else "class"
-        tiles.append(f"""                <button type="button" data-gallery-group="{category}" class="gallery-item group block w-full mb-4 break-inside-avoid overflow-hidden rounded reveal" style="--d:{i * 45}ms"
+        tiles.append(f"""                <button type="button" class="gallery-item" style="--photo-ratio:{w/h:.5f}"
                         data-full="{ASSET_PREFIX}{k}.jpeg" data-full-webp="{ASSET_PREFIX}{k}.webp" data-caption="{caption}">
                     <picture>
                         <source srcset="{ASSET_PREFIX}{k}-sm.webp" type="image/webp">
                         <img src="{ASSET_PREFIX}{k}-sm.jpg" width="{w}" height="{h}" alt="{caption}"
-                             class="block w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
+                             class="studio-reel__image"
                              loading="lazy" decoding="async">
                     </picture>
                 </button>""")
     return "\n".join(tiles)
+
+
+def studio_reel(tamil=False):
+    hint = ("படங்களை நகர்த்த இழுக்கவும் அல்லது அம்புக்குறி விசைகளைப் பயன்படுத்தவும்."
+            if tamil else "Swipe, drag, or use the arrow keys to browse.")
+    pause = "பட நகர்வை இடைநிறுத்து" if tamil else "Pause photo movement"
+    resume = "பட நகர்வைத் தொடங்கு" if tamil else "Resume photo movement"
+    return f"""            <div class="studio-reel" data-studio-reel>
+                <p id="studio-reel-hint" class="studio-reel__hint">{hint}</p>
+                <button class="studio-reel__pause" type="button" hidden data-reel-pause
+                        data-running-label="{pause}" data-paused-label="{resume}">{pause}</button>
+                <div class="studio-reel__track" tabindex="0" role="region"
+                     aria-labelledby="studio-h" aria-describedby="studio-reel-hint">
+{gallery(12)}
+                </div>
+            </div>"""
 
 
 def _pills(items):
@@ -268,8 +285,7 @@ def alt_text(key):
 # directly. One lookup, so a change in content.py reaches all of them.
 SRIRAM = C.CENTRE["sriram"]
 
-HERO_SIZES = ("(min-width:1216px) 1152px, (min-width:640px) calc(100vw - 4rem), "
-              "calc(100vw - 2.5rem)")
+HERO_SIZES = "100vw"
 
 
 def photo(key, *, cls, sizes, box=None, priority=False, eager=False, caption=None):
@@ -436,12 +452,6 @@ def build_index():
     h = head(title="Yoga Centre in New Perungalathur, Chennai | Happy Yogis",
              desc=("Yoga classes in New Perungalathur for ladies, gents and children. "
                    "Four batches daily, Mon-Fri, plus online classes. 2-day trial."),
-             # No hero preload. It had one while the photograph was the
-             # largest paint, but both centres now sit between the buttons
-             # and the photograph, which puts the photograph below the fold
-             # and makes the headline the LCP element - measured, not
-             # assumed. A high-priority preload for an offscreen image only
-             # takes bandwidth from the two fonts the headline is waiting on.
              path="", schema=schema,
              alt=("ta", "ta/index.html"))
 
@@ -452,50 +462,35 @@ def build_index():
 {nav(home=True, alt_href="/ta/index.html")}
     <main id="main">
 
-    <!-- The opening screen. Near-white: the headline is dark type on paper at
-         the top of the display scale, with air around it, and the photograph
-         sits beneath as a contained band. It used to be the photograph edge to
-         edge with white type over a scrim, which meant the first thing a
-         visitor met was a dark panel and the headline could only ever be as
-         light as the scrim allowed.
-
-         Nothing here is marked .reveal - the first screen must never wait on a
-         script - and the photograph is outside .enter for the same reason: an
-         element animating up from opacity 0 is not painted, so wrapping it
-         would have pushed the largest paint later rather than earlier. -->
-    <section aria-labelledby="hero-h" class="hero pt-20 lg:pt-24 pb-14 lg:pb-20">
-        <div class="hero__wash" role="presentation"></div>
-
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="enter text-center">
+    <!-- The hero photo retains explicit dimensions and paints without the entrance script. -->
+    <section aria-labelledby="hero-h" class="hero studio-hero">
+        <div class="studio-hero__grid">
+            <div class="studio-hero__copy enter">
                 <p class="lbl">SSM Nagar and Park&nbsp;63 &middot; New Perungalathur, Chennai</p>
                 <h1 id="hero-h" class="mt-4 text-d1 text-ink mx-auto">
-                    Yoga classes in New Perungalathur, Chennai
+                    Yoga classes in <span>New Perungalathur.</span>
                 </h1>
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">
                     Small weekday classes at SSM Nagar and Park 63, with every batch available online.
                 </p>
-                <div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-                    <a href="#enquire"
-                       class="inline-flex items-center px-8 py-4 bg-ink text-white font-medium rounded text-[17px] hover:bg-blue transition-colors">
-                        Request a 2-day trial
+                <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a href="#schedule"
+                       class="studio-hero__primary inline-flex items-center px-7 py-3.5 bg-blue text-white font-medium rounded text-[17px] hover:bg-ink transition-colors">
+                        Find a batch
                     </a>
-                    <a href="#schedule" class="cue px-1 py-2 text-[15px] font-medium text-ink/70 hover:text-ink transition-colors">
-                        Find a batch {icon('chevron-down', 'w-4 h-4')}
+                    <a href="#enquire" class="studio-hero__secondary px-1 py-2 text-[15px] font-medium text-blue hover:text-ink transition-colors">
+                        Request a 2-day trial
                     </a>
                 </div>
             </div>
 
-            <div class="hero__shot grade par mt-8 lg:mt-10">
-                {photo('ima6', cls='object-[center_38%]', eager=True, sizes=HERO_SIZES)}
+            <div class="hero__shot grade par">
+                {photo('ima6', cls='object-[center_38%]', priority=True, sizes=HERO_SIZES)}
+            </div>
             </div>
 
-            <!-- Both centres, directly under the hero. They used to live only
-                 in the Visit panel nine sections down, so "where is it?" - the
-                 first question a local business gets - needed a long scroll.
-                 Each card carries the address, who teaches, when it runs and
-                 a directions link straight to its own Google pin. -->
-            <ul class="mt-8 lg:mt-10 grid sm:grid-cols-2 gap-3 lg:gap-4 text-left">
+        <div class="studio-location-strip">
+            <ul class="studio-location-strip__inner">
 {centre_cards()}
             </ul>
         </div>
@@ -690,16 +685,12 @@ def build_index():
     <section id="studio" aria-labelledby="studio-h" class="py-16 lg:py-24 bg-sand border-y border-line">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="max-w-xl reveal">
-                <h2 id="studio-h" class="text-d2 text-ink">Inside the centre</h2>
+                <h2 id="studio-h" class="text-d2 text-ink">Classes and community</h2>
                 <p class="mt-3 text-[16px] leading-relaxed text-ink/75">
-                    Real batches, real students, photographed at the centre. Select any
-                    photo to see it larger.
+                    Photos from weekday classes and Happy Yogis events. Open any photo to see it larger.
                 </p>
             </div>
-            {gallery_filters()}
-<div class="mt-8 columns-2 sm:columns-3 lg:columns-4 xl:columns-6 gap-3">
-{gallery(12)}
-            </div>
+{studio_reel()}
 
             <div class="mt-10 reveal">
                 <h3 class="text-[13.5px] font-medium text-ink">The stories behind the photos</h3>

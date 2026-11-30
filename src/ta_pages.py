@@ -299,32 +299,30 @@ def build_index():
          large, light headline, with the class photograph beneath it as a
          contained band. Tamil sets wider than Latin at the same size, so the
          headline keeps its own measure (26ch, set in build.py). -->
-    <section aria-labelledby="hero-h" class="hero pt-20 lg:pt-24 pb-14 lg:pb-20">
-        <div class="hero__wash" role="presentation"></div>
-
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="enter text-center">
+    <section aria-labelledby="hero-h" class="hero studio-hero">
+        <div class="studio-hero__grid">
+            <div class="studio-hero__copy enter">
                 <p class="lbl">{T.EYEBROW}</p>
                 <h1 id="hero-h" class="mt-4 text-d1 text-ink mx-auto">{T.H1}</h1>
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">{T.LEDE}</p>
-                <div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-                    <a href="#enquire"
-                       class="inline-flex items-center px-8 py-4 bg-ink text-white font-medium rounded text-[17px] hover:bg-blue transition-colors">
-                        இரண்டு நாள் அறிமுக வகுப்பைக் கேளுங்கள்
+                <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a href="#schedule"
+                       class="studio-hero__primary inline-flex items-center px-7 py-3.5 bg-blue text-white font-medium rounded text-[17px] hover:bg-ink transition-colors">
+                        வகுப்பு நேரத்தைக் கண்டறியுங்கள்
                     </a>
-                    <a href="#schedule" class="cue px-1 py-2 text-[15px] font-medium text-ink/70 hover:text-ink transition-colors">
-                        வகுப்பு நேரத்தைக் கண்டறியுங்கள் {B.icon('chevron-down', 'w-4 h-4')}
+                    <a href="#enquire" class="studio-hero__secondary px-1 py-2 text-[15px] font-medium text-blue hover:text-ink transition-colors">
+                        இரண்டு நாள் அறிமுக வகுப்பைக் கேளுங்கள்
                     </a>
                 </div>
             </div>
 
-            <div class="hero__shot grade par mt-8 lg:mt-10">
-                {P.photo('ima6', cls='object-[center_38%]', eager=True, sizes=P.HERO_SIZES)}
+            <div class="hero__shot grade par">
+                {P.photo('ima6', cls='object-[center_38%]', priority=True, sizes=P.HERO_SIZES)}
+            </div>
             </div>
 
-            <!-- Both centres, directly under the hero - same as the English
-                 page. They were only in the Visit panel far down the page. -->
-            <ul class="mt-8 lg:mt-10 grid sm:grid-cols-2 gap-3 lg:gap-4 text-left">
+        <div class="studio-location-strip">
+            <ul class="studio-location-strip__inner">
 {centre_cards()}
             </ul>
         </div>
@@ -479,13 +477,10 @@ def build_index():
     <section id="studio" aria-labelledby="studio-h" class="py-16 lg:py-24">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="max-w-xl reveal">
-                <h2 id="studio-h" class="text-d2 text-ink">{T.STUDIO_H}</h2>
-                <p class="mt-3 text-[16px] leading-relaxed text-ink/75">{T.STUDIO_INTRO}</p>
+                <h2 id="studio-h" class="text-d2 text-ink">வகுப்புகளும் நிகழ்வுகளும்</h2>
+                <p class="mt-3 text-[16px] leading-relaxed text-ink/75">வாரநாள் வகுப்புகளிலும் Happy Yogis நிகழ்வுகளிலும் எடுத்த படங்கள். பெரிதாகப் பார்க்க ஒரு படத்தைத் தேர்ந்தெடுங்கள்.</p>
             </div>
-{P.gallery_filters(tamil=True)}
-            <div class="mt-10 columns-2 lg:columns-3 xl:columns-4 gap-4">
-{P.gallery(12)}
-            </div>
+{P.studio_reel(tamil=True)}
         </div>
     </section>
 
