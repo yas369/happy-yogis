@@ -74,14 +74,6 @@ def trial_picker(tamil=False):
     </div>'''
 
 
-def gallery_filters(tamil=False):
-    labels = ("அனைத்தும்", "மையம்", "வகுப்புகள்", "நிகழ்வுகள்") if tamil else ("All photos", "Studio", "Classes", "Events")
-    buttons = "".join(f'<button type="button" class="filter min-h-[44px] rounded-full border border-line px-4 text-sm" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>'
-                      for key, label in zip(("all", "studio", "class", "event"), labels))
-    title = "படங்கள்" if tamil else "Photo categories"
-    return f'<div data-gallery-filters data-enhanced hidden class="my-5 flex flex-wrap gap-2" role="group" aria-label="{title}">{buttons}</div>'
-
-
 TOPICS = (("all", "All posts", "அனைத்தும்"), ("start", "Starting yoga", "யோகா தொடங்க"),
           ("kids", "Kids", "குழந்தைகள்"), ("timing", "Class timings", "வகுப்பு நேரங்கள்"),
           ("studio", "Studio news", "மையச் செய்திகள்"))

@@ -85,13 +85,139 @@ setUpFilter([...document.querySelectorAll('button.filter[data-group]')],
     document.getElementById('filter-status'),
     count => tamil ? count + ' வகுப்புகள்' : count + (count === 1 ? ' class shown' : ' classes shown'));
 
-const galleryFilters = document.querySelector('[data-gallery-filters]');
-if (galleryFilters) {
-    setUpFilter([...galleryFilters.querySelectorAll('button')],
-        [...document.querySelectorAll('[data-gallery-group]')],
-        element => element.dataset.filter || element.dataset.galleryGroup);
-    show(galleryFilters);
+const reel = document.querySelector('[data-studio-reel]');
+if (reel) {
+    const track = reel.querySelector('.studio-reel__track');
+    const toggle = reel.querySelector('[data-reel-pause]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reduce.matches;
+    let visible = false;
+    let hovering = false;
+    let frame = 0;
+    let lastTime = 0;
+    let direction = 1;
+    let offset = 0;
+    let width = 0;
+    let pointer;
+    let dragged = false;
+
+    function animate(time) {
+        const elapsed = lastTime ? Math.min(40, time - lastTime) : 0;
+        lastTime = time;
+        offset += direction * elapsed * .025;
+        if (offset >= width) {
+            offset = width;
+            direction = -1;
+        } else if (offset <= 0) {
+            offset = 0;
+            direction = 1;
+        }
+        track.scrollLeft = offset;
+        frame = requestAnimationFrame(animate);
+    }
+
+    function sync() {
+        const moving = visible && width > 0 && !paused && !hovering
+            && !document.hidden && !reel.contains(document.activeElement);
+        if (moving && !frame) {
+            lastTime = 0;
+            offset = track.scrollLeft;
+            frame = requestAnimationFrame(animate);
+        } else if (!moving && frame) {
+            cancelAnimationFrame(frame);
+            frame = 0;
+        }
+    }
+
+    function setPaused(value) {
+        paused = value;
+        toggle.textContent = paused ? toggle.dataset.pausedLabel : toggle.dataset.runningLabel;
+        sync();
+    }
+
+    function resize() {
+        width = Math.max(0, track.scrollWidth - track.clientWidth);
+        sync();
+    }
+
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setPaused(!paused));
+    // Progressive enhancement retains the native scrollbar without scripting.
+    track.setAttribute('data-moving', '');
+    new ResizeObserver(resize).observe(track);
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+    }, {threshold:.35}).observe(track);
+    reduce.addEventListener('change', () => setPaused(reduce.matches));
+    setPaused(paused);
+    document.addEventListener('visibilitychange', sync);
+    reel.addEventListener('focusin', sync);
+    reel.addEventListener('focusout', () => requestAnimationFrame(sync));
+    track.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        hovering = true;
+        sync();
+    });
+    track.addEventListener('pointerleave', () => {
+        hovering = false;
+        if (pointer && !dragged) pointer = undefined;
+        sync();
+    });
+    track.addEventListener('pointerdown', event => {
+        dragged = false;
+        if (event.pointerType !== 'mouse') {
+            setPaused(true);
+        } else if (event.button === 0) {
+            pointer = {id:event.pointerId, x:event.clientX, start:track.scrollLeft};
+        }
+    });
+    track.addEventListener('pointermove', event => {
+        if (pointer?.id !== event.pointerId) return;
+        const delta = event.clientX - pointer.x;
+        if (!dragged && Math.abs(delta) < 7) return;
+        if (!dragged) {
+            dragged = true;
+            setPaused(true);
+            track.setPointerCapture(event.pointerId);
+            track.setAttribute('data-dragging', '');
+        }
+        track.scrollLeft = pointer.start - delta;
+    });
+    function endDrag() {
+        pointer = undefined;
+        track.removeAttribute('data-dragging');
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('dragstart', event => event.preventDefault());
+    track.addEventListener('click', event => {
+        if (dragged && event.detail) {
+            event.preventDefault();
+            event.stopPropagation();
+            dragged = false;
+        } else if (event.target.closest('.gallery-item')) {
+            setPaused(true);
+        }
+    }, true);
+
+    track.addEventListener('keydown', event => {
+        if (event.target !== track) return;
+        if (event.key === ' ') {
+            event.preventDefault();
+            setPaused(!paused);
+            return;
+        }
+        const step = Math.round(track.clientWidth * .65);
+        const destinations = {ArrowLeft: track.scrollLeft - step, ArrowRight: track.scrollLeft + step,
+            Home: 0, End: width};
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        setPaused(true);
+        track.scrollTo({left: destinations[event.key], behavior: reduce.matches ? 'instant' : 'smooth'});
+    });
 }
+
 
 const topics = document.querySelector('[data-journal-topics]');
 if (topics) {
