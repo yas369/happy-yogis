@@ -22,6 +22,8 @@ UL = ('mt-4 space-y-2.5 text-[16px] leading-relaxed text-ink/80 '
       'list-disc pl-5 marker:text-muted')
 
 
+from discovery import article_contents, post_topic, topic_buttons
+
 def para(*paragraphs):
     """Body copy. Each argument is one paragraph."""
     return "\n".join(f'            <p class="{P}">{t}</p>' for t in paragraphs)
@@ -132,7 +134,7 @@ DISCLAIMER = """
                     prescribe treatment, or give dietary or medical advice, and students
                     practise within their own limits and at their own risk. Our
                     <a href="terms-of-service.html" class="underline hover:text-ink">terms of
-                    service</a> set out the health disclaimer and limitation of liability
+                    service</a> explain participation and health guidance
                     that apply.
                 </p>
             </div>
@@ -1066,7 +1068,7 @@ def build_index_page():
     # day, each a date over a serif title over two grey lines, were impossible
     # to tell apart - and looked exactly like the timetable and the class list
     # on the home page. Every post already names a photograph.
-    entries = "\n".join(f"""            <li class="reveal" style="--d:{min(i, 3) * 60}ms">
+    entries = "\n".join(f"""            <li data-topic="{post_topic(p['slug'])}" class="reveal" style="--d:{min(i, 3) * 60}ms">
                 <a href="{p['slug']}" class="post tile !p-3 sm:!p-4">
                     <span class="post__img">
                         {thumb(p['photo'])}
@@ -1103,7 +1105,8 @@ def build_index_page():
             work around the things people arrive with.
         </p>
 
-        <ul class="mt-12 grid gap-4">
+        {topic_buttons(p["slug"] for p in POSTS)}
+        <ul class="mt-6 grid gap-4">
 {entries}
         </ul>
     </div>
@@ -1118,10 +1121,10 @@ def build_index_page():
 def build_post(p):
     # A section body is either a plain sentence (one paragraph) or ready markup.
     sections = "\n".join(
-        f"""            <h2 class="text-d2 text-ink mt-12">{t}</h2>\n"""
+        f"""            <h2 id="article-section-{i}" class="text-d2 text-ink mt-12">{t}</h2>\n"""
         + (body if body.lstrip().startswith("<")
            else f'            <p class="{P.replace("mt-4", "mt-3")}">{body}</p>')
-        for t, body in p["body"])
+        for i, (t, body) in enumerate(p["body"], 1))
 
     short = ""
     if p.get("short"):
@@ -1171,6 +1174,7 @@ def build_post(p):
         <h1 class="mt-2 text-d1 text-ink">{p['title']}</h1>
         <p class="mt-5 text-[17px] leading-relaxed text-ink/80">{p['standfirst']}</p>
 {short}
+{article_contents(p["body"])}
 
         <!-- The lead image is the largest thing on the first screen, so it
              carries the real widths and is fetched eagerly. Left lazy it was

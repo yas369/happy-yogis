@@ -21,6 +21,8 @@ import ta_strings as T
 OUT = os.path.join(B.OUT, "ta")
 
 
+from discovery import article_contents, post_topic, topic_buttons
+
 def wa(msg):
     return B.wa(msg)
 
@@ -82,20 +84,21 @@ def footer():
             <div class="mt-12 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[13px]">
                 <p>&copy; 2026 Happy Yogis Yoga Centre</p>
                 <p class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                    <a href="/privacy-policy.html" hreflang="en" lang="en" class="inline-block py-1 hover:text-white transition-colors">{F["privacy"]}</a>
-                    <a href="/terms-of-service.html" hreflang="en" lang="en" class="inline-block py-1 hover:text-white transition-colors">{F["terms"]}</a>
+                    <a href="/ta/privacy-policy.html" hreflang="ta" class="inline-block py-1 hover:text-white transition-colors">{F["privacy"]}</a>
+                    <a href="/ta/terms-of-service.html" hreflang="ta" class="inline-block py-1 hover:text-white transition-colors">{F["terms"]}</a>
                     <a href="{PAGE_EN_ABS[CURRENT[0]]}" hreflang="en" lang="en" class="inline-block py-1 hover:text-white transition-colors">{F["english"]}</a>
                 </p>
             </div>
         </div>
+    {B.analytics_settings(tamil=True)}
     </footer>
-{B.welcome_popup()}
+
 """
 
 
 # --------------------------------------------------------------- fragments
 
-def centre_cards():
+def centre_cards(level=2):
     """Both centres as cards under the hero - see pages.centre_cards."""
     out = []
     for i, c in enumerate(C.CENTRES):
@@ -107,7 +110,7 @@ def centre_cards():
         out.append(f"""                <li>
                     <div class="card h-full p-5 sm:p-6">
                         <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
-                            <h2 class="display text-d3 text-ink">{T.CENTRE_NAMES[i]}</h2>
+                            <h{level} class="display text-d3 text-ink">{T.CENTRE_NAMES[i]}</h{level}>
                             <span class="pill {'pill--blue' if i == 0 else 'pill--quiet'} shrink-0">{T.CENTRE_BADGES[i]}</span>
                         </div>
                         <address class="mt-2 not-italic text-[14.5px] leading-relaxed text-muted">{T.CENTRE_STREETS[i]}</address>
@@ -118,33 +121,11 @@ def centre_cards():
     return "\n".join(out)
 
 
-def batch_list():
-    """Same slots as the English timetable - see pages.batch_list."""
-    rows = []
-    for i, (t24, label, length, who, _note) in enumerate(C.BATCHES):
-        plain = label.replace("&ndash;", "-")
-        ta_who = T.LADIES_ONLY if who == "Ladies only" else T.EVERYONE
-        pill = "pill--blue" if who == "Ladies only" else "pill--quiet"
-        mins = length.split()[0]
-        rows.append(f"""                    <li>
-                        <button type="button" class="batch slot group w-full text-left" data-start="{t24}" data-label="{plain}"
-                                aria-expanded="false" aria-controls="batch-d{i}">
-                            <span class="slot__t">{label}</span>
-                            <span class="pill {pill}">{ta_who}</span>
-                            <span class="slot__m">{mins} {T.MIN}</span>
-                        </button>
-                        <div id="batch-d{i}" class="batch-detail">
-                            <p class="px-[1.1rem] pb-4 text-[14px] leading-relaxed text-muted max-w-md">{T.BATCH_NOTES[i]}</p>
-                        </div>
-                    </li>""")
-    return "\n".join(rows)
-
-
 def classes_section():
     """Same tiles as the English grid - see pages.classes_section."""
     groups = [g for g, _ in T.CLASS_GROUPS]
     def chip(g, label, on):
-        return (f'                    <button type="button" class="filter px-3.5 py-2 text-[13.5px] '
+        return (f'                    <button type="button" class="filter min-h-[44px] px-3.5 py-2 text-[13.5px] '
                 f'border border-line rounded-full text-ink transition-colors" '
                 f'data-group="{g}" aria-pressed="{"true" if on else "false"}">{label}</button>')
     filters = [chip("all", T.EVERYTHING, True)] + [chip(g, g, False) for g in groups]
@@ -161,6 +142,7 @@ def classes_section():
                         <span class="tile__i">{B.icon(ic, 'w-[1.15rem] h-[1.15rem]')}</span>
                         <h3 class="display text-d3 text-ink">{name}</h3>
                         <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{desc}</p>
+                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">இந்த வகுப்பைப் பற்றி கேளுங்கள்</a>
                     </div>
                 </li>""")
     return "\n".join(filters), "\n".join(items)
@@ -181,7 +163,7 @@ def health_list():
 def faq_list():
     return "\n".join(f"""                <div class="faq-item border-b border-line">
                     <h3>
-                        <button type="button" class="faq-q w-full flex items-start justify-between gap-6 py-5 text-left">
+                        <button type="button" class="faq-q min-h-[44px] w-full flex items-start justify-between gap-6 py-5 text-left">
                             <span class="text-[16px] font-medium text-ink">{q}</span>
                             <span class="shrink-0 mt-0.5 text-muted">{B.icon('plus', 'w-5 h-5')}</span>
                         </button>
@@ -195,7 +177,7 @@ def reviews_section():
     review would put words in a named person's mouth that they never said, so
     only the framing around them is Tamil."""
     n = len(C.REVIEWS)
-    slides = "\n".join(f"""                    <div class="rev-slide pr-4 flex" role="group" aria-roledescription="review" aria-label="Review {i} of {n}">
+    slides = "\n".join(f"""                    <div class="rev-slide pr-4 flex" role="group" aria-roledescription="review" aria-label="{n} இல் மதிப்புரை {i}">
                         <figure class="flex-1 flex flex-col border border-line rounded lift p-6 sm:p-7 bg-paper">
                             <blockquote lang="en" class="clamp-2 display text-[19px] leading-[1.55] text-ink">&ldquo;{r['text']}&rdquo;</blockquote>
                             <a href="{C.REVIEWS_URL}" target="_blank" rel="noopener"
@@ -219,13 +201,8 @@ def reviews_section():
 {slides}
                 </div>
                 <div class="rev-controls mt-6 items-center gap-2">
-                    <button type="button" class="rev-btn" data-rev-prev aria-label="Previous">{B.icon('chevron-left', 'w-5 h-5')}</button>
-                    <button type="button" class="rev-btn" data-rev-next aria-label="Next">{B.icon('chevron-right', 'w-5 h-5')}</button>
-                    <button type="button" class="rev-btn" data-rev-toggle aria-label="Pause">
-                        <span data-rev-pause>{B.icon('pause', 'w-4 h-4')}</span>
-                        <span data-rev-play hidden>{B.icon('play', 'w-4 h-4')}</span>
-                    </button>
-                    <div class="flex items-center gap-1.5 ml-2" data-rev-dots></div>
+                    <button type="button" class="rev-btn" data-rev-prev aria-label="முந்தைய மதிப்புரைகள்">{B.icon('chevron-left', 'w-5 h-5')}</button>
+                    <button type="button" class="rev-btn" data-rev-next aria-label="அடுத்த மதிப்புரைகள்">{B.icon('chevron-right', 'w-5 h-5')}</button>
                 </div>
             </div>"""
 
@@ -331,15 +308,18 @@ def build_index():
                 <h1 id="hero-h" class="mt-4 text-d1 text-ink mx-auto">{T.H1}</h1>
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">{T.LEDE}</p>
                 <div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-                    <a id="batch-cta" href="{wa(TRIAL_MSG)}" data-base="{wa(TRIAL_MSG)}"
-                       target="_blank" rel="noopener"
+                    <a href="#enquire"
                        class="inline-flex items-center px-8 py-4 bg-ink text-white font-medium rounded text-[17px] hover:bg-blue transition-colors">
-                        {T.BOOK_TRIAL}
+                        இரண்டு நாள் அறிமுக வகுப்பைக் கேளுங்கள்
                     </a>
                     <a href="#schedule" class="cue px-1 py-2 text-[15px] font-medium text-ink/70 hover:text-ink transition-colors">
-                        {T.SEE_SCHEDULE} {B.icon('chevron-down', 'w-4 h-4')}
+                        வகுப்பு நேரத்தைக் கண்டறியுங்கள் {B.icon('chevron-down', 'w-4 h-4')}
                     </a>
                 </div>
+            </div>
+
+            <div class="hero__shot grade par mt-8 lg:mt-10">
+                {P.photo('ima6', cls='object-[center_38%]', eager=True, sizes=P.HERO_SIZES)}
             </div>
 
             <!-- Both centres, directly under the hero - same as the English
@@ -347,10 +327,6 @@ def build_index():
             <ul class="mt-8 lg:mt-10 grid sm:grid-cols-2 gap-3 lg:gap-4 text-left">
 {centre_cards()}
             </ul>
-
-            <div class="hero__shot grade par mt-10 lg:mt-14">
-                {P.photo('ima6', cls='object-[center_38%]', eager=True, sizes=P.HERO_SIZES)}
-            </div>
         </div>
     </section>
 
@@ -374,12 +350,7 @@ def build_index():
                             <h3 class="display text-d4 text-ink">{T.TODAY}</h3>
                             <span class="pill pill--quiet">{T.MON_FRI}</span>
                         </div>
-                        <p id="next-class" class="px-[1.1rem] mt-1 text-[13.5px] text-muted"
-                           data-today="{T.NEXT_TODAY}" data-tomorrow="{T.NEXT_TOMORROW}"
-                           data-on="{T.NEXT_ON}" data-days="{T.DAY_NAMES}">{T.RUNS_MON_FRI}</p>
-                        <ul class="mt-3">
-{batch_list()}
-                        </ul>
+                        {P.batch_panel(tamil=True)}
                         <p class="mx-[1.1rem] mt-3 pt-3.5 border-t border-line text-[13px] leading-relaxed text-muted">{T.BATCH_NOTE}</p>
                     </div>
                 </div>
@@ -416,6 +387,7 @@ def build_index():
             <div class="mt-8 flex flex-wrap gap-2 reveal" role="group" aria-label="{T.CLASSES_H}">
 {filters}
             </div>
+            <p id="filter-status" class="mt-3 text-sm text-muted" role="status"></p>
             <ul class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 {items}
             </ul>
@@ -510,6 +482,7 @@ def build_index():
                 <h2 id="studio-h" class="text-d2 text-ink">{T.STUDIO_H}</h2>
                 <p class="mt-3 text-[16px] leading-relaxed text-ink/75">{T.STUDIO_INTRO}</p>
             </div>
+{P.gallery_filters(tamil=True)}
             <div class="mt-10 columns-2 lg:columns-3 xl:columns-4 gap-4">
 {P.gallery(12)}
             </div>
@@ -550,75 +523,16 @@ def build_index():
         <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
             <div class="lg:col-span-6 reveal" id="enquire">
                 <h2 id="visit-h" class="text-d2 text-ink">{T.VISIT_H}</h2>
-                <p class="mt-3 text-[16px] leading-relaxed text-ink/75 max-w-lg">{T.VISIT_INTRO}</p>
-                <form id="enquiry-form" class="mt-7 space-y-4 max-w-lg" novalidate>
-                    <div>
-                        <label for="f-name" class="block text-[13.5px] font-medium text-ink">{T.FORM["name"]}</label>
-                        <input type="text" id="f-name" name="name" autocomplete="name"
-                               class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink placeholder:text-muted">
-                    </div>
-                    <div>
-                        <label for="f-phone" class="block text-[13.5px] font-medium text-ink">{T.FORM["phone"]}</label>
-                        <input type="tel" id="f-phone" name="phone" autocomplete="tel"
-                               class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink placeholder:text-muted">
-                    </div>
-                    <div>
-                        <label for="f-batch" class="block text-[13.5px] font-medium text-ink">{T.FORM["batch"]}</label>
-                        <select id="f-batch" name="batch"
-                                class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink">
-                            <option value="">{T.FORM["batch_any"]}</option>
-{chr(10).join(f'                            <option>{lbl.replace("&ndash;", "-")}</option>' for _t, lbl, _l, _w, _n in C.BATCHES)}
-                        </select>
-                    </div>
-                    <div>
-                        <label for="f-goal" class="block text-[13.5px] font-medium text-ink">{T.FORM["goal"]}</label>
-                        <input type="text" id="f-goal" name="goal" placeholder="{T.FORM['goal_ph']}"
-                               class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink placeholder:text-muted">
-                    </div>
-                    <div>
-                        <label for="f-msg" class="block text-[13.5px] font-medium text-ink">{T.FORM["message"]}</label>
-                        <textarea id="f-msg" name="message" rows="3" placeholder="{T.FORM['message_ph']}"
-                                  class="mt-1.5 w-full px-3.5 py-2.5 bg-paper border border-line rounded lift text-[16px] text-ink placeholder:text-muted"></textarea>
-                        <p class="mt-1.5 text-[12.5px] leading-relaxed text-muted">{T.FORM["privacy"]}</p>
-                    </div>
-                    <button type="submit"
-                            class="inline-flex items-center gap-2 px-5 py-3 bg-[#17843F] text-white font-medium rounded hover:bg-[#126B33] transition-colors">
-                        {B.icon('message-circle', 'w-4 h-4')}{T.FORM["submit"]}
-                    </button>
-                    <p id="form-note" hidden role="status"
-                       class="text-[13.5px] leading-relaxed text-ink bg-paper border border-line rounded lift px-4 py-3">
-                        {T.FORM["note"]} <a href="{B.PHONE_HREF}" class="underline">{B.PHONE_TEXT}</a>.
-                    </p>
-                </form>
+                <p class="mt-3 text-[16px] leading-relaxed text-ink/75 max-w-lg">மையம், வகுப்பு முறை மற்றும் நேரத்தைத் தேர்ந்தெடுத்து உரிமையாளரிடம் கேளுங்கள்.</p>
+                {P.trial_picker(tamil=True)}
             </div>
 
             <div class="lg:col-span-6 reveal" style="--d:90ms">
                 <h2 class="text-d2 text-ink">{T.VISIT_CENTRE}</h2>
-                <div class="bento mt-6 sm:grid-cols-2">
-                    <div class="sm:col-span-2 bg-paper">
-                        <iframe title="Happy Yogis Yoga Centre, New Perungalathur"
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.8938068!2d80.1131382!3d12.8938068!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5259bd7762301f%3A0xbb838e445fc93a!2sHAPPY%20YOGIS%20YOGA%20CENTRE!5e0!3m2!1sen!2sin!4v1234567890"
-                                width="100%" height="280" style="border:0;display:block" allowfullscreen=""
-                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
-                    <div class="sm:col-span-2 bg-paper p-6">
-                        <p class="text-[13px] text-muted">{T.ADDRESS_L}</p>
-                        <address class="mt-1.5 not-italic display text-d3 text-ink" lang="en">SSM Nagar, New Perungalathur,<br>Chennai, Tamil Nadu 600063</address>
-                        <a href="{B.MAPS}" target="_blank" rel="noopener"
-                           class="mt-3 py-1 inline-flex items-center gap-1.5 text-[14px] font-medium text-blue hover:underline">
-                            {T.DIRECTIONS} {B.icon('arrow-up-right', 'w-4 h-4')}
-                        </a>
-                    </div>
-                    <div class="bg-paper p-6">
-                        <p class="text-[13px] text-muted">{T.PHONE_L}</p>
-                        <a href="{B.PHONE_HREF}" class="mt-1.5 block display text-d3 text-ink hover:text-blue transition-colors">{B.PHONE_TEXT}</a>
-                    </div>
-                    <div class="bg-paper p-6">
-                        <p class="text-[13px] text-muted">{T.OPEN_L}</p>
-                        <p class="mt-1.5 text-[15px] leading-relaxed text-ink">{T.HOURS}</p>
-                        <p class="text-[14px] text-muted">{T.CLOSED}</p>
-                    </div>
-                </div>
+                <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+{centre_cards(level=3)}
+                </ul>
+                <p class="mt-4 text-sm text-muted">{T.CLOSED}</p>
             </div>
         </div>
     </section>
@@ -636,7 +550,7 @@ def build_index():
     </main>
 
 {footer()}
-{P.LIGHTBOX}
+{P.lightbox(tamil=True)}
 {B.SCRIPT}"""
     return h + body
 
@@ -670,7 +584,7 @@ def build_location(slug, cfg):
 
         <div class="mt-12 border border-line rounded lift p-6 sm:p-8 bg-sand/60 reveal">
             <h2 class="display text-d3 text-ink">{T.VISIT_H}</h2>
-            <p class="mt-2 text-[15px] leading-relaxed text-ink/75">{T.VISIT_INTRO}</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-ink/75">மையம், வகுப்பு முறை மற்றும் நேரத்தைத் தேர்ந்தெடுத்து உரிமையாளரிடம் கேளுங்கள்.</p>
             <div class="mt-5 flex flex-wrap gap-3">
                 <a href="{wa(TRIAL_MSG)}" target="_blank" rel="noopener"
                    class="inline-flex items-center gap-2 px-5 py-3 bg-[#17843F] text-white font-medium rounded hover:bg-[#126B33] transition-colors">
@@ -689,6 +603,12 @@ def build_location(slug, cfg):
             </a>''' for t2, h2 in cfg["nearby"])}
         </div>
     </article>
+    <section class="mx-auto max-w-6xl px-5 pb-16 sm:px-8" aria-label="மையத்துக்கு வாருங்கள்">
+        <h2 class="text-d3 text-ink">{T.VISIT_CENTRE}</h2>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+{centre_cards(level=3)}
+        </ul>
+    </section>
     </main>
 
 {footer()}
@@ -728,8 +648,8 @@ def _ta_body(sections):
         return t
 
     out = []
-    for heading, content in sections:
-        out.append(f'            <h2 class="text-d2 text-ink mt-12">{heading}</h2>')
+    for index, (heading, content) in enumerate(sections, 1):
+        out.append(f'            <h2 id="article-section-{index}" class="text-d2 text-ink mt-12">{heading}</h2>')
         if isinstance(content, list):
             out.append(BL.para(*[fill(x) for x in content]))
         else:
@@ -798,6 +718,7 @@ def build_post(p):
             </div>
         </figure>
 
+{article_contents(p["body"], tamil=True)}
 {_ta_body(p["body"])}
 
         <aside class="mt-12 border border-line rounded lift p-5 sm:p-6 bg-sand/60 text-[13.5px] leading-relaxed text-muted">
@@ -806,7 +727,7 @@ def build_post(p):
 
         <div class="mt-10 border border-line rounded lift p-6 sm:p-8 bg-sand/60">
             <h2 class="display text-d3 text-ink">{T.VISIT_H}</h2>
-            <p class="mt-2 text-[15px] leading-relaxed text-ink/75">{T.VISIT_INTRO}</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-ink/75">மையம், வகுப்பு முறை மற்றும் நேரத்தைத் தேர்ந்தெடுத்து உரிமையாளரிடம் கேளுங்கள்.</p>
             <div class="mt-5 flex flex-wrap gap-3">
                 <a href="{wa(TRIAL_MSG)}" target="_blank" rel="noopener"
                    class="inline-flex items-center gap-2 px-5 py-3 bg-[#17843F] text-white font-medium rounded hover:bg-[#126B33] transition-colors">
@@ -834,7 +755,7 @@ def build_blog_index():
 
     # Cards with a thumbnail, like the English index: hairline rows looked
     # exactly like the timetable and the class list.
-    rows = "\n".join(f"""                <li class="reveal" style="--d:{min(i, 3) * 70}ms">
+    rows = "\n".join(f"""                <li data-topic="{post_topic(p['slug'])}" class="reveal" style="--d:{min(i, 3) * 70}ms">
                     <a href="{p['slug']}" class="post tile !p-3 sm:!p-4">
                         <span class="post__img">
                             {P.photo(p['photo'], cls='', sizes='(min-width:640px) 176px, 120px')}
@@ -866,7 +787,8 @@ def build_blog_index():
         <h1 class="text-d1 text-ink">{I["h1"]}</h1>
         <p class="mt-5 text-[17px] leading-relaxed text-ink/80 max-w-2xl">{I["lede"]}</p>
         <p class="mt-3 text-[14px] leading-relaxed text-muted max-w-2xl">{TP.ONLY_FOUR}</p>
-        <ul class="mt-10 grid gap-4">
+        {topic_buttons((p["slug"] for p in TP.POSTS), tamil=True)}
+        <ul class="mt-6 grid gap-4">
 {rows}
         </ul>
     </section>

@@ -48,11 +48,11 @@ out of the stylesheet as class names, and each build would drift from the last.
 | `make_portrait.py` | Teacher portraits: `<source> <stem>` → 4:5 at 720/560/300 |
 | `tw.config.js` | Colour tokens, the display/body faces and the type scale |
 
-The shared shell also owns the animated online-class welcome popup. It is added to
-English and Tamil content pages, appears once per browser tab session after
-the visitor scrolls through 35% of the page, and clears its confetti after three seconds.
-The privacy policy and terms pages deliberately omit it. The standalone Hatha
-yoga article includes the same popup markup and behaviour.
+The shared trial picker, gallery filters and article navigation are rendered by
+`discovery.py`. The small root-level `site-interactions.js` adds filtering and
+navigation after the page is available. It also loads Google Analytics only
+when the visitor enables it in the footer. The standalone Hatha article uses
+the same shared runtime.
 
 Design changes usually belong in **two** places: the colour tokens and type
 scale in `tw.config.js`, and the hand-written CSS at the top of `build.py`.

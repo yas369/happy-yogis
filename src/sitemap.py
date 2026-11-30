@@ -78,6 +78,8 @@ PAGES = [
     ("what-happens-in-your-first-yoga-class.html", "0.6", "yearly"),
     ("privacy-policy.html",                        "0.2", "yearly"),
     ("terms-of-service.html",                      "0.2", "yearly"),
+    ("ta/privacy-policy.html",                     "0.2", "yearly"),
+    ("ta/terms-of-service.html",                   "0.2", "yearly"),
 ]
 
 CANON = re.compile(r'<link rel="canonical" href="([^"]+)"')
