@@ -9,7 +9,8 @@
     "axe": "node checks/axeall.js",
     "mobile": "node checks/mobile.js",
     "align": "node checks/align.js",
-    "perf": "node checks/lh2.js"
+    "perf": "node checks/lh2.js",
+    "trial": "node checks/trial-flow.js"
   },
   "dependencies": {
     "axe-core": "^4.13.0",

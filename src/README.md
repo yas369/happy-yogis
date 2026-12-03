@@ -77,6 +77,8 @@ things follow from that and are easy to undo by accident.
 npm run serve    # in one terminal, serves the repo root on :8123
 npm run axe      # 25 pages x 2 widths, WCAG 2.0/2.1 A and AA
 npm run mobile   # overflow, tap targets, text size, iOS input zoom
+npm run trial    # EN/TA hero, keyboard, WhatsApp draft and no-script fallback
+                 # use Playwright Chromium or set CHROMIUM_PATH explicitly
 npm run align    # content-rail alignment and grid consistency
 npm run perf     # LCP/FCP/CLS on a throttled Moto G Power profile
 ```

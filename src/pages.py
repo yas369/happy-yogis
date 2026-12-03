@@ -8,7 +8,7 @@ from build import (head, nav, footer, SCRIPT, icon, wa, BASE, PHONE_HREF,
                    PHONE_TEXT, MAPS, JOURNAL)
 import content as C
 from blog import newest_first
-from discovery import batch_panel, trial_picker
+from discovery import batch_panel, hero_review, trial_dialog, trial_picker
 
 # The site root, derived from this file's location so a clone works
 # wherever it sits. HAPPY_YOGIS_ROOT overrides it if ever needed.
@@ -473,15 +473,15 @@ def build_index():
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">
                     Small weekday classes at SSM Nagar and Park 63, with every batch available online.
                 </p>
-                <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <a href="#schedule"
-                       class="studio-hero__primary inline-flex items-center px-7 py-3.5 bg-blue text-white font-medium rounded text-[17px] hover:bg-ink transition-colors">
-                        Find a batch
-                    </a>
-                    <a href="#enquire" class="studio-hero__secondary px-1 py-2 text-[15px] font-medium text-blue hover:text-ink transition-colors">
+                <div class="studio-hero__actions gap-x-6 gap-y-3">
+                    <a href="#enquire" data-trial-open class="studio-hero__primary px-7 hover:bg-ink">
                         Request a 2-day trial
                     </a>
+                    <a href="#schedule" class="studio-hero__secondary px-1">
+                        See class timings
+                    </a>
                 </div>
+                {hero_review()}
             </div>
 
             <div class="hero__shot grade par">
@@ -788,6 +788,7 @@ def build_index():
         </div>
     </section>
 
+    {trial_dialog()}
     </main>
 
 {footer()}

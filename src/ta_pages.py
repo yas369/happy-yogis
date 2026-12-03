@@ -21,7 +21,7 @@ import ta_strings as T
 OUT = os.path.join(B.OUT, "ta")
 
 
-from discovery import article_contents, post_topic, topic_buttons
+from discovery import article_contents, hero_review, post_topic, topic_buttons, trial_dialog
 
 def wa(msg):
     return B.wa(msg)
@@ -305,15 +305,15 @@ def build_index():
                 <p class="lbl">{T.EYEBROW}</p>
                 <h1 id="hero-h" class="mt-4 text-d1 text-ink mx-auto">{T.H1}</h1>
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">{T.LEDE}</p>
-                <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <a href="#schedule"
-                       class="studio-hero__primary inline-flex items-center px-7 py-3.5 bg-blue text-white font-medium rounded text-[17px] hover:bg-ink transition-colors">
-                        வகுப்பு நேரத்தைக் கண்டறியுங்கள்
+                <div class="studio-hero__actions gap-x-6 gap-y-3">
+                    <a href="#enquire" data-trial-open class="studio-hero__primary px-7 hover:bg-ink">
+                        2 நாள் அறிமுக வகுப்பைக் கேளுங்கள்
                     </a>
-                    <a href="#enquire" class="studio-hero__secondary px-1 py-2 text-[15px] font-medium text-blue hover:text-ink transition-colors">
-                        இரண்டு நாள் அறிமுக வகுப்பைக் கேளுங்கள்
+                    <a href="#schedule" class="studio-hero__secondary px-1">
+                        வகுப்பு நேரங்களைப் பார்க்க
                     </a>
                 </div>
+                {hero_review(tamil=True)}
             </div>
 
             <div class="hero__shot grade par">
@@ -542,6 +542,7 @@ def build_index():
         </div>
     </section>
 
+    {trial_dialog(tamil=True)}
     </main>
 
 {footer()}
