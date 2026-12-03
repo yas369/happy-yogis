@@ -1,5 +1,23 @@
 'use strict';
 
+// Strip ChatGPT's referral tag from incoming URLs before analytics can load.
+function removeChatGptReferral() {
+    const { protocol, pathname, search, hash } = window.location;
+    if (!search || (protocol !== 'https:' && protocol !== 'http:')) return;
+
+    const parameters = search.slice(1).split('&');
+    const clean = parameters.filter(parameter => {
+        const entry = new URLSearchParams(parameter);
+        return entry.get('utm_source')?.toLowerCase() !== 'chatgpt.com';
+    });
+    if (clean.length === parameters.length) return;
+
+    const query = clean.some(Boolean) ? '?' + clean.join('&') : '';
+    window.history.replaceState(window.history.state, '', pathname + query + hash);
+}
+
+removeChatGptReferral();
+
 const tamil = document.documentElement.lang === 'ta';
 const show = (element) => { if (element) element.hidden = false; };
 const selectedText = (select) => select.selectedOptions[0].textContent;
