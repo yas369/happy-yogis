@@ -44,7 +44,7 @@ def make(para, bullets):
             ("What you will learn", bullets(
                 "Hands-on practice of Jala Neti (nasal cleansing) under guidance.",
                 "An introduction to Shat Kriyas (traditional yogic cleansing techniques).",
-                "Only Jala Neti pots will be provided at the venue; you do not need to bring your own pot.")),
+                "A Jala Neti pot will be provided at the venue; you do not need to bring your own pot.")),
             ("Who can participate?", para(
                 "This session is for participants aged 18 and above. As stated in the event "
                 "announcement, it is not suitable for people with severe sinus issues, migraine "
