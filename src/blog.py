@@ -1156,7 +1156,8 @@ def build_post(p):
     alt = ("ta", f"ta/{p['slug']}") if p["slug"] in TRANSLATED else None
     ta_href = f"/{alt[1]}" if alt else None   # the toggle and hreflang agree by construction
     h = head(title=f"{p['title']} | Happy Yogis", desc=p["meta"], path=p["slug"],
-             schema=post_schema(p), og_img=f"{p['photo']}.jpeg", alt=alt)
+             schema=post_schema(p), og_img=p.get("og_img", f"{p['photo']}.jpeg"), alt=alt,
+             og_width=p.get("og_width", 1200), og_height=p.get("og_height", 630))
 
     body = f"""<body class="font-body bg-paper text-ink text-[15px]">
 {nav(alt_href=ta_href)}

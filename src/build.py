@@ -738,7 +738,8 @@ CSS = FONT_FACE + TAILWIND + """
 
 
 def head(*, title, desc, path, schema, preload=None, preload_srcset=None,
-         preload_sizes=None, og_img="og-image.jpg", lang="en", alt=None, pre_path=""):
+         preload_sizes=None, og_img="og-image.jpg", lang="en", alt=None, pre_path="",
+         og_width=1200, og_height=630):
     """`lang` is the page's own language; `alt` the same page in the other one,
     as (lang, path). `pre_path` prefixes every asset URL - the Tamil pages live
     a directory down, so they address assets from the root."""
@@ -811,8 +812,8 @@ def head(*, title, desc, path, schema, preload=None, preload_srcset=None,
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{desc}">
     <meta property="og:image" content="{BASE}/{og_img}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="{og_width}">
+    <meta property="og:image:height" content="{og_height}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{desc}">

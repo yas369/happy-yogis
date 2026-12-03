@@ -17,6 +17,9 @@ def make(para, bullets):
                        "hands-on Jala Neti session and an introduction to traditional yogic "
                        "cleansing techniques, guided by Mr. Nirmal Kumar, M.Sc."),
         "photo": "ima5",
+        "og_img": "jala-neti-workshop-poster-2026.jpg",
+        "og_width": 1055,
+        "og_height": 1491,
         "short": [
             "<strong>Instructor:</strong> Mr. Nirmal Kumar, M.Sc.",
             "<strong>Date:</strong> Sunday, 13 December 2026",
