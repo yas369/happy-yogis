@@ -180,10 +180,6 @@
       <image:title>Children practising cobra pose in a class at Happy Yogis</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://happyyogis.in/ima10.jpeg</image:loc>
-      <image:title>Ladies batch moving through cat-cow stretches</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://happyyogis.in/ima4.jpeg</image:loc>
       <image:title>Morning batch seated in meditation at the New Perungalathur centre</image:title>
     </image:image>
@@ -248,6 +244,17 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/jala-neti-shat-kriyas-workshop-perungalathur.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima5.jpeg</image:loc>
+      <image:title>Teacher leading a seated breathing practice for a mixed-age group</image:title>
+    </image:image>
   </url>
 
   <url>
