@@ -111,7 +111,7 @@ TOPICS = (("all", "All posts", "அனைத்தும்"), ("start", "Starti
 def post_topic(slug):
     if any(word in slug for word in ("kids", "children", "child")):
         return "kids"
-    if any(word in slug for word in ("festival", "challenge", "navaratri", "beach", "new-yoga-centre", "international-yoga-day")):
+    if any(word in slug for word in ("festival", "challenge", "navaratri", "beach", "new-yoga-centre", "international-yoga-day", "workshop")):
         return "studio"
     if any(word in slug for word in ("morning", "evening", "often", "before-work")):
         return "timing"

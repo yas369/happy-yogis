@@ -1029,6 +1029,7 @@ def post_schema(p):
              "publisher": {"@id": f"{BASE}/#business"},
              "mainEntityOfPage": {"@id": f"{BASE}/{p['slug']}#webpage"},
              "isPartOf": {"@id": f"{BASE}/blog.html#blog"}},
+            *([p["event"]] if p.get("event") else []),
             C.person_node(),
             C.surekha_node(),
             {"@type": "BreadcrumbList", "@id": f"{BASE}/{p['slug']}#breadcrumb",
@@ -1232,6 +1233,8 @@ import posts_more  # noqa: E402
 POSTS += posts_more.make(para, bullets, photo, qa, cite, DISCLAIMER)
 import posts_local  # noqa: E402
 POSTS += posts_local.make(para, bullets, photo, qa, cite, DISCLAIMER)
+import post_jala_neti  # noqa: E402
+POSTS.append(post_jala_neti.make(para, bullets))
 
 
 if __name__ == "__main__":

@@ -24,7 +24,8 @@ These were confirmed by the owner and must not be changed without asking:
   10:00–11:00 am (**women only**) · 5:00–6:00 pm. There is no 8–9 am batch.
 - **Opening hours 5:30 am – 7:00 pm**, Mon–Fri. Closed weekends and public holidays.
 - **A 2-day trial. The price is deliberately not published anywhere on the site**,
-  and no fees of any kind appear on the site.
+  and regular class fees are not published on the site. One-off workshop fees may be
+  listed only when explicitly supplied and approved by the owner for that event.
 - T-shirt provided to every student · mats can be left at the centre · online and
   in-person both offered, and students may switch between them.
 - **No social media links.** `sameAs` was removed from the schema at the owner's
