@@ -644,6 +644,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/home-trial.css">
 
 
     <script type="application/ld+json">
@@ -1105,15 +1106,18 @@
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">
                     Small weekday classes at SSM Nagar and Park 63, with every batch available online.
                 </p>
-                <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <a href="#schedule"
-                       class="studio-hero__primary inline-flex items-center px-7 py-3.5 bg-blue text-white font-medium rounded text-[17px] hover:bg-ink transition-colors">
-                        Find a batch
-                    </a>
-                    <a href="#enquire" class="studio-hero__secondary px-1 py-2 text-[15px] font-medium text-blue hover:text-ink transition-colors">
+                <div class="studio-hero__actions gap-x-6 gap-y-3">
+                    <a href="#enquire" data-trial-open class="studio-hero__primary px-7 hover:bg-ink">
                         Request a 2-day trial
                     </a>
+                    <a href="#schedule" class="studio-hero__secondary px-1">
+                        See class timings
+                    </a>
                 </div>
+                <figure class="hero-review">
+        <blockquote><p>&ldquo;Karthika mam makes everyone feel welcome, no matter their level.&rdquo;</p></blockquote>
+        <figcaption>Anitha Jaganathan <span aria-hidden="true">&middot;</span> Google review</figcaption>
+    </figure>
             </div>
 
             <div class="hero__shot grade par">
@@ -1857,6 +1861,13 @@
         </div>
     </section>
 
+    <dialog class="trial-dialog" data-trial-dialog aria-labelledby="trial-dialog-title">
+        <div class="trial-dialog__heading">
+            <h2 id="trial-dialog-title">Request a 2-day trial</h2>
+            <button type="button" data-trial-close>Close</button>
+        </div>
+        <div data-trial-dialog-slot></div>
+    </dialog>
     </main>
 
     <footer class="bg-ink text-white/65 mt-px">

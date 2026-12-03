@@ -765,6 +765,7 @@ def head(*, title, desc, path, schema, preload=None, preload_srcset=None,
                 f'\n    <link rel="alternate" hreflang="{alt_lang}-IN" href="{alt_url}">'
                 f'\n    <link rel="alternate" hreflang="x-default" href="{en_url}">')
     extra_css = TAMIL_FACE if lang == "ta" else ""
+    trial_css = '\n    <link rel="stylesheet" href="/home-trial.css">' if path in ("", "ta/index.html") else ""
     tamil_pre = ('\n    <link rel="preload" href="/noto-tamil.woff2" as="font" '
                  'type="font/woff2" crossorigin>') if lang == "ta" else ""
     locale = "ta_IN" if lang == "ta" else "en_IN"
@@ -827,7 +828,7 @@ def head(*, title, desc, path, schema, preload=None, preload_srcset=None,
     <link rel="preload" href="/cormorant.woff2" as="font" type="font/woff2" crossorigin>{tamil_pre}{pre}
 
     <script>document.documentElement.className += ' js';</script>
-    <style>{CSS}{extra_css}    </style>
+    <style>{CSS}{extra_css}    </style>{trial_css}
 
 
     <script type="application/ld+json">

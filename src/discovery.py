@@ -2,7 +2,7 @@
 from html import escape
 
 from build import PHONE_HREF, PHONE_TEXT, wa
-from content import BATCHES
+from content import BATCHES, REVIEWS
 
 CENTRES = (("ssm", "SSM Nagar", "எஸ்.எஸ்.எம். நகர்"),
            ("park", "Park 63", "பார்க் 63"))
@@ -72,6 +72,35 @@ def trial_picker(tamil=False):
         </div>
         <p class="mt-3 text-sm text-muted">{hint}</p>
     </div>'''
+
+
+def hero_review(tamil=False):
+    """A short excerpt from an owner-supplied review, or its labelled translation."""
+    name = "Anitha Jaganathan"
+    excerpt = "Karthika mam makes everyone feel welcome, no matter their level."
+    if not any(r["name"] == name and excerpt in r["text"] for r in REVIEWS):
+        return ""
+    if tamil:
+        excerpt = "எந்த நிலையில் இருந்தாலும், அனைவரையும் கார்த்திகா மேம் அன்புடன் வரவேற்கிறார்."
+        label = "Google மதிப்புரை · தமிழாக்கம்"
+    else:
+        label = "Google review"
+    return f'''<figure class="hero-review">
+        <blockquote><p>&ldquo;{excerpt}&rdquo;</p></blockquote>
+        <figcaption>{name} <span aria-hidden="true">&middot;</span> {label}</figcaption>
+    </figure>'''
+
+
+def trial_dialog(tamil=False):
+    title = "இரண்டு நாள் அறிமுக வகுப்பு" if tamil else "Request a 2-day trial"
+    close = "மூடு" if tamil else "Close"
+    return f'''<dialog class="trial-dialog" data-trial-dialog aria-labelledby="trial-dialog-title">
+        <div class="trial-dialog__heading">
+            <h2 id="trial-dialog-title">{title}</h2>
+            <button type="button" data-trial-close>{close}</button>
+        </div>
+        <div data-trial-dialog-slot></div>
+    </dialog>'''
 
 
 TOPICS = (("all", "All posts", "அனைத்தும்"), ("start", "Starting yoga", "யோகா தொடங்க"),

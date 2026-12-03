@@ -57,11 +57,58 @@ if (schedule && picker) {
     centre.addEventListener('change', () => updateCentre(centre.value));
     mode.addEventListener('change', updateLink);
     batch.addEventListener('change', updateLink);
+    const dialog = document.querySelector('[data-trial-dialog]');
+    const dialogSlot = dialog?.querySelector('[data-trial-dialog-slot]');
+    const supportsDialog = dialogSlot && typeof dialog.showModal === 'function';
+    const isNormalClick = event => event.button === 0 && !event.altKey && !event.ctrlKey
+        && !event.metaKey && !event.shiftKey && !event.defaultPrevented;
+    let opener;
+    let pickerHome;
+
+    function openTrial(event, control) {
+        if (!supportsDialog || !isNormalClick(event) || dialog.open) return;
+        // Reuse the same picker: no duplicate state, IDs or WhatsApp handlers.
+        pickerHome = document.createComment('trial picker home');
+        picker.before(pickerHome);
+        dialogSlot.append(picker);
+        try {
+            dialog.showModal();
+        } catch {
+            pickerHome.replaceWith(picker); // keep the normal #enquire fallback
+            return;
+        }
+        opener = control;
+        event.preventDefault();
+        centre.focus({preventScroll: true});
+    }
+
+    if (supportsDialog) {
+        dialog.querySelector('[data-trial-close]').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => {
+            pickerHome?.replaceWith(picker);
+            opener?.focus({preventScroll: true});
+            pickerHome = opener = undefined;
+        });
+        document.querySelectorAll('[data-trial-open]').forEach(control => {
+            control.setAttribute('aria-haspopup', 'dialog');
+            control.addEventListener('click', event => openTrial(event, control));
+        });
+    }
+
     for (const item of batches) {
-        item.addEventListener('click', () => updateCentre(item.dataset.centre, item.dataset.pickBatch));
+        item.addEventListener('click', event => {
+            if (!isNormalClick(event)) return;
+            updateCentre(item.dataset.centre, item.dataset.pickBatch);
+            openTrial(event, item);
+        });
     }
     document.querySelectorAll('[data-online-batches]').forEach(control => {
-        control.addEventListener('click', () => { mode.value = 'online'; updateLink(); });
+        control.addEventListener('click', event => {
+            if (!isNormalClick(event)) return;
+            mode.value = 'online';
+            updateLink();
+            openTrial(event, control);
+        });
     });
     updateCentre(centre.value);
     show(schedule.querySelector('[data-enhanced]'));
