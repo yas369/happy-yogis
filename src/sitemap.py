@@ -45,6 +45,7 @@ PAGES = [
     ("yoga-classes-tambaram.html",                 "0.9", "monthly"),
     ("blog.html",                                  "0.6", "monthly"),
     ("jala-neti-shat-kriyas-workshop-perungalathur.html", "0.8", "monthly"),
+    ("yoga-nidra-nsdr-guide.html", "0.7", "yearly"),
     ("faq.html",                                   "0.6", "monthly"),
     ("reviews.html",                               "0.5", "monthly"),
     ("hatha-yoga-in-chennai.html",                 "0.7", "yearly"),

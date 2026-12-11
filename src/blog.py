@@ -22,7 +22,18 @@ UL = ('mt-4 space-y-2.5 text-[16px] leading-relaxed text-ink/80 '
       'list-disc pl-5 marker:text-muted')
 
 
-from discovery import article_contents, post_topic, topic_buttons
+from discovery import TOPICS, article_contents, post_topic, topic_buttons
+
+# The post shown as the full card in each topic group on the index. The
+# most useful way into that topic, not always the newest; if a slug here
+# is ever removed, the newest post in the group takes its place.
+TOPIC_LEADS = {
+    "start": "what-happens-in-your-first-yoga-class.html",
+    "health": "yoga-for-good-health.html",
+    "kids": "kids-yoga-parent-guide.html",
+    "timing": "morning-or-evening-yoga-class.html",
+    "studio": "jala-neti-shat-kriyas-workshop-perungalathur.html",
+}
 
 def para(*paragraphs):
     """Body copy. Each argument is one paragraph."""
@@ -95,6 +106,12 @@ SOURCES = {
                    "Ministry of Ayush, Government of India"),
     "un_yoga":    ("https://www.un.org/en/observances/yoga-day",
                    "United Nations, International Day of Yoga"),
+    # Both checked 11 December 2026. The PubMed record is a peer-reviewed review
+    # (Sleep and Vigilance, 2022); the CDC page gives the adult sleep figure.
+    "pubmed_nidra": ("https://pubmed.ncbi.nlm.nih.gov/35496325/",
+                   "The Origin and Clinical Relevance of Yoga Nidra, Sleep and Vigilance (2022), on PubMed"),
+    "cdc_sleep":  ("https://www.cdc.gov/sleep/data-and-statistics/adults.html",
+                   "US Centers for Disease Control and Prevention, sleep in adults"),
 }
 
 
@@ -1065,22 +1082,72 @@ def build_index_page():
         ],
     }
 
-    # Cards with a thumbnail, not hairline rows. Eleven posts dated the same
-    # day, each a date over a serif title over two grey lines, were impossible
-    # to tell apart - and looked exactly like the timetable and the class list
-    # on the home page. Every post already names a photograph.
-    entries = "\n".join(f"""            <li data-topic="{post_topic(p['slug'])}" class="reveal" style="--d:{min(i, 3) * 60}ms">
-                <a href="{p['slug']}" class="post tile !p-3 sm:!p-4">
+    # One featured post on top, then the posts grouped by topic. Each group
+    # shows one post as a full card and lists the similar ones beside it as
+    # plain links with their dates. Thirty-odd identical cards in a single
+    # column made the newest post and the most useful ones impossible to
+    # find. Every post is still an ordinary link on this page, so nothing is
+    # hidden from a crawler, and the topic buttons still filter the groups.
+    ordered = newest_first()
+    featured = ordered[0]
+    rest = [p for p in ordered[1:]]
+
+    featured_html = f"""        <section aria-labelledby="featured-h" class="mt-8">
+            <h2 id="featured-h" class="text-[13px] font-medium text-muted">Newest on {JOURNAL}</h2>
+            <a href="{featured['slug']}" class="feature tile mt-3 !p-0">
+                <span class="feature__img">
+                    <picture>
+                        <source type="image/webp" sizes="(min-width:640px) 400px, 92vw"
+                                srcset="{featured['photo']}-xs.webp 320w, {featured['photo']}-sm.webp 640w, {featured['photo']}-md.webp 768w">
+                        <img src="{featured['photo']}-sm.jpg" width="640" height="427" alt="{C.PHOTOS[featured['photo']]}"
+                             decoding="async">
+                    </picture>
+                </span>
+                <span class="block min-w-0 p-5 sm:p-7 self-center">
+                    <time datetime="{featured['date']}" class="text-[12.5px] text-muted">{featured['date_text']}</time>
+                    <span class="post__h mt-1.5 block display text-d2 text-ink">{featured['title']}</span>
+                    <span class="mt-2.5 block text-[15px] leading-relaxed text-muted">{featured['standfirst']}</span>
+                </span>
+            </a>
+        </section>"""
+
+    groups = []
+    for key, label, _ in TOPICS:
+        if key == "all":
+            continue
+        members = [p for p in rest if post_topic(p["slug"]) == key]
+        if not members:
+            continue
+        lead_slug = TOPIC_LEADS.get(key)
+        lead = next((p for p in members if p["slug"] == lead_slug), members[0])
+        others = [p for p in members if p is not lead]
+        more = "\n".join(f"""                    <li class="flex items-baseline justify-between gap-4 border-b border-line py-3">
+                        <a href="{p['slug']}" class="text-[15px] leading-snug text-ink hover:text-blue hover:underline">{p['title']}</a>
+                        <time datetime="{p['date']}" class="shrink-0 text-[12.5px] text-muted">{p['date_text']}</time>
+                    </li>""" for p in others)
+        more_block = (f"""
+                <div>
+                    <h3 class="text-[13px] font-medium text-muted">More in {label.lower()}</h3>
+                    <ul class="mt-1 border-t border-line">
+{more}
+                    </ul>
+                </div>""" if others else "")
+        groups.append(f"""        <section data-topic="{key}" aria-labelledby="topic-{key}" class="mt-12">
+            <h2 id="topic-{key}" class="text-d3 text-ink">{label}</h2>
+            <div class="mt-4 grid gap-5{' md:grid-cols-2 md:items-start' if others else ''}">
+                <a href="{lead['slug']}" class="post tile !p-3 sm:!p-4">
                     <span class="post__img">
-                        {thumb(p['photo'])}
+                        {thumb(lead['photo'])}
                     </span>
                     <span class="block min-w-0 py-1">
-                        <time datetime="{p['date']}" class="text-[12.5px] text-muted">{p['date_text']}</time>
-                        <span class="post__h mt-1 block display text-d3 text-ink">{p['title']}</span>
-                        <span class="mt-1.5 block text-[14px] leading-relaxed text-muted">{p['standfirst']}</span>
+                        <time datetime="{lead['date']}" class="text-[12.5px] text-muted">{lead['date_text']}</time>
+                        <span class="post__h mt-1 block display text-d3 text-ink">{lead['title']}</span>
+                        <span class="mt-1.5 block text-[14px] leading-relaxed text-muted">{lead['standfirst']}</span>
                     </span>
-                </a>
-            </li>""" for i, p in enumerate(newest_first()))
+                </a>{more_block}
+            </div>
+        </section>""")
+    entries = "\n".join(groups)
 
     h = head(title=f"{JOURNAL_PLAIN} | Happy Yogis Yoga Centre",
              desc=("Notes from Happy Yogis Yoga Centre in New Perungalathur, Chennai "
@@ -1106,10 +1173,10 @@ def build_index_page():
             work around the things people arrive with.
         </p>
 
-        {topic_buttons(p["slug"] for p in POSTS)}
-        <ul class="mt-6 grid gap-4">
+{featured_html}
+
+        {topic_buttons(p["slug"] for p in rest)}
 {entries}
-        </ul>
     </div>
 
     </main>
@@ -1137,6 +1204,14 @@ def build_post(p):
 {pts}
             </ul>
         </aside>"""
+
+    # A named reviewer is shown only on posts that carry one, and links to
+    # the teacher section of the home page where she is introduced.
+    reviewed = ""
+    if p.get("reviewed_by"):
+        reviewed = (f'\n        <p class="mt-1 text-[13px] text-muted">Reviewed by '
+                    f'<a href="/#teacher" class="text-ink hover:text-blue">{p["reviewed_by"]}</a>, '
+                    f'Happy Yogis Yoga Centre</p>')
 
     related = ""
     if p.get("related"):
@@ -1172,7 +1247,7 @@ def build_post(p):
     </nav>
 
     <article class="max-w-3xl mx-auto px-5 sm:px-8 py-10 lg:py-14">
-        <time datetime="{p['date']}" class="text-[13px] text-muted">{p['date_text']}</time>
+        <time datetime="{p['date']}" class="text-[13px] text-muted">{p['date_text']}</time>{reviewed}
         <h1 class="mt-2 text-d1 text-ink">{p['title']}</h1>
         <p class="mt-5 text-[17px] leading-relaxed text-ink/80">{p['standfirst']}</p>
 {short}
@@ -1236,6 +1311,8 @@ import posts_local  # noqa: E402
 POSTS += posts_local.make(para, bullets, photo, qa, cite, DISCLAIMER)
 import post_jala_neti  # noqa: E402
 POSTS.append(post_jala_neti.make(para, bullets))
+import post_yoga_nidra  # noqa: E402
+POSTS.append(post_yoga_nidra.make(para, bullets, cite))
 
 
 if __name__ == "__main__":

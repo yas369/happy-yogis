@@ -599,6 +599,14 @@ CSS = FONT_FACE + TAILWIND + """
         a.post:hover .post__img img { transform:scale(1.06); }
         a.post:hover .post__h { color:var(--blue); }
         .post__h { transition:color .3s ease; }
+        /* The one featured post on the Upadesha index: photo beside the text. */
+        .feature { display:grid; overflow:hidden; }
+        @media (min-width:40rem) { .feature { grid-template-columns:1.1fr 1fr; } }
+        .feature__img { display:block; aspect-ratio:4/3; overflow:hidden; }
+        .feature__img img { width:100%; height:100%; object-fit:cover; display:block;
+            transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+        a.feature:hover .feature__img img { transform:scale(1.04); }
+        a.feature:hover .post__h { color:var(--blue); }
 
         /* Where am I. The nav marks the section currently under the reader on
            a long page; set by the observer in the page script, and purely

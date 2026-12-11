@@ -104,6 +104,7 @@ def trial_dialog(tamil=False):
 
 
 TOPICS = (("all", "All posts", "அனைத்தும்"), ("start", "Starting yoga", "யோகா தொடங்க"),
+          ("health", "Health and rest", "உடல்நலமும் ஓய்வும்"),
           ("kids", "Kids", "குழந்தைகள்"), ("timing", "Class timings", "வகுப்பு நேரங்கள்"),
           ("studio", "Studio news", "மையச் செய்திகள்"))
 
@@ -113,6 +114,9 @@ def post_topic(slug):
         return "kids"
     if any(word in slug for word in ("festival", "challenge", "navaratri", "beach", "new-yoga-centre", "international-yoga-day", "workshop")):
         return "studio"
+    if any(word in slug for word in ("back-pain", "weight-loss", "women-over-40", "good-health",
+                                     "mind-relaxation", "nidra")):
+        return "health"
     if any(word in slug for word in ("morning", "evening", "often", "before-work")):
         return "timing"
     return "start"
