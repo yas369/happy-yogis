@@ -52,8 +52,11 @@ jobs:
 
       - name: Commit generated pages and sitemap
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The repo is private on a Vercel Hobby account, which only deploys
+          # commits authored by the account owner. Commit as yas369 so the
+          # regenerated pages still go live.
+          git config user.name "yas369"
+          git config user.email "114137228+yas369@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
             echo "Build is clean; no generated files need committing."
