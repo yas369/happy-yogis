@@ -1,3 +1,6 @@
 # The site is generated; src/ builds it and must never be served.
 src/
 .gitignore
+# CI config and repo docs are not part of the website.
+.github/
+README.md
