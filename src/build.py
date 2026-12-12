@@ -973,7 +973,7 @@ def nav(home=False, words=None, links_data=None, trial_msg=None,
 
 
 def analytics_settings(tamil=False):
-    label = "Google Analytics-ஐ அனுமதிக்கவும்" if tamil else "Allow Google Analytics"
+    label = "Google Analytics, Microsoft Clarity-ஐ அனுமதிக்கவும்" if tamil else "Allow Google Analytics and Microsoft Clarity"
     privacy = "தனியுரிமைக் கொள்கை" if tamil else "Privacy details"
     path = "/ta/privacy-policy.html" if tamil else "/privacy-policy.html"
     return f"""<div id="analytics-settings" data-analytics-settings data-enhanced hidden

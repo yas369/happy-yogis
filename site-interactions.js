@@ -323,6 +323,7 @@ if (analytics) {
     const key = 'happy-yogis-analytics';
     const setting = analytics.querySelector('input');
     const measurementId = 'G-86VPTR7ERW';
+    const clarityId = 'zrqjb0ugjj';
     let enabled = false;
     try { enabled = localStorage.getItem(key) === 'allowed'; } catch {}
     window['ga-disable-' + measurementId] = !enabled;
@@ -341,6 +342,18 @@ if (analytics) {
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
         document.head.append(script);
+        loadClarity();
+    }
+
+    // Microsoft Clarity shares the same opt-in as Google Analytics.
+    function loadClarity() {
+        if (document.getElementById('happy-yogis-clarity-tag')) return;
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        const script = document.createElement('script');
+        script.id = 'happy-yogis-clarity-tag';
+        script.async = true;
+        script.src = 'https://www.clarity.ms/tag/' + clarityId;
+        document.head.append(script);
     }
 
     setting.checked = enabled;
@@ -350,9 +363,10 @@ if (analytics) {
         window['ga-disable-' + measurementId] = !allowed;
         if (allowed) loadAnalytics();
         else {
+            if (typeof window.clarity === 'function') window.clarity('consent', false);
             for (const cookie of document.cookie.split(';')) {
                 const name = cookie.split('=')[0].trim();
-                if (!/^_ga(?:_|$)/.test(name)) continue;
+                if (!/^(?:_ga(?:_|$)|_clck$|_clsk$)/.test(name)) continue;
                 document.cookie = name + '=; Max-Age=0; Path=/';
                 document.cookie = name + '=; Max-Age=0; Path=/; Domain=happyyogis.in';
             }
