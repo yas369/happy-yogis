@@ -131,30 +131,21 @@ def classes_section():
                 f'data-group="{g}" aria-pressed="{"true" if on else "false"}">{label}</button>')
     filters = [chip("all", T.EVERYTHING, True)] + [chip(g, g, False) for g in groups]
 
-    # Group order matches content.CLASS_GROUPS, so the icons line up with the
-    # English page even though the group names here are Tamil.
-    ICONS = ["sprout", "flame", "wind", "sun"]
+    # Class order matches content.CLASS_GROUPS, so each tile gets the same
+    # photograph as on the English page even though the names here are Tamil.
     items = []
-    for gi, (g, entries) in enumerate(T.CLASS_GROUPS):
-        ic = ICONS[gi] if gi < len(ICONS) else "circle"
+    k = 0
+    for g, entries in T.CLASS_GROUPS:
         for name, desc in entries:
-            items.append(f"""                <li class="class-item" data-group="{g}">
-                    <div class="tile">
-                        <span class="tile__i">{B.icon(ic, 'w-[1.15rem] h-[1.15rem]')}</span>
-                        <h3 class="display text-d3 text-ink">{name}</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{desc}</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">இந்த வகுப்பைப் பற்றி கேளுங்கள்</a>
-                    </div>
-                </li>""")
+            items.append(P.class_tile(g, name, desc, "இந்த வகுப்பைப் பற்றி கேளுங்கள்", k))
+            k += 1
     return "\n".join(filters), "\n".join(items)
 
 
 def health_list():
-    spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5",
-             "lg:col-span-7", "lg:col-span-6", "lg:col-span-6"]
     out = []
     for i, (n, d) in enumerate(T.HEALTH):
-        out.append(f"""                    <div class="{spans[i]} bg-paper p-6 sm:p-7 reveal" style="--d:{i * 60}ms">
+        out.append(f"""                    <div class="bg-paper p-6 sm:p-7 reveal" style="--d:{i * 60}ms">
                         <dt class="display text-d3 text-ink">{n}</dt>
                         <dd class="mt-2 text-[14.5px] leading-relaxed text-muted">{d}</dd>
                     </div>""")
@@ -180,11 +171,7 @@ def reviews_section():
     n = len(C.REVIEWS)
     slides = "\n".join(f"""                    <div class="rev-slide pr-4 flex" role="group" aria-roledescription="review" aria-label="{n} இல் மதிப்புரை {i}">
                         <figure class="flex-1 flex flex-col border border-line rounded lift p-6 sm:p-7 bg-paper">
-                            <blockquote lang="en" class="clamp-2 display text-[19px] leading-[1.55] text-ink">&ldquo;{r['text']}&rdquo;</blockquote>
-                            <a href="{C.REVIEWS_URL}" target="_blank" rel="noopener"
-                               class="mt-3 py-1 inline-flex items-center text-[13px] font-medium text-blue hover:underline">
-                                {T.READ_FULL_GOOGLE} {B.icon('arrow-up-right', 'w-3.5 h-3.5 inline-block align-[-1px] ml-1')}
-                            </a>
+                            <blockquote lang="en" class="rev-q display text-ink">&ldquo;{r['text']}&rdquo;</blockquote>
                             <figcaption class="mt-auto pt-5 border-t border-line text-[13px] text-ink/70">
                                 {r['name']} <span aria-hidden="true">&middot;</span> <span class="text-muted">{r['when']}</span>
                             </figcaption>
@@ -209,9 +196,8 @@ def reviews_section():
 
 
 def areas_block():
-    chips = "\n".join(
-        f'                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">{a}</li>'
-        for a in C.AREAS)
+    # A sentence, not a row of outlined chips - see pages.areas_block.
+    chips = ", ".join(C.AREAS) + "."
     guides = "\n".join(f"""                <a href="{href}" class="group block border-t border-line py-6 transition-colors hover:bg-sand/60">
                     <span class="display text-d3 text-ink group-hover:text-blue transition-colors">{title}</span>
                     <span class="mt-1 block text-[14px] leading-relaxed text-muted max-w-md">{blurb}</span>
@@ -403,7 +389,7 @@ def build_index():
                 <p class="mt-4 text-[13.5px] leading-relaxed text-muted">{T.HEALTH_DISCLAIMER}</p>
             </div>
             <div class="lg:col-span-8">
-                <dl class="bento bento-open-b sm:grid-cols-2 lg:grid-cols-12">
+                <dl class="bento bento-open-b sm:grid-cols-2">
 {health_list()}
                 </dl>
                 <div class="bento-foot bg-paper">
@@ -503,9 +489,7 @@ def build_index():
                 <h2 id="areas-h" class="text-d2 text-ink">{T.AREAS_H}</h2>
                 <p class="mt-4 text-[16px] leading-relaxed text-ink/75">{T.AREAS_INTRO}</p>
                 <h3 class="mt-8 text-[13.5px] font-medium text-ink">{T.AREAS_FROM}</h3>
-                <ul class="mt-3 flex flex-wrap gap-2">
-{chips}
-                </ul>
+                <p class="mt-2 text-[15px] leading-relaxed text-ink/75">{chips}</p>
             </div>
             <div class="lg:col-span-7 lg:pt-1 reveal" style="--d:90ms">
 {guides}

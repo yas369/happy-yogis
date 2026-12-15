@@ -238,6 +238,12 @@
                    transition:border-color .2s ease, background .2s ease; }
         .rev-btn:hover { border-color:var(--ink); background:#fff; }
 
+        /* A review is quoted whole, never cut off mid-sentence. The track's
+           script already sizes it to the cards in view, so a long quote no
+           longer needs clamping to keep the row level. */
+        .rev-q { font-size:18px; line-height:1.6; }
+        @media (max-width:40rem) { .rev-q { font-size:17px; } }
+
         /* Keeps the standfirsts in the journal grid to two lines, so the rows
            line up whatever length each post's opening sentence is. */
         .clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
@@ -512,6 +518,35 @@
                    width:2.25rem; height:2.25rem; border-radius:.6rem;
                    background:#E7F0F8; color:var(--blue); margin-bottom:.9rem; }
 
+        /* "Looking for something specific?": a column list of guides. */
+        .guide-list { display:grid; grid-template-columns:1fr; column-gap:2rem;
+                      border-top:1px solid var(--line); }
+        @media (min-width:640px) { .guide-list { grid-template-columns:1fr 1fr; } }
+        @media (min-width:1024px) { .guide-list { grid-template-columns:repeat(3,1fr); } }
+        .guide-list li { border-bottom:1px solid var(--line); }
+        .guide-link { display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+                      min-height:44px; padding:.55rem 0; font-size:15px; color:var(--ink);
+                      transition:color .2s ease; }
+        .guide-link svg { color:var(--muted); flex-shrink:0; transition:transform .25s ease, color .2s ease; }
+        .guide-link:hover { color:var(--blue); }
+        .guide-link:hover svg { color:var(--blue); transform:translateX(3px); }
+
+        /* A class tile with its photograph. On a phone the picture sits small
+           beside the text, so eight classes no longer take eight full screens;
+           from two columns up it heads the tile instead. */
+        .cls { display:grid; grid-template-columns:5.5rem 1fr; gap:1rem;
+               align-items:start; padding:1rem; }
+        .cls__img { display:block; aspect-ratio:1; border-radius:.6rem;
+                    overflow:hidden; background:var(--sand); }
+        .cls__img img { width:100%; height:100%; object-fit:cover; display:block; }
+        .cls .text-d3 { font-size:1.35rem; }
+        @media (min-width:640px) {
+            .cls { display:flex; flex-direction:column; gap:0; padding:0; overflow:hidden; }
+            .cls__img { aspect-ratio:3/2; border-radius:0; }
+            .cls__b { padding:1.1rem 1.3rem .6rem; }
+            .cls .text-d3 { font-size:clamp(1.45rem,2.05vw,1.8rem); }
+        }
+
         /* The journal index. A thumbnail is the difference between a list of
            rows and a list of things to read. */
         .post { display:grid; grid-template-columns:7.5rem 1fr; gap:1.1rem;
@@ -594,13 +629,20 @@
             .studio-location-strip__inner { grid-template-columns:1fr 1fr; gap:1.5rem; padding-inline:2rem; }
             .studio-location-strip__inner > li+li { border-top:0; border-left:1px solid var(--line); padding-left:1.5rem; }
         }
+        /* From 900px the copy and the photograph sit side by side. The navy
+           panel used to be laid over the photo, where it covered the people
+           in it; split, the class is seen whole and the copy keeps its own
+           ground. The copy's left edge lines up with the page content below. */
         @media (min-width:900px) {
-            .studio-hero .hero__shot { grid-area:1/1; aspect-ratio:auto; height:clamp(31rem,45vw,43rem); }
+            .studio-hero__grid { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); }
+            .studio-hero .hero__shot { grid-row:1; grid-column:2; aspect-ratio:auto;
+                height:clamp(31rem,45vw,43rem); }
             .studio-hero .hero__shot img { object-position:50% 41%; }
-            .studio-hero__copy { grid-area:1/1; z-index:1; align-self:end; justify-self:start;
-                width:min(43vw,37rem); margin-left:max(2rem, calc((100% - 68rem)/2));
-                margin-bottom:clamp(1.2rem,3vw,3.5rem); padding:clamp(1.5rem,2.7vw,2.65rem); }
-            .studio-hero .studio-hero__copy h1 { font-size:clamp(2.8rem,4.3vw,4.35rem); }
+            .studio-hero__copy { grid-row:1; grid-column:1; display:flex; flex-direction:column;
+                justify-content:center;
+                padding:clamp(2rem,3.5vw,3.5rem) clamp(1.75rem,3vw,3rem)
+                        clamp(2rem,3.5vw,3.5rem) max(2rem, calc((100vw - 68rem)/2)); }
+            .studio-hero .studio-hero__copy h1 { font-size:clamp(2.7rem,3.9vw,4.1rem); }
         }
         @media (prefers-reduced-motion:no-preference) {
             @keyframes studio-type-enter { from { transform:translateY(12px); } to { transform:translateY(0); } }
@@ -1044,13 +1086,9 @@
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
 <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
-<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol>
 <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
-<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /><path d="M5 21h14" /></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
-<symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" /><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /><path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
 </svg>
 
@@ -1282,67 +1320,139 @@
             <p id="filter-status" class="mt-3 text-sm text-muted" role="status" aria-live="polite"></p>
             <ul class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 <li class="class-item" data-group="Start here">
-                    <div class="tile">
-                        <span class="tile__i"><svg class="i w-[1.15rem] h-[1.15rem]" aria-hidden="true" focusable="false"><use href="#i-sprout"></use></svg></span>
-                        <h3 class="display text-d3 text-ink">Beginner yoga</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Where you start if you have never held a pose. Standing postures and the breath, built slowly, never past what your body will do that day.</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Beginner yoga</a>
+                    <div class="tile cls">
+                        <span class="cls__img"><picture>
+                    <source type="image/webp" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima3-xs.webp 320w, ima3-sm.webp 640w, ima3-md.webp 768w, ima3.webp 960w">
+                    <source type="image/jpeg" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima3-xs.jpg 320w, ima3-sm.jpg 640w, ima3-md.jpg 768w, ima3.jpeg 960w">
+                    <img src="ima3.jpeg" width="960" height="1280" alt=""
+                     class="" loading="lazy" decoding="async">
+                </picture></span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">Beginner yoga</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Where you start if you have never held a pose. Standing postures and the breath, built slowly, never past what your body will do that day.</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Beginner yoga</a>
+                        </div>
                     </div>
                 </li>
                 <li class="class-item" data-group="Start here">
-                    <div class="tile">
-                        <span class="tile__i"><svg class="i w-[1.15rem] h-[1.15rem]" aria-hidden="true" focusable="false"><use href="#i-sprout"></use></svg></span>
-                        <h3 class="display text-d3 text-ink">Flexibility and posture</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Hip openers, hamstring work and spinal movement, for desk workers who arrive with a stiff neck and lower back.</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Flexibility and posture</a>
+                    <div class="tile cls">
+                        <span class="cls__img"><picture>
+                    <source type="image/webp" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima20-xs.webp 320w, ima20-sm.webp 640w, ima20-md.webp 768w, ima20.webp 1280w">
+                    <source type="image/jpeg" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima20-xs.jpg 320w, ima20-sm.jpg 640w, ima20-md.jpg 768w, ima20.jpeg 1280w">
+                    <img src="ima20.jpeg" width="1280" height="960" alt=""
+                     class="" loading="lazy" decoding="async">
+                </picture></span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">Flexibility and posture</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Hip openers, hamstring work and spinal movement, for desk workers who arrive with a stiff neck and lower back.</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Flexibility and posture</a>
+                        </div>
                     </div>
                 </li>
                 <li class="class-item" data-group="Build strength">
-                    <div class="tile">
-                        <span class="tile__i"><svg class="i w-[1.15rem] h-[1.15rem]" aria-hidden="true" focusable="false"><use href="#i-flame"></use></svg></span>
-                        <h3 class="display text-d3 text-ink">Weight loss and stamina</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">A faster practice built on sun salutations and standing sequences, for losing weight and building stamina.</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Weight loss and stamina</a>
+                    <div class="tile cls">
+                        <span class="cls__img"><picture>
+                    <source type="image/webp" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima29-xs.webp 320w, ima29-sm.webp 640w, ima29-md.webp 768w, ima29.webp 1280w">
+                    <source type="image/jpeg" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima29-xs.jpg 320w, ima29-sm.jpg 640w, ima29-md.jpg 768w, ima29.jpeg 1280w">
+                    <img src="ima29.jpeg" width="1280" height="853" alt=""
+                     class="" loading="lazy" decoding="async">
+                </picture></span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">Weight loss and stamina</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">A faster practice built on sun salutations and standing sequences, for losing weight and building stamina.</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Weight loss and stamina</a>
+                        </div>
                     </div>
                 </li>
                 <li class="class-item" data-group="Build strength">
-                    <div class="tile">
-                        <span class="tile__i"><svg class="i w-[1.15rem] h-[1.15rem]" aria-hidden="true" focusable="false"><use href="#i-flame"></use></svg></span>
-                        <h3 class="display text-d3 text-ink">Yoga for seniors</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Low-impact, with chair and wall support where it helps, for joint mobility and steadiness.</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Yoga for seniors</a>
+                    <div class="tile cls">
+                        <span class="cls__img"><picture>
+                    <source type="image/webp" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima7-xs.webp 320w, ima7-sm.webp 640w, ima7-md.webp 768w, ima7.webp 1280w">
+                    <source type="image/jpeg" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima7-xs.jpg 320w, ima7-sm.jpg 640w, ima7-md.jpg 768w, ima7.jpeg 1280w">
+                    <img src="ima7.jpeg" width="1280" height="1081" alt=""
+                     class="" loading="lazy" decoding="async">
+                </picture></span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">Yoga for seniors</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Low-impact, with chair and wall support where it helps, for joint mobility and steadiness.</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Yoga for seniors</a>
+                        </div>
                     </div>
                 </li>
                 <li class="class-item" data-group="Breath and mind">
-                    <div class="tile">
-                        <span class="tile__i"><svg class="i w-[1.15rem] h-[1.15rem]" aria-hidden="true" focusable="false"><use href="#i-wind"></use></svg></span>
-                        <h3 class="display text-d3 text-ink">Meditation and pranayama</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Breathing practice and seated meditation. Every batch ends with it; some students come specifically for it.</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Meditation and pranayama</a>
+                    <div class="tile cls">
+                        <span class="cls__img"><picture>
+                    <source type="image/webp" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima4-xs.webp 320w, ima4-sm.webp 640w, ima4-md.webp 768w, ima4.webp 1280w">
+                    <source type="image/jpeg" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima4-xs.jpg 320w, ima4-sm.jpg 640w, ima4-md.jpg 768w, ima4.jpeg 1280w">
+                    <img src="ima4.jpeg" width="1280" height="960" alt=""
+                     class="" loading="lazy" decoding="async">
+                </picture></span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">Meditation and pranayama</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Breathing practice and seated meditation. Every batch ends with it; some students come specifically for it.</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Meditation and pranayama</a>
+                        </div>
                     </div>
                 </li>
                 <li class="class-item" data-group="Breath and mind">
-                    <div class="tile">
-                        <span class="tile__i"><svg class="i w-[1.15rem] h-[1.15rem]" aria-hidden="true" focusable="false"><use href="#i-wind"></use></svg></span>
-                        <h3 class="display text-d3 text-ink">Yoga for women</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Adapted around PCOD, thyroid, hormonal health and the menstrual cycle. The 10:00 am batch is women only.</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Yoga for women</a>
+                    <div class="tile cls">
+                        <span class="cls__img"><picture>
+                    <source type="image/webp" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima10-xs.webp 320w, ima10-sm.webp 640w, ima10-md.webp 768w, ima10.webp 960w">
+                    <source type="image/jpeg" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima10-xs.jpg 320w, ima10-sm.jpg 640w, ima10-md.jpg 768w, ima10.jpeg 960w">
+                    <img src="ima10.jpeg" width="960" height="1280" alt=""
+                     class="" loading="lazy" decoding="async">
+                </picture></span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">Yoga for women</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Adapted around PCOD, thyroid, hormonal health and the menstrual cycle. The 10:00 am batch is women only.</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Yoga for women</a>
+                        </div>
                     </div>
                 </li>
                 <li class="class-item" data-group="Beyond the batches">
-                    <div class="tile">
-                        <span class="tile__i"><svg class="i w-[1.15rem] h-[1.15rem]" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
-                        <h3 class="display text-d3 text-ink">Yoga for children</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Children practise in the morning and evening batches alongside their parents &mdash; balance, concentration, and enjoying it.</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Yoga for children</a>
+                    <div class="tile cls">
+                        <span class="cls__img"><picture>
+                    <source type="image/webp" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima8-xs.webp 320w, ima8-sm.webp 640w, ima8-md.webp 768w, ima8.webp 960w">
+                    <source type="image/jpeg" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima8-xs.jpg 320w, ima8-sm.jpg 640w, ima8-md.jpg 768w, ima8.jpeg 960w">
+                    <img src="ima8.jpeg" width="960" height="1280" alt=""
+                     class="" loading="lazy" decoding="async">
+                </picture></span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">Yoga for children</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">Children practise in the morning and evening batches alongside their parents &mdash; balance, concentration, and enjoying it.</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Yoga for children</a>
+                        </div>
                     </div>
                 </li>
                 <li class="class-item" data-group="Beyond the batches">
-                    <div class="tile">
-                        <span class="tile__i"><svg class="i w-[1.15rem] h-[1.15rem]" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
-                        <h3 class="display text-d3 text-ink">Corporate and group sessions</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">For offices and residential associations, at your premises or online. Ask us for details.</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Corporate and group sessions</a>
+                    <div class="tile cls">
+                        <span class="cls__img"><picture>
+                    <source type="image/webp" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima9-xs.webp 320w, ima9-sm.webp 640w, ima9-md.webp 768w, ima9.webp 1280w">
+                    <source type="image/jpeg" sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px"
+                            srcset="ima9-xs.jpg 320w, ima9-sm.jpg 640w, ima9-md.jpg 768w, ima9.jpeg 1280w">
+                    <img src="ima9.jpeg" width="1280" height="576" alt=""
+                     class="" loading="lazy" decoding="async">
+                </picture></span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">Corporate and group sessions</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">For offices and residential associations, at your premises or online. Ask us for details.</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about Corporate and group sessions</a>
+                        </div>
                     </div>
                 </li>
             </ul>
@@ -1353,19 +1463,19 @@
                  crawling them. -->
             <div class="mt-10 reveal">
                 <h3 class="text-[13.5px] font-medium text-ink">Looking for something specific?</h3>
-                <ul class="mt-3 flex flex-wrap gap-2">
-                    <li><a href="yoga-classes-for-men-perungalathur.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Yoga for men <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="yoga-classes-for-children-perungalathur.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Yoga for children <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="why-yoga-is-good-for-children.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Why children benefit <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="yoga-for-good-health.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Yoga for good health <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="yoga-for-mind-relaxation.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Mind relaxation <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="yoga-for-back-pain-chennai.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Back pain <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="yoga-for-weight-loss-in-chennai.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Weight loss <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="what-happens-in-your-first-yoga-class.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Your first class <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="yoga-classes-near-me-questions-to-ask.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Yoga classes near me <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="yoga-classes-near-me-for-women-chennai.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Yoga for women <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="how-to-choose-a-yoga-instructor.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Choosing an instructor <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
-                    <li><a href="online-yoga-classes-near-me-how-to-choose.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13.5px] font-medium text-blue border border-line rounded-full bg-paper hover:border-blue transition-colors">Online yoga classes <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                <ul class="guide-list mt-3">
+                    <li><a href="yoga-classes-for-men-perungalathur.html" class="guide-link">Yoga for men <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="yoga-classes-for-children-perungalathur.html" class="guide-link">Yoga for children <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="why-yoga-is-good-for-children.html" class="guide-link">Why children benefit <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="yoga-for-good-health.html" class="guide-link">Yoga for good health <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="yoga-for-mind-relaxation.html" class="guide-link">Mind relaxation <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="yoga-for-back-pain-chennai.html" class="guide-link">Back pain <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="yoga-for-weight-loss-in-chennai.html" class="guide-link">Weight loss <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="what-happens-in-your-first-yoga-class.html" class="guide-link">Your first class <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="yoga-classes-near-me-questions-to-ask.html" class="guide-link">Yoga classes near me <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="yoga-classes-near-me-for-women-chennai.html" class="guide-link">Yoga for women <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="how-to-choose-a-yoga-instructor.html" class="guide-link">Choosing an instructor <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
+                    <li><a href="online-yoga-classes-near-me-how-to-choose.html" class="guide-link">Online yoga classes <svg class="i w-3.5 h-3.5" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></li>
                 </ul>
             </div>
         </div>
@@ -1387,28 +1497,28 @@
                 </p>
             </div>
             <div class="lg:col-span-8">
-                <dl class="bento bento-open-b sm:grid-cols-2 lg:grid-cols-12">
-                    <div class="lg:col-span-7 bg-paper p-6 sm:p-7 reveal" style="--d:0ms">
+                <dl class="bento bento-open-b sm:grid-cols-2">
+                    <div class="bg-paper p-6 sm:p-7 reveal" style="--d:0ms">
                         <dt class="display text-d3 text-ink">PCOD and hormonal health</dt>
                         <dd class="mt-2 text-[14.5px] leading-relaxed text-muted">Practice sequenced around hormonal balance, at a manageable pace.</dd>
                     </div>
-                    <div class="lg:col-span-5 bg-paper p-6 sm:p-7 reveal" style="--d:60ms">
+                    <div class="bg-paper p-6 sm:p-7 reveal" style="--d:60ms">
                         <dt class="display text-d3 text-ink">Thyroid support</dt>
                         <dd class="mt-2 text-[14.5px] leading-relaxed text-muted">Breathing and movement chosen with thyroid health in mind.</dd>
                     </div>
-                    <div class="lg:col-span-5 bg-paper p-6 sm:p-7 reveal" style="--d:120ms">
+                    <div class="bg-paper p-6 sm:p-7 reveal" style="--d:120ms">
                         <dt class="display text-d3 text-ink">Knee and joint pain</dt>
                         <dd class="mt-2 text-[14.5px] leading-relaxed text-muted">Low-impact work with support, so the knees are not loaded.</dd>
                     </div>
-                    <div class="lg:col-span-7 bg-paper p-6 sm:p-7 reveal" style="--d:180ms">
+                    <div class="bg-paper p-6 sm:p-7 reveal" style="--d:180ms">
                         <dt class="display text-d3 text-ink">Back and spine</dt>
                         <dd class="mt-2 text-[14.5px] leading-relaxed text-muted">Posture correction and spinal strengthening for desk workers.</dd>
                     </div>
-                    <div class="lg:col-span-6 bg-paper p-6 sm:p-7 reveal" style="--d:240ms">
+                    <div class="bg-paper p-6 sm:p-7 reveal" style="--d:240ms">
                         <dt class="display text-d3 text-ink">Pregnancy care</dt>
                         <dd class="mt-2 text-[14.5px] leading-relaxed text-muted">Prenatal practice, guided carefully and adjusted by stage.</dd>
                     </div>
-                    <div class="lg:col-span-6 bg-paper p-6 sm:p-7 reveal" style="--d:300ms">
+                    <div class="bg-paper p-6 sm:p-7 reveal" style="--d:300ms">
                         <dt class="display text-d3 text-ink">Stress and sleep</dt>
                         <dd class="mt-2 text-[14.5px] leading-relaxed text-muted">Breathing and relaxation for students who arrive wound up or sleeping badly.</dd>
                     </div>
@@ -1660,7 +1770,7 @@
                 </div>
                 <a href="reviews.html"
                    class="mt-5 sm:mt-0 inline-flex shrink-0 items-center gap-1.5 px-4 py-2.5 border border-line rounded-full text-[14px] font-medium text-ink hover:border-ink transition-colors">
-                    All 12 reviews <svg class="i w-4 h-4" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+                    More student reviews <svg class="i w-4 h-4" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
                 </a>
             </div>
             <p class="text-[15px] leading-relaxed text-ink/75 max-w-2xl">
@@ -1672,11 +1782,7 @@
                 <div class="rev-track" role="region" aria-label="Student reviews" aria-live="off" tabindex="0">
                     <div class="rev-slide pr-4 flex" role="group" aria-roledescription="review" aria-label="Review 1 of 3">
                         <figure class="flex-1 flex flex-col border border-line rounded lift p-6 sm:p-7 bg-paper">
-                            <blockquote class="clamp-2 display text-[19px] leading-[1.55] text-ink">&ldquo;Very good place to kick start if we are new to Yoga for people like me (Am 36). Advance level Yoga is also taught here based on our performance and flexibility. Our Yoga Teacher (Karthika Mam) is very polite and concentrates on each and every students carefully. Capturing their strengths and weak areas and correcting them appropriately. No age limits here and it feels very energetic to perform along with the little kids.&rdquo;</blockquote>
-                            <a href="https://www.google.com/maps/search/?api=1&query=HAPPY+YOGIS+YOGA+CENTRE" target="_blank" rel="noopener"
-                               class="mt-3 py-1 inline-flex items-center text-[13px] font-medium text-blue hover:underline">
-                                See our reviews on Google <svg class="i w-3.5 h-3.5 inline-block align-[-1px] ml-1" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
-                            </a>
+                            <blockquote class="rev-q display text-ink">&ldquo;Very good place to kick start if we are new to Yoga for people like me (Am 36). Advance level Yoga is also taught here based on our performance and flexibility. Our Yoga Teacher (Karthika Mam) is very polite and concentrates on each and every students carefully. Capturing their strengths and weak areas and correcting them appropriately. No age limits here and it feels very energetic to perform along with the little kids.&rdquo;</blockquote>
                             <figcaption class="mt-auto pt-5 border-t border-line text-[13px] text-ink/70">
                                 Karthik Chennai <span aria-hidden="true">&middot;</span> <span class="text-muted">a year ago</span>
                             </figcaption>
@@ -1684,11 +1790,7 @@
                     </div>
                     <div class="rev-slide pr-4 flex" role="group" aria-roledescription="review" aria-label="Review 2 of 3">
                         <figure class="flex-1 flex flex-col border border-line rounded lift p-6 sm:p-7 bg-paper">
-                            <blockquote class="clamp-2 display text-[19px] leading-[1.55] text-ink">&ldquo;I really enjoy taking yoga classes with Karthika mam. She is friendly and explains everything clearly. The classes are very peaceful and help me feel calm , relaxed and more focused. Karthika mam teaches not just poses , but also how to breathe properly and stay mindful. I feel stronger, more flexible, and more positive after each class. Karthika mam makes everyone feel welcome, no matter their level. I am very thankful for the guidance and support I receive in every session. I have personally benefitted a lot in my health and sleeping pattern. I highly recommend KARTHIKA MAM to anyone who wants to improve their body and mind through YOGA&rdquo;</blockquote>
-                            <a href="https://www.google.com/maps/search/?api=1&query=HAPPY+YOGIS+YOGA+CENTRE" target="_blank" rel="noopener"
-                               class="mt-3 py-1 inline-flex items-center text-[13px] font-medium text-blue hover:underline">
-                                See our reviews on Google <svg class="i w-3.5 h-3.5 inline-block align-[-1px] ml-1" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
-                            </a>
+                            <blockquote class="rev-q display text-ink">&ldquo;I really enjoy taking yoga classes with Karthika mam. She is friendly and explains everything clearly. The classes are very peaceful and help me feel calm , relaxed and more focused. Karthika mam teaches not just poses , but also how to breathe properly and stay mindful. I feel stronger, more flexible, and more positive after each class. Karthika mam makes everyone feel welcome, no matter their level. I am very thankful for the guidance and support I receive in every session. I have personally benefitted a lot in my health and sleeping pattern. I highly recommend KARTHIKA MAM to anyone who wants to improve their body and mind through YOGA&rdquo;</blockquote>
                             <figcaption class="mt-auto pt-5 border-t border-line text-[13px] text-ink/70">
                                 Anitha Jaganathan <span aria-hidden="true">&middot;</span> <span class="text-muted">a year ago</span>
                             </figcaption>
@@ -1696,11 +1798,7 @@
                     </div>
                     <div class="rev-slide pr-4 flex" role="group" aria-roledescription="review" aria-label="Review 3 of 3">
                         <figure class="flex-1 flex flex-col border border-line rounded lift p-6 sm:p-7 bg-paper">
-                            <blockquote class="clamp-2 display text-[19px] leading-[1.55] text-ink">&ldquo;I had a wonderful experience at this yoga class. The instructor is very kind, patient, and explains each posture clearly, which makes it easy for beginners to follow. The sessions are well-structured and help improve both physical health and mental peace. I can already feel positive changes in my flexibility and overall well-being. The environment is calm, supportive, and motivating. I highly recommend this class to anyone looking to start or continue their yoga journey.&rdquo;</blockquote>
-                            <a href="https://www.google.com/maps/search/?api=1&query=HAPPY+YOGIS+YOGA+CENTRE" target="_blank" rel="noopener"
-                               class="mt-3 py-1 inline-flex items-center text-[13px] font-medium text-blue hover:underline">
-                                See our reviews on Google <svg class="i w-3.5 h-3.5 inline-block align-[-1px] ml-1" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
-                            </a>
+                            <blockquote class="rev-q display text-ink">&ldquo;I had a wonderful experience at this yoga class. The instructor is very kind, patient, and explains each posture clearly, which makes it easy for beginners to follow. The sessions are well-structured and help improve both physical health and mental peace. I can already feel positive changes in my flexibility and overall well-being. The environment is calm, supportive, and motivating. I highly recommend this class to anyone looking to start or continue their yoga journey.&rdquo;</blockquote>
                             <figcaption class="mt-auto pt-5 border-t border-line text-[13px] text-ink/70">
                                 Naga Lakshmi <span aria-hidden="true">&middot;</span> <span class="text-muted">5 months ago</span>
                             </figcaption>
@@ -1754,21 +1852,21 @@
                     </a>
                 </li>
                 <li class="reveal" style="--d:70ms">
-                    <a href="jala-neti-shat-kriyas-workshop-perungalathur.html" class="post tile !p-3 sm:!p-4">
+                    <a href="kids-yoga-parent-guide.html" class="post tile !p-3 sm:!p-4">
                         <span class="post__img">
                             <picture>
                     <source type="image/webp" sizes="(min-width:640px) 176px, 120px"
-                            srcset="ima5-xs.webp 320w, ima5-sm.webp 640w, ima5-md.webp 768w, ima5.webp 1280w">
+                            srcset="ima8-xs.webp 320w, ima8-sm.webp 640w, ima8-md.webp 768w, ima8.webp 960w">
                     <source type="image/jpeg" sizes="(min-width:640px) 176px, 120px"
-                            srcset="ima5-xs.jpg 320w, ima5-sm.jpg 640w, ima5-md.jpg 768w, ima5.jpeg 1280w">
-                    <img src="ima5.jpeg" width="1280" height="960" alt="Teacher leading a seated breathing practice for a mixed-age group"
+                            srcset="ima8-xs.jpg 320w, ima8-sm.jpg 640w, ima8-md.jpg 768w, ima8.jpeg 960w">
+                    <img src="ima8.jpeg" width="960" height="1280" alt="Children practising cobra pose in a class at Happy Yogis"
                      class="" loading="lazy" decoding="async">
                 </picture>
                         </span>
                         <span class="block min-w-0 py-1">
-                            <time datetime="2026-12-03" class="text-[12.5px] text-muted">3 December 2026</time>
-                            <span class="post__h mt-1 block display text-d3 text-ink">Jala Neti & Shat Kriyas Workshop, Perungalathur</span>
-                            <span class="mt-1.5 hidden sm:block text-[14px] leading-relaxed text-muted">Dear Yogis, join Happy Yogis on Sunday, 13 December 2026, for a hands-on Jala Neti session and an introduction to traditional yogic cleansing techniques, guided by Mr. Nirmal Kumar, M.Sc.</span>
+                            <time datetime="2026-11-29" class="text-[12.5px] text-muted">29 November 2026</time>
+                            <span class="post__h mt-1 block display text-d3 text-ink">Kids yoga: a parent's safe-start guide</span>
+                            <span class="mt-1.5 hidden sm:block text-[14px] leading-relaxed text-muted">How to make children's yoga playful, choose simple movements, build a short routine and know when to ask a teacher for help.</span>
                         </span>
                     </a>
                 </li>
@@ -1790,19 +1888,7 @@
                     travel to either.
                 </p>
                 <h3 class="mt-8 text-[13.5px] font-medium text-ink">Students travel in from</h3>
-                <ul class="mt-3 flex flex-wrap gap-2">
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">New Perungalathur</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">Old Perungalathur</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">SSM Nagar</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">East Tambaram</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">West Tambaram</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">Selaiyur</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">Chromepet</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">Vandalur</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">Urapakkam</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">Guduvanchery</li>
-                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">Medavakkam</li>
-                </ul>
+                <p class="mt-2 text-[15px] leading-relaxed text-ink/75">New Perungalathur, Old Perungalathur, SSM Nagar, East Tambaram, West Tambaram, Selaiyur, Chromepet, Vandalur, Urapakkam, Guduvanchery and Medavakkam.</p>
             </div>
             <div class="lg:col-span-7 lg:pt-1 reveal" style="--d:90ms">
                 <a href="yoga-classes-perungalathur.html" class="group block border-t border-line py-6 transition-colors hover:bg-sand/60">

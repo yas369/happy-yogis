@@ -33,36 +33,47 @@ def classes_section():
     filters = [chip("all", "Everything", True)]
     filters += [chip(g, g, False) for g in groups]
 
-    # One icon per group, so a tile says which family it belongs to before
-    # the heading is read.
-    ICON = {groups[0] if groups else "": "sprout"}
-    for g in groups:
-        ICON[g] = {"Start here": "sprout", "Build strength": "flame",
-                   "Breath and mind": "wind", "Beyond the batches": "sun"}.get(g, "circle")
-
     items = []
+    k = 0
     for g, entries in C.CLASS_GROUPS:
         for name, desc in entries:
-            items.append(f"""                <li class="class-item" data-group="{g}">
-                    <div class="tile">
-                        <span class="tile__i">{icon(ICON[g], 'w-[1.15rem] h-[1.15rem]')}</span>
-                        <h3 class="display text-d3 text-ink">{name}</h3>
-                        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{desc}</p>
-                        <a href="#enquire" class="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">Ask about {name}</a>
-                    </div>
-                </li>""")
+            items.append(class_tile(g, name, desc, f"Ask about {name}", k))
+            k += 1
     return "\n".join(filters), "\n".join(items)
 
 
+# One real photograph per class, in CLASS_GROUPS order. Eight tiles that each
+# carried one of four repeated icons read as a list of identical cards; a
+# photo of the kind of class tells them apart before the heading is read.
+# The pictures are decorative (alt=""): the heading beside each one already
+# names the class, and a caption describing someone else's pose would only
+# repeat noise to a screen reader.
+CLASS_PHOTOS = ["ima3", "ima20", "ima29", "ima7", "ima4", "ima10", "ima8", "ima9"]
+
+
+def class_tile(group, name, desc, ask, k):
+    key = CLASS_PHOTOS[k % len(CLASS_PHOTOS)]
+    pic = photo(key, cls="", sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px")
+    pic = pic.replace(f'alt="{alt_text(key)}"', 'alt=""')
+    return f"""                <li class="class-item" data-group="{group}">
+                    <div class="tile cls">
+                        <span class="cls__img">{pic}</span>
+                        <div class="cls__b">
+                            <h3 class="display text-d3 text-ink">{name}</h3>
+                            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{desc}</p>
+                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">{ask}</a>
+                        </div>
+                    </div>
+                </li>"""
+
+
 def health_list():
-    """The six conditions as a bento. Spans alternate 7/5, 5/7, 6/6 so the grid
-    reads as composed rather than as a table; the content is untouched."""
-    spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5",
-             "lg:col-span-7", "lg:col-span-6", "lg:col-span-6"]
+    """The six conditions as an even two-column bento. The old 7/5, 5/7, 6/6
+    spans left cells of different widths that read as a layout mistake rather
+    than a composition; equal columns line every divider up."""
     out = []
     for i, (n, d) in enumerate(C.HEALTH):
-        span = spans[i] if i < len(spans) else "lg:col-span-6"
-        out.append(f"""                    <div class="{span} bg-paper p-6 sm:p-7 reveal" style="--d:{i * 60}ms">
+        out.append(f"""                    <div class="bg-paper p-6 sm:p-7 reveal" style="--d:{i * 60}ms">
                         <dt class="display text-d3 text-ink">{n}</dt>
                         <dd class="mt-2 text-[14.5px] leading-relaxed text-muted">{d}</dd>
                     </div>""")
@@ -145,6 +156,17 @@ def guide_pills():
         ("Choosing an instructor", "how-to-choose-a-yoga-instructor.html"),
         ("Online yoga classes", "online-yoga-classes-near-me-how-to-choose.html"),
     ])
+
+
+def guide_links():
+    """The same twelve guides as guide_pills, set as a quiet list of text
+    links in columns. Twelve outlined pills in a wrapping cloud read as a tag
+    list; a column list reads as a table of contents, and every link stays."""
+    import re as _re
+    items = _re.findall(r'<a href="([^"]+)"[^>]*>(.*?) <svg', guide_pills())
+    return "\n".join(
+        f'''                    <li><a href="{href}" class="guide-link">{label} {icon('arrow-right', 'w-3.5 h-3.5')}</a></li>'''
+        for href, label in items)
 
 
 def story_pills():
@@ -231,11 +253,7 @@ def reviews_section(limit=3):
     n = len(picked)
     slides = "\n".join(f"""                    <div class="rev-slide pr-4 flex" role="group" aria-roledescription="review" aria-label="Review {i} of {n}">
                         <figure class="flex-1 flex flex-col border border-line rounded lift p-6 sm:p-7 bg-paper">
-                            <blockquote class="clamp-2 display text-[19px] leading-[1.55] text-ink">&ldquo;{r['text']}&rdquo;</blockquote>
-                            <a href="{C.REVIEWS_URL}" target="_blank" rel="noopener"
-                               class="mt-3 py-1 inline-flex items-center text-[13px] font-medium text-blue hover:underline">
-                                See our reviews on Google {icon('arrow-up-right', 'w-3.5 h-3.5 inline-block align-[-1px] ml-1')}
-                            </a>
+                            <blockquote class="rev-q display text-ink">&ldquo;{r['text']}&rdquo;</blockquote>
                             <figcaption class="mt-auto pt-5 border-t border-line text-[13px] text-ink/70">
                                 {r['name']} <span aria-hidden="true">&middot;</span> <span class="text-muted">{r['when']}</span>
                             </figcaption>
@@ -384,7 +402,19 @@ def journal_block(limit=None):
     which is the same shape as the timetable and the class list - nothing
     said these rows were things to open and read. A picture does, and every
     post already names a photograph, so this costs no new asset."""
-    posts = newest_first() if limit is None else newest_first()[:limit]
+    posts = newest_first()
+    if limit is not None:
+        # The home page's short list is a teaser, so a post that invites people
+        # to an event which has already ended does not belong in it: the page
+        # would still be advertising last Sunday's workshop. The full journal
+        # keeps every post. Built pages only change on a rebuild, so this takes
+        # effect on the first build after the event.
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc)
+        def over(post):
+            end = (post.get("event") or {}).get("endDate")
+            return bool(end) and datetime.fromisoformat(end) < now
+        posts = [p for p in posts if not over(p)][:limit]
     rows = []
     for i, post in enumerate(posts):
         rows.append(f"""                <li class="reveal" style="--d:{min(i, 3) * 70}ms">
@@ -403,9 +433,10 @@ def journal_block(limit=None):
 
 
 def areas_block():
-    chips = "\n".join(
-        f'                    <li class="px-3 py-1.5 border border-line rounded lift-full text-[13.5px] text-ink">{a}</li>'
-        for a in C.AREAS)
+    # A sentence, not a row of outlined chips: they are not links, and boxed
+    # they looked like buttons that did nothing.
+    names = list(C.AREAS)
+    chips = (", ".join(names[:-1]) + " and " + names[-1] + ".") if len(names) > 1 else "".join(names)
     guides = "\n".join(f"""                <a href="{href}" class="group block border-t border-line py-6 transition-colors hover:bg-sand/60">
                     <span class="display text-d3 text-ink group-hover:text-blue transition-colors">{title}</span>
                     <span class="mt-1 block text-[14px] leading-relaxed text-muted max-w-md">{blurb}</span>
@@ -563,8 +594,8 @@ def build_index():
                  crawling them. -->
             <div class="mt-10 reveal">
                 <h3 class="text-[13.5px] font-medium text-ink">Looking for something specific?</h3>
-                <ul class="mt-3 flex flex-wrap gap-2">
-{guide_pills()}
+                <ul class="guide-list mt-3">
+{guide_links()}
                 </ul>
             </div>
         </div>
@@ -586,7 +617,7 @@ def build_index():
                 </p>
             </div>
             <div class="lg:col-span-8">
-                <dl class="bento bento-open-b sm:grid-cols-2 lg:grid-cols-12">
+                <dl class="bento bento-open-b sm:grid-cols-2">
 {health_list()}
                 </dl>
                 <div class="bento-foot bg-paper">
@@ -712,7 +743,7 @@ def build_index():
                 </div>
                 <a href="reviews.html"
                    class="mt-5 sm:mt-0 inline-flex shrink-0 items-center gap-1.5 px-4 py-2.5 border border-line rounded-full text-[14px] font-medium text-ink hover:border-ink transition-colors">
-                    All {len(C.REVIEWS)} reviews {icon('arrow-right', 'w-4 h-4')}
+                    More student reviews {icon('arrow-right', 'w-4 h-4')}
                 </a>
             </div>
 {reviews_section()}
@@ -753,9 +784,7 @@ def build_index():
                     travel to either.
                 </p>
                 <h3 class="mt-8 text-[13.5px] font-medium text-ink">Students travel in from</h3>
-                <ul class="mt-3 flex flex-wrap gap-2">
-{chips}
-                </ul>
+                <p class="mt-2 text-[15px] leading-relaxed text-ink/75">{chips}</p>
             </div>
             <div class="lg:col-span-7 lg:pt-1 reveal" style="--d:90ms">
 {guides}
