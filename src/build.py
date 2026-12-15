@@ -193,6 +193,9 @@ CSS = FONT_FACE + TAILWIND + """
                grounds lighten - see the note there. */
             --sand:#E4EDF6; --paper:#FAFCFE; --line:#D3E0EA; --muted:#5A6B7B;
             --clay:#755C36;
+            /* Mock-up: one saffron accent, for the main booking buttons only.
+               Ink text on it is 5.4:1; white on it would fail, so never use it. */
+            --saffron:#FF6A00; --saffron-hi:#FF8A2B;
         }
         html { scroll-behavior: smooth; }
         body { -webkit-font-smoothing: antialiased; }
@@ -261,11 +264,126 @@ CSS = FONT_FACE + TAILWIND + """
                    padding-bottom:env(safe-area-inset-bottom);
                    transform:translateY(100%); transition:transform .35s ease; }
         .consent.is-open { transform:none; }
+
+        /* ---- Mock-up: light glass and a saffron accent ----
+           Glass sits on three things only: the nav, this bar and the text
+           panel over the class photo. Each blurs a small strip, the radius
+           stays at 12-14px, and a browser without backdrop-filter (or a
+           visitor who asks for less transparency) gets the solid colour. */
+        .glass-bar { background:rgba(250,252,254,.97); }
+        .consent { border-top-color:rgba(211,224,234,.9); }
+        .glass-panel { background:rgba(6,20,34,.80); border:1px solid rgba(255,255,255,.14);
+            border-radius:1rem; padding:1.5rem 1.35rem 1.65rem;
+            box-shadow:0 18px 40px -18px rgba(0,0,0,.55); }
+        @media (min-width:640px) { .glass-panel { padding:2rem 2.1rem 2.2rem; } }
+        @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+            .glass-bar { background:rgba(250,252,254,.72);
+                -webkit-backdrop-filter:blur(12px) saturate(160%); backdrop-filter:blur(12px) saturate(160%); }
+            .consent { background:rgba(250,252,254,.78);
+                -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); }
+            .glass-panel { background:rgba(6,20,34,.46);
+                -webkit-backdrop-filter:blur(10px) saturate(140%); backdrop-filter:blur(10px) saturate(140%); }
+        }
+        @media (prefers-reduced-transparency: reduce) {
+            .glass-bar, .consent { background:var(--paper); -webkit-backdrop-filter:none; backdrop-filter:none; }
+            .glass-panel { background:rgba(6,20,34,.86); -webkit-backdrop-filter:none; backdrop-filter:none; }
+        }
+        .btn-saffron { background:var(--saffron) !important; color:var(--ink) !important; font-weight:600;
+            box-shadow:0 0 0 1px rgba(255,106,0,.55), 0 0 16px rgba(255,106,0,.55), 0 0 40px -6px rgba(255,106,0,.6);
+            transition:background-color .15s ease, box-shadow .2s ease, transform .15s ease; }
+        .btn-saffron:hover { background:var(--saffron-hi) !important; color:var(--ink) !important;
+            box-shadow:0 0 0 1px rgba(255,138,43,.7), 0 0 22px rgba(255,106,0,.75), 0 0 56px -4px rgba(255,106,0,.8); }
+        .btn-saffron:active { transform:translateY(1px); }
+        .btn-saffron:focus-visible { outline:2px solid var(--paper); outline-offset:3px;
+            box-shadow:0 0 0 5px var(--ink); }
         .quick-contact a { transition:background-color .15s ease, transform .35s ease; }
         .consent-open .quick-contact a { transform:translateY(calc(-1 * var(--consent-h, 0px))); }
         @media (prefers-reduced-motion: reduce) {
-            .consent, .quick-contact a { transition:none; }
+            .consent, .quick-contact a, .btn-saffron { transition:none; }
         }
+        /* ---- Preview: neon saffron on every button and link ----
+           Buttons get a neon fill or a neon outline with ink text (5.4:1).
+           Links on light sections use a deep saffron (5.1:1 on sand, 5.9:1
+           on paper) under a neon underline, because neon text on white is
+           only about 2.5:1. Links on dark sections are full neon (6.6:1). */
+        :root { --saffron-deep:#A84300; }
+
+        /* Solid buttons that used to be ink or green */
+        a.bg-ink.rounded, a[data-trial-link], a[target="_blank"].bg-ink {
+            background:var(--saffron) !important; color:var(--ink) !important; font-weight:600;
+            box-shadow:0 0 0 1px rgba(255,106,0,.55), 0 0 14px rgba(255,106,0,.5);
+            transition:background-color .15s ease, box-shadow .2s ease; }
+        a.bg-ink.rounded:hover, a[data-trial-link]:hover, a[target="_blank"].bg-ink:hover {
+            background:var(--saffron-hi) !important; color:var(--ink) !important;
+            box-shadow:0 0 0 1px rgba(255,138,43,.7), 0 0 22px rgba(255,106,0,.7); }
+
+        /* Outline buttons, see-more pills, filters and arrows */
+        a.border.font-medium, button.border.font-medium, button.filter, button.rev-btn {
+            border:1.5px solid var(--saffron) !important; color:var(--ink) !important;
+            background-color:rgba(255,106,0,.08) !important;
+            box-shadow:0 0 12px -2px rgba(255,106,0,.45);
+            transition:background-color .15s ease, box-shadow .2s ease, color .15s ease; }
+        a.border.font-medium:hover, button.border.font-medium:hover,
+        button.filter:hover, button.rev-btn:not(:disabled):hover {
+            background-color:var(--saffron) !important; color:var(--ink) !important;
+            box-shadow:0 0 0 1px rgba(255,138,43,.7), 0 0 20px rgba(255,106,0,.65); }
+        button.filter[aria-pressed="true"] {
+            background-color:var(--saffron) !important; color:var(--ink) !important;
+            border-color:var(--saffron) !important; font-weight:600;
+            box-shadow:0 0 0 1px rgba(255,106,0,.55), 0 0 16px rgba(255,106,0,.55); }
+
+        /* Text links on light sections */
+        main a.text-blue, main a.underline, main a[class*="hover:text-blue"],
+        .consent a, .guide-link {
+            color:var(--saffron-deep) !important;
+            text-decoration-line:underline; text-decoration-color:var(--saffron);
+            text-decoration-thickness:2px; text-underline-offset:3px; }
+        .guide-link { text-decoration-line:none; }
+        main a.text-blue:hover, main a.underline:hover, main a[class*="hover:text-blue"]:hover,
+        .consent a:hover, .guide-link:hover {
+            color:#8A3700 !important; text-decoration-color:var(--saffron-hi);
+            text-decoration-thickness:3px; }
+        .guide-link svg, .guide-link:hover svg { color:var(--saffron-deep) !important; }
+        main a.border.font-medium { text-decoration-line:none; }
+
+        /* Menu links: dark text at rest so the trial button stays the
+           brightest thing in the bar, deep saffron and a neon line on hover */
+        .nav-link { position:relative; }
+        .nav-link::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px;
+            background:var(--saffron); box-shadow:0 0 8px rgba(255,106,0,.7);
+            transform:scaleX(0); transform-origin:left; transition:transform .2s ease; }
+        .nav-link:hover, .nav-link[aria-current] { color:var(--saffron-deep) !important; }
+        .nav-link:hover::after, .nav-link[aria-current]::after { transform:scaleX(1); }
+        .mobile-link.block:hover { color:var(--saffron-deep) !important; }
+        header a[class*="hover:text-blue"]:hover { color:var(--saffron-deep) !important; }
+
+        /* Links and outline buttons on dark sections: full neon */
+        footer a, .studio-hero a.studio-hero__secondary, .glass-panel a:not(.btn-saffron) {
+            color:var(--saffron-hi) !important; transition:color .15s ease, text-shadow .2s ease; }
+        footer a:hover, .studio-hero a.studio-hero__secondary:hover,
+        .glass-panel a:not(.btn-saffron):hover {
+            color:#FFB066 !important; text-shadow:0 0 12px rgba(255,106,0,.65); }
+        .studio-hero a.studio-hero__secondary {
+            text-decoration-line:underline; text-decoration-color:var(--saffron);
+            text-decoration-thickness:2px; text-underline-offset:4px; }
+        a[class*="border-white"] {
+            border:1.5px solid var(--saffron) !important; color:var(--paper) !important;
+            box-shadow:0 0 14px -2px rgba(255,106,0,.55); text-shadow:none !important; }
+        a[class*="border-white"]:hover {
+            background:var(--saffron) !important; color:var(--ink) !important; }
+
+        /* Timetable rows and FAQ */
+        .slot:hover { background:rgba(255,106,0,.06); }
+        .slot[data-next] { background:rgba(255,106,0,.07); box-shadow:inset 3px 0 0 var(--saffron); }
+        .slot[data-next] .slot__t { color:var(--saffron-deep); }
+        .faq-q svg { color:var(--saffron-deep); }
+        .faq-q:hover span { color:var(--saffron-deep); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-link::after, a.border.font-medium, button.filter, button.rev-btn,
+            footer a, a[data-trial-link], a.bg-ink.rounded { transition:none; }
+        }
+
         a:focus-visible, button:focus-visible, input:focus-visible,
         select:focus-visible, textarea:focus-visible {
             outline:2px solid var(--blue); outline-offset:2px; border-radius:2px;
@@ -750,6 +868,44 @@ CSS = FONT_FACE + TAILWIND + """
             @keyframes studio-photo-enter { from { scale:1.045; } to { scale:1; } }
         }
 
+        /* ---- Mock-up: cinematic hero ----
+           The class photo fills the first screen on phone and laptop and runs
+           up under the glass nav. The copy sits over its lower part on a dark
+           fade, so the white heading stays readable whatever the photo does. */
+        .studio-hero { padding-top:0; }
+        .studio-hero__grid { grid-template-columns:minmax(0,1fr) !important;
+            min-height:max(36rem,100vh); min-height:max(36rem,100svh); background:var(--ink); }
+        .studio-hero .hero__shot { grid-row:1 !important; grid-column:1 !important; aspect-ratio:auto !important;
+            min-height:0 !important; height:auto !important; align-self:stretch; }
+        .studio-hero .hero__shot picture { position:absolute; inset:0; }
+        .studio-hero .hero__shot::after { content:""; position:absolute; inset:0; pointer-events:none;
+            background:linear-gradient(180deg, rgba(6,20,34,.55) 0%, rgba(6,20,34,0) 20%,
+                       rgba(6,20,34,.05) 38%, rgba(6,20,34,.80) 70%, rgba(6,20,34,.96) 100%),
+                       radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.35) 100%); }
+        .studio-hero__copy { grid-row:1 !important; grid-column:1 !important; position:relative; z-index:1;
+            align-self:end; background:transparent !important; padding:7rem 1.25rem 2.25rem; }
+        .studio-hero .studio-hero__copy h1 { text-shadow:0 2px 28px rgba(0,0,0,.5); }
+        .studio-hero .studio-hero__copy .lede { color:rgba(250,252,254,.88); }
+        @media (min-width:900px) {
+            .studio-hero .hero__shot::after {
+                background:linear-gradient(90deg, rgba(6,20,34,.88) 0%, rgba(6,20,34,.55) 38%, rgba(6,20,34,0) 68%),
+                           linear-gradient(180deg, rgba(6,20,34,.5) 0%, rgba(6,20,34,0) 22%,
+                           rgba(6,20,34,0) 60%, rgba(6,20,34,.7) 100%); }
+            .studio-hero__copy { align-self:center; display:block;
+                padding:8rem 2rem 4rem max(2rem, calc((100vw - 68rem)/2)); }
+            .studio-hero .studio-hero__copy h1 { font-size:clamp(3.2rem,5.2vw,5.6rem); }
+            :lang(ta) .studio-hero .studio-hero__copy h1 { font-size:clamp(2.2rem,3.4vw,3.4rem); }
+            .studio-hero__copy > * { max-width:40rem; }
+        }
+        @media (prefers-reduced-motion:no-preference) {
+            /* A slow pull-back as the page opens, then a barely-there drift. */
+            .studio-hero .hero__shot picture {
+                animation:cine-pull 2.6s cubic-bezier(.2,.7,.2,1) both,
+                          cine-drift 28s ease-in-out 2.6s infinite alternate; }
+            @keyframes cine-pull { from { scale:1.14; opacity:.35; } to { scale:1; opacity:1; } }
+            @keyframes cine-drift { from { translate:0 0; } to { translate:0 -1.5%; } }
+        }
+
         /* The original photos keep their natural proportions in the moving rail. */
         .studio-reel { position:relative; margin-top:1.15rem; }
         @media (min-width:1100px) {
@@ -987,7 +1143,7 @@ def nav(home=False, words=None, links_data=None, trial_msg=None,
     return f"""    <a href="#main" class="skip-link">{W["skip"]}</a>
 
     <header>
-      <nav id="navbar" aria-label="Primary" class="fixed top-0 inset-x-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-transparent transition-colors">
+      <nav id="navbar" aria-label="Primary" class="glass-bar fixed top-0 inset-x-0 z-50 border-b border-transparent transition-colors">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="{home_href}" class="flex items-center gap-2.5 shrink-0">
@@ -1004,7 +1160,7 @@ def nav(home=False, words=None, links_data=None, trial_msg=None,
                     <a href="{PHONE_HREF}" class="{W['phone_cls']} items-center gap-1.5 text-[13.5px] font-medium text-ink px-3 py-2 hover:text-blue transition-colors">
                         {icon('phone', 'w-4 h-4')}{PHONE_TEXT}
                     </a>
-                    <a href="{'#enquire' if home else 'index.html#enquire'}" class="hidden sm:inline-flex items-center px-4 py-2 bg-ink text-white text-[13.5px] font-medium rounded hover:bg-blue transition-colors">
+                    <a href="{'#enquire' if home else 'index.html#enquire'}" class="btn-saffron hidden sm:inline-flex items-center px-4 py-2 text-[13.5px] rounded">
                         {W["trial"]}
                     </a>
                     <button id="menu-btn" type="button" aria-label="{W["open_menu"]}" aria-expanded="false" aria-controls="mobile-menu"

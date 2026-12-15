@@ -217,12 +217,12 @@ def photo_cta(key):
             <div class="cta-scrim" role="presentation"></div>
         </div>
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-24 lg:py-36">
-            <div class="max-w-xl">
+            <div class="max-w-xl glass-panel">
                 <h2 id="cta-h" class="text-d2 text-white">{T.CTA_H}</h2>
                 <p class="mt-4 text-[16px] leading-relaxed text-white/85">{T.CTA_BODY}</p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     <a href="{wa(TRIAL_MSG)}" target="_blank" rel="noopener"
-                       class="inline-flex items-center px-5 py-3 bg-white text-ink font-medium rounded hover:bg-sand transition-colors">
+                       class="btn-saffron inline-flex items-center px-5 py-3 rounded">
                         {T.BOOK_TRIAL}
                     </a>
                     <a href="#schedule"
@@ -293,7 +293,7 @@ def build_index():
                 <h1 id="hero-h" class="mt-4 text-d1 text-ink mx-auto">{T.H1}</h1>
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">{T.LEDE}</p>
                 <div class="studio-hero__actions gap-x-6 gap-y-3">
-                    <a href="#enquire" data-trial-open class="studio-hero__primary px-7 hover:bg-ink">
+                    <a href="#enquire" data-trial-open class="studio-hero__primary btn-saffron px-7">
                         2 நாள் அறிமுக வகுப்பைக் கேளுங்கள்
                     </a>
                     <a href="#schedule" class="studio-hero__secondary px-1">
