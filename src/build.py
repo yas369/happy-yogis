@@ -301,6 +301,89 @@ CSS = FONT_FACE + TAILWIND + """
         @media (prefers-reduced-motion: reduce) {
             .consent, .quick-contact a, .btn-saffron { transition:none; }
         }
+        /* ---- Preview: neon saffron on every button and link ----
+           Buttons get a neon fill or a neon outline with ink text (5.4:1).
+           Links on light sections use a deep saffron (5.1:1 on sand, 5.9:1
+           on paper) under a neon underline, because neon text on white is
+           only about 2.5:1. Links on dark sections are full neon (6.6:1). */
+        :root { --saffron-deep:#A84300; }
+
+        /* Solid buttons that used to be ink or green */
+        a.bg-ink.rounded, a[data-trial-link], a[target="_blank"].bg-ink {
+            background:var(--saffron) !important; color:var(--ink) !important; font-weight:600;
+            box-shadow:0 0 0 1px rgba(255,106,0,.55), 0 0 14px rgba(255,106,0,.5);
+            transition:background-color .15s ease, box-shadow .2s ease; }
+        a.bg-ink.rounded:hover, a[data-trial-link]:hover, a[target="_blank"].bg-ink:hover {
+            background:var(--saffron-hi) !important; color:var(--ink) !important;
+            box-shadow:0 0 0 1px rgba(255,138,43,.7), 0 0 22px rgba(255,106,0,.7); }
+
+        /* Outline buttons, see-more pills, filters and arrows */
+        a.border.font-medium, button.border.font-medium, button.filter, button.rev-btn {
+            border:1.5px solid var(--saffron) !important; color:var(--ink) !important;
+            background-color:rgba(255,106,0,.08) !important;
+            box-shadow:0 0 12px -2px rgba(255,106,0,.45);
+            transition:background-color .15s ease, box-shadow .2s ease, color .15s ease; }
+        a.border.font-medium:hover, button.border.font-medium:hover,
+        button.filter:hover, button.rev-btn:not(:disabled):hover {
+            background-color:var(--saffron) !important; color:var(--ink) !important;
+            box-shadow:0 0 0 1px rgba(255,138,43,.7), 0 0 20px rgba(255,106,0,.65); }
+        button.filter[aria-pressed="true"] {
+            background-color:var(--saffron) !important; color:var(--ink) !important;
+            border-color:var(--saffron) !important; font-weight:600;
+            box-shadow:0 0 0 1px rgba(255,106,0,.55), 0 0 16px rgba(255,106,0,.55); }
+
+        /* Text links on light sections */
+        main a.text-blue, main a.underline, main a[class*="hover:text-blue"],
+        .consent a, .guide-link {
+            color:var(--saffron-deep) !important;
+            text-decoration-line:underline; text-decoration-color:var(--saffron);
+            text-decoration-thickness:2px; text-underline-offset:3px; }
+        .guide-link { text-decoration-line:none; }
+        main a.text-blue:hover, main a.underline:hover, main a[class*="hover:text-blue"]:hover,
+        .consent a:hover, .guide-link:hover {
+            color:#8A3700 !important; text-decoration-color:var(--saffron-hi);
+            text-decoration-thickness:3px; }
+        .guide-link svg, .guide-link:hover svg { color:var(--saffron-deep) !important; }
+        main a.border.font-medium { text-decoration-line:none; }
+
+        /* Menu links: dark text at rest so the trial button stays the
+           brightest thing in the bar, deep saffron and a neon line on hover */
+        .nav-link { position:relative; }
+        .nav-link::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px;
+            background:var(--saffron); box-shadow:0 0 8px rgba(255,106,0,.7);
+            transform:scaleX(0); transform-origin:left; transition:transform .2s ease; }
+        .nav-link:hover, .nav-link[aria-current] { color:var(--saffron-deep) !important; }
+        .nav-link:hover::after, .nav-link[aria-current]::after { transform:scaleX(1); }
+        .mobile-link.block:hover { color:var(--saffron-deep) !important; }
+        header a[class*="hover:text-blue"]:hover { color:var(--saffron-deep) !important; }
+
+        /* Links and outline buttons on dark sections: full neon */
+        footer a, .studio-hero a.studio-hero__secondary, .glass-panel a:not(.btn-saffron) {
+            color:var(--saffron-hi) !important; transition:color .15s ease, text-shadow .2s ease; }
+        footer a:hover, .studio-hero a.studio-hero__secondary:hover,
+        .glass-panel a:not(.btn-saffron):hover {
+            color:#FFB066 !important; text-shadow:0 0 12px rgba(255,106,0,.65); }
+        .studio-hero a.studio-hero__secondary {
+            text-decoration-line:underline; text-decoration-color:var(--saffron);
+            text-decoration-thickness:2px; text-underline-offset:4px; }
+        a[class*="border-white"] {
+            border:1.5px solid var(--saffron) !important; color:var(--paper) !important;
+            box-shadow:0 0 14px -2px rgba(255,106,0,.55); text-shadow:none !important; }
+        a[class*="border-white"]:hover {
+            background:var(--saffron) !important; color:var(--ink) !important; }
+
+        /* Timetable rows and FAQ */
+        .slot:hover { background:rgba(255,106,0,.06); }
+        .slot[data-next] { background:rgba(255,106,0,.07); box-shadow:inset 3px 0 0 var(--saffron); }
+        .slot[data-next] .slot__t { color:var(--saffron-deep); }
+        .faq-q svg { color:var(--saffron-deep); }
+        .faq-q:hover span { color:var(--saffron-deep); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-link::after, a.border.font-medium, button.filter, button.rev-btn,
+            footer a, a[data-trial-link], a.bg-ink.rounded { transition:none; }
+        }
+
         a:focus-visible, button:focus-visible, input:focus-visible,
         select:focus-visible, textarea:focus-visible {
             outline:2px solid var(--blue); outline-offset:2px; border-radius:2px;
