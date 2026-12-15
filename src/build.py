@@ -631,11 +631,16 @@ CSS = FONT_FACE + TAILWIND + """
                     overflow:hidden; background:var(--sand); }
         .cls__img img { width:100%; height:100%; object-fit:cover; display:block; }
         .cls .text-d3 { font-size:1.35rem; }
+        /* Long Tamil words must wrap inside the tile, never run past its edge. */
+        .cls__b { min-width:0; }
+        .cls h3, .cls p { overflow-wrap:break-word; }
+        :lang(ta) .cls .text-d3 { font-size:1.2rem; }
         @media (min-width:640px) {
             .cls { display:flex; flex-direction:column; gap:0; padding:0; overflow:hidden; }
             .cls__img { aspect-ratio:3/2; border-radius:0; }
             .cls__b { padding:1.1rem 1.3rem .6rem; }
             .cls .text-d3 { font-size:clamp(1.45rem,2.05vw,1.8rem); }
+            :lang(ta) .cls .text-d3 { font-size:clamp(1.2rem,1.45vw,1.4rem); }
         }
 
         /* The journal index. A thumbnail is the difference between a list of
@@ -727,7 +732,10 @@ CSS = FONT_FACE + TAILWIND + """
         @media (min-width:900px) {
             .studio-hero__grid { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); }
             .studio-hero .hero__shot { grid-row:1; grid-column:2; aspect-ratio:auto;
-                height:clamp(31rem,45vw,43rem); }
+                min-height:clamp(31rem,45vw,43rem); align-self:stretch; }
+            /* The photo fills the whole row, so a longer Tamil heading that
+               makes the copy taller never leaves a gap under the picture. */
+            .studio-hero .hero__shot picture { position:absolute; inset:0; }
             .studio-hero .hero__shot img { object-position:50% 41%; }
             .studio-hero__copy { grid-row:1; grid-column:1; display:flex; flex-direction:column;
                 justify-content:center;
