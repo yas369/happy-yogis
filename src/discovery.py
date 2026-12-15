@@ -1,7 +1,7 @@
 """Shared English and Tamil controls for finding and requesting a batch."""
 from html import escape
 
-from build import PHONE_HREF, PHONE_TEXT, wa
+from build import PHONE_HREF, PHONE_TEXT, icon, wa
 from content import BATCHES, REVIEWS
 
 CENTRES = (("ssm", "SSM Nagar", "எஸ்.எஸ்.எம். நகர்"),
@@ -9,38 +9,57 @@ CENTRES = (("ssm", "SSM Nagar", "எஸ்.எஸ்.எம். நகர்"),
 PARK = ("05:30", "5:30 &ndash; 6:30 am", "60 min", "Everyone", "")
 
 
-def select(label, key, options):
+def select(label, key, options, step=None):
     choices = "".join(f'<option value="{value}">{text}</option>' for value, text in options)
-    return f'<label class="block text-sm font-medium text-ink">{label}<select data-{key} class="mt-1 block min-h-[44px] w-full rounded border border-line bg-paper px-3 text-base">{choices}</select></label>'
+    number = f'<span class="tp-n" aria-hidden="true">{step}</span>' if step else ""
+    return (f'<label class="tp-field">{number}<span class="tp-field__l">{label}</span>'
+            f'<select data-{key} class="tp-select">{choices}</select></label>')
 
 
 def batch_panel(tamil=False):
-    time_label = "இந்திய நேரம் (IST)" if tamil else "India Standard Time (IST)"
-    all_online = "அனைத்து நேரங்களிலும் ஆன்லைன் வகுப்புகள் உண்டு." if tamil else "Every batch is available online."
-    regular = "பொது விடுமுறை நாட்களில் வகுப்புகள் இல்லை." if tamil else "Regular weekday timetable. Closed on public holidays."
+    """The timetable as something to tap: pick a centre, then tap a batch row
+    to open the trial request. Each row carries a Request cue on the right, so
+    it reads as a button, and "next today" is a small tag, never a highlight
+    that looks like a selection."""
+    t = (lambda ta, en: ta if tamil else en)
+    time_label = t("இந்திய நேரம் (IST)", "India Standard Time (IST)")
+    all_online = t("அனைத்து நேரங்களிலும் ஆன்லைன் வகுப்புகள் உண்டு.", "Every batch is available online.")
+    regular = t("பொது விடுமுறை நாட்களில் வகுப்புகள் இல்லை.", "Regular weekday timetable. Closed on public holidays.")
+    step1 = t("மையத்தைத் தேர்ந்தெடுங்கள்", "Choose your centre")
+    step2 = t("ஒரு வகுப்பு நேரத்தைத் தொட்டு, அறிமுக வகுப்பைக் கேளுங்கள்", "Tap a batch to request a trial")
+    go = t("கேளுங்கள்", "Request")
+    next_tag = t("அடுத்த வகுப்பு இன்று", "Next today")
+    subs = {"ssm": t("நான்கு வகுப்புகளும்", "All four batches"), "park": t("காலை 5:30", "5:30 am batch")}
     rows = []
     for key, en_name, ta_name in CENTRES:
-        rows.append(f'<li class="mt-4 px-3 text-sm font-semibold text-ink" data-schedule-centre="{key}">{ta_name if tamil else en_name}</li>')
+        rows.append(f'<li class="tb-centre" data-schedule-centre="{key}">{ta_name if tamil else en_name}</li>')
         for index, (start, time, duration, who, _) in enumerate(BATCHES if key == "ssm" else [PARK]):
             time = time.replace("am", "காலை").replace("pm", "மாலை") if tamil else time
             if tamil:
                 who = "பெண்கள் மட்டும்" if who == "Ladies only" else "அனைவருக்கும்"
                 duration = duration.replace(" min", " நிமிடம்")
             rows.append(f'''<li data-schedule-centre="{key}">
-                <a class="batch slot group w-full text-left" href="#enquire" data-pick-batch="{key}-{index}" data-centre="{key}" data-start="{start}">
-                    <span class="slot__t">{time}</span><span class="pill pill--quiet">{who}</span><span class="slot__m">{duration}</span>
+                <a class="tb-row" href="#enquire" data-pick-batch="{key}-{index}" data-centre="{key}" data-start="{start}">
+                    <span class="tb-row__info"><span class="slot__t">{time}</span>
+                        <span class="tb-row__meta"><span class="pill pill--quiet">{who}</span><span class="slot__m">{duration}</span><span class="tb-row__next">{next_tag}</span></span></span>
+                    <span class="tb-row__go">{go}{icon('chevron-right', 'w-4 h-4')}</span>
                 </a></li>''')
-    return f'''<div data-trial-schedule>
-        <p class="mx-3 mt-2 text-sm text-muted">{time_label}. {regular} {all_online}</p>
-        <div class="mx-3 mt-3" data-enhanced hidden>
-            {select("மையம்" if tamil else "Centre", "schedule-filter", [(key, ta if tamil else en) for key, en, ta in CENTRES])}
-            <p class="mt-2 text-sm text-muted" data-next-batch role="status"></p>
+    seg = "".join(f'<button type="button" class="tb-seg__b" data-centre-choice="{key}" aria-pressed="{str(key == "ssm").lower()}">'
+                  f'<span>{ta if tamil else en}</span><small>{subs[key]}</small></button>' for key, en, ta in CENTRES)
+    return f'''<div data-trial-schedule class="tb">
+        <p class="tb-note">{time_label}. {regular} {all_online}</p>
+        <div class="tb-step" data-enhanced hidden>
+            <p class="tb-step__l"><span class="tp-n" aria-hidden="true">1</span>{step1}</p>
+            <div class="tb-seg" role="group" aria-label="{step1}">{seg}</div>
         </div>
-        <ul class="mt-3">{''.join(rows)}</ul>
-        <div class="mx-3 mt-4 border-t border-line pt-3">
-            <a href="#enquire" data-online-batches class="inline-flex min-h-[44px] items-center font-medium text-blue underline">
-                {"ஆன்லைன் வகுப்பைப் பற்றி கேளுங்கள்" if tamil else "Ask about an online batch"}
-            </a>
+        <div class="tb-step">
+            <p class="tb-step__l"><span class="tp-n" aria-hidden="true" data-enhanced hidden>2</span>{step2}</p>
+            <p class="tb-status" data-next-batch role="status"></p>
+            <ul class="tb-list">{''.join(rows)}</ul>
+        </div>
+        <div class="tb-alt">
+            <span>{t("ஆன்லைனில் சேர விருப்பமா?", "Prefer to join from home?")}</span>
+            <a href="#enquire" data-online-batches class="tb-ghost border font-medium">{icon('message-circle', 'w-4 h-4')}{t("ஆன்லைன் வகுப்பைப் பற்றி கேளுங்கள்", "Ask about an online batch")}</a>
         </div>
     </div>'''
 
@@ -55,22 +74,24 @@ def trial_picker(tamil=False):
              "Press Send in WhatsApp to submit your enquiry. The centre owner will reply.",
              "Ask the centre owner to confirm availability.")
     centre, mode, batch, any_time, onsite, online, cta, call, hint, intro = label
+    summary = "நீங்கள் கேட்பது" if tamil else "You are asking about"
     msg = ("வணக்கம் Happy Yogis! இரண்டு நாள் அறிமுக வகுப்பு பற்றி அறிய விரும்புகிறேன்."
            if tamil else "Hello Happy Yogis! I'd like to ask about the 2-day trial.")
-    return f'''<div class="mt-6 max-w-lg" data-trial-picker data-message="{escape(msg, quote=True)}"
-                  data-empty-batch="{any_time}">
-        <p class="text-sm text-muted">{intro}</p>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2" data-enhanced hidden>
-            {select(centre, "trial-centre", [(key, ta if tamil else en) for key, en, ta in CENTRES])}
-            {select(mode, "trial-mode", [("onsite", onsite), ("online", online)])}
-            <div class="sm:col-span-2">{select(batch, "trial-batch", [("", any_time)])}</div>
+    return f'''<div class="tp mt-6 max-w-lg" data-trial-picker data-message="{escape(msg, quote=True)}"
+                  data-empty-batch="{any_time}" data-summary-label="{summary}">
+        <p class="tp-intro">{intro}</p>
+        <div class="tp-fields" data-enhanced hidden>
+            {select(centre, "trial-centre", [(key, ta if tamil else en) for key, en, ta in CENTRES], 1)}
+            {select(mode, "trial-mode", [("onsite", onsite), ("online", online)], 2)}
+            {select(batch, "trial-batch", [("", any_time)], 3)}
         </div>
-        <div class="mt-4 flex flex-wrap items-center gap-4">
-            <a data-trial-link class="inline-flex min-h-[44px] items-center rounded bg-[#126B33] px-5 py-2 font-medium text-white hover:bg-[#0e5629]"
-               href="{wa(msg)}" target="_blank" rel="noopener noreferrer">{cta}</a>
-            <a href="{PHONE_HREF}" class="underline">{call} {PHONE_TEXT}</a>
+        <p class="tp-summary" data-trial-summary aria-live="polite" hidden></p>
+        <div class="tp-actions">
+            <a data-trial-link class="tp-cta"
+               href="{wa(msg)}" target="_blank" rel="noopener noreferrer">{icon('message-circle', 'w-5 h-5')}{cta}</a>
+            <a href="{PHONE_HREF}" class="tp-call border font-medium">{icon('phone', 'w-4 h-4')}{call} {PHONE_TEXT}</a>
         </div>
-        <p class="mt-3 text-sm text-muted">{hint}</p>
+        <p class="tp-hint">{hint}</p>
     </div>'''
 
 

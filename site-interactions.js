@@ -26,7 +26,7 @@ const schedule = document.querySelector('[data-trial-schedule]');
 const picker = document.querySelector('[data-trial-picker]');
 
 if (schedule && picker) {
-    const centreFilter = schedule.querySelector('[data-schedule-filter]');
+    const centreChoices = [...schedule.querySelectorAll('[data-centre-choice]')];
     const rows = [...schedule.querySelectorAll('[data-schedule-centre]')];
     const batches = [...schedule.querySelectorAll('[data-pick-batch]')];
     const next = schedule.querySelector('[data-next-batch]');
@@ -34,6 +34,8 @@ if (schedule && picker) {
     const mode = picker.querySelector('[data-trial-mode]');
     const batch = picker.querySelector('[data-trial-batch]');
     const link = picker.querySelector('[data-trial-link]');
+    const summary = picker.querySelector('[data-trial-summary]');
+    let about = '';
     const destination = new URL(link.href);
     const clock = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit',
@@ -44,8 +46,15 @@ if (schedule && picker) {
     function updateLink() {
         const details = [selectedText(centre), selectedText(mode)];
         if (batch.value) details.push(selectedText(batch) + ' IST');
+        if (about) details.unshift(about);
         destination.searchParams.set('text', picker.dataset.message + '\n' + details.join(' · '));
         link.href = destination.href;
+        batches.forEach(item => item.toggleAttribute('data-picked',
+            item.dataset.centre === centre.value && item.dataset.pickBatch === batch.value));
+        if (summary) {
+            summary.textContent = picker.dataset.summaryLabel + ': ' + details.join(' · ');
+            summary.hidden = false;
+        }
     }
 
     function updateNextBatch() {
@@ -59,7 +68,8 @@ if (schedule && picker) {
     }
 
     function updateCentre(value, batchId = '') {
-        centre.value = centreFilter.value = value;
+        centre.value = value;
+        centreChoices.forEach(choice => choice.setAttribute('aria-pressed', String(choice.dataset.centreChoice === value)));
         rows.forEach(row => { row.hidden = row.dataset.scheduleCentre !== value; });
         batch.replaceChildren(new Option(picker.dataset.emptyBatch, ''));
         for (const item of batches.filter(item => item.dataset.centre === value)) {
@@ -71,7 +81,7 @@ if (schedule && picker) {
         updateLink();
     }
 
-    centreFilter.addEventListener('change', () => updateCentre(centreFilter.value));
+    centreChoices.forEach(choice => choice.addEventListener('click', () => updateCentre(choice.dataset.centreChoice)));
     centre.addEventListener('change', () => updateCentre(centre.value));
     mode.addEventListener('change', updateLink);
     batch.addEventListener('change', updateLink);
@@ -134,10 +144,16 @@ if (schedule && picker) {
             pickerHome?.replaceWith(picker);
             opener?.focus({preventScroll: true});
             pickerHome = opener = undefined;
+            if (about) { about = ''; updateLink(); }
         });
         document.querySelectorAll('[data-trial-open]').forEach(control => {
             control.setAttribute('aria-haspopup', 'dialog');
-            control.addEventListener('click', event => openTrial(event, control));
+            control.addEventListener('click', event => {
+                if (!isNormalClick(event)) return;
+                about = control.dataset.trialClass || '';
+                updateLink();
+                openTrial(event, control);
+            });
         });
     }
 
@@ -157,8 +173,8 @@ if (schedule && picker) {
         });
     });
     updateCentre(centre.value);
-    show(schedule.querySelector('[data-enhanced]'));
-    show(picker.querySelector('[data-enhanced]'));
+    schedule.querySelectorAll('[data-enhanced]').forEach(show);
+    picker.querySelectorAll('[data-enhanced]').forEach(show);
 }
 
 function setUpFilter(buttons, items, groupOf, status, resultLabel) {

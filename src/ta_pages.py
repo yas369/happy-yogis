@@ -105,7 +105,7 @@ def centre_cards(level=2):
     for i, c in enumerate(C.CENTRES):
         maps = (f"""
                         <a href="{c['maps']}" target="_blank" rel="noopener"
-                           class="mt-3 py-1 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-blue hover:underline">
+                           class="mt-1 min-h-[44px] inline-flex items-center gap-1.5 text-[13.5px] font-medium text-blue underline">
                             {T.DIRECTIONS} {B.icon('arrow-up-right', 'w-3.5 h-3.5')}
                         </a>""" if c["maps"] else "")
         out.append(f"""                <li>
@@ -116,7 +116,7 @@ def centre_cards(level=2):
                         </div>
                         <address class="mt-2 not-italic text-[14.5px] leading-relaxed text-muted">{T.CENTRE_STREETS[i]}</address>
                         <p class="mt-2 text-[13.5px] text-muted">{T.TAUGHT_BY}: {T.TEACHER_NAMES[i]}</p>
-                        <a href="{c['phone_href']}" class="mt-1 inline-block py-1 text-[14.5px] font-medium text-ink hover:text-blue transition-colors">{c['phone_text']}</a>{maps}
+                        <a href="{c['phone_href']}" class="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-medium underline">{B.icon('phone', 'w-4 h-4')}{c['phone_text']}</a>{maps}
                     </div>
                 </li>""")
     return "\n".join(out)
@@ -137,7 +137,7 @@ def classes_section():
     k = 0
     for g, entries in T.CLASS_GROUPS:
         for name, desc in entries:
-            items.append(P.class_tile(g, name, desc, "இந்த வகுப்பைப் பற்றி கேளுங்கள்", k))
+            items.append(P.class_tile(g, name, desc, "இந்த வகுப்பைப் பற்றி கேளுங்கள்", k, f"{name}: இந்த வகுப்பைப் பற்றி கேளுங்கள்"))
             k += 1
     return "\n".join(filters), "\n".join(items)
 

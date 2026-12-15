@@ -37,7 +37,7 @@ def classes_section():
     k = 0
     for g, entries in C.CLASS_GROUPS:
         for name, desc in entries:
-            items.append(class_tile(g, name, desc, f"Ask about {name}", k))
+            items.append(class_tile(g, name, desc, "Ask about this class", k, f"Ask about {name}"))
             k += 1
     return "\n".join(filters), "\n".join(items)
 
@@ -54,7 +54,8 @@ CLASS_PHOTOS = ["ima3", "ima20", "ima29", "ima6", "ima4", "ima10", "ima8", "ima9
 CLASS_PHOTO_POS = {"ima6": "68% 35%"}
 
 
-def class_tile(group, name, desc, ask, k):
+def class_tile(group, name, desc, ask, k, label=None):
+    label = label or ask
     key = CLASS_PHOTOS[k % len(CLASS_PHOTOS)]
     pic = photo(key, cls="", sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px")
     pic = pic.replace(f'alt="{alt_text(key)}"', 'alt=""')
@@ -66,7 +67,8 @@ def class_tile(group, name, desc, ask, k):
                         <div class="cls__b">
                             <h3 class="display text-d3 text-ink">{name}</h3>
                             <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{desc}</p>
-                            <a href="#enquire" class="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-blue underline">{ask}</a>
+                            <a href="#enquire" data-trial-open data-trial-class="{name}" aria-label="{label}"
+                               class="cls-ask border font-medium">{ask}{icon('arrow-right', 'w-4 h-4')}</a>
                         </div>
                     </div>
                 </li>"""
@@ -195,7 +197,7 @@ def centre_cards(level=2):
     for i, c in enumerate(C.CENTRES):
         maps = (f"""
                         <a href="{c['maps']}" target="_blank" rel="noopener"
-                           class="mt-3 py-1 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-blue hover:underline">
+                           class="mt-1 min-h-[44px] inline-flex items-center gap-1.5 text-[13.5px] font-medium text-blue underline">
                             Get directions {icon('arrow-up-right', 'w-3.5 h-3.5')}
                         </a>""" if c["maps"] else "")
         out.append(f"""                <li>
@@ -206,7 +208,7 @@ def centre_cards(level=2):
                         </div>
                         <address class="mt-2 not-italic text-[14.5px] leading-relaxed text-muted">{c['street']}, Chennai {c['postal']}</address>
                         <p class="mt-2 text-[13.5px] text-muted">Taught by {c['teacher']}</p>
-                        <a href="{c['phone_href']}" class="mt-1 inline-block py-1 text-[14.5px] font-medium text-ink hover:text-blue transition-colors">{c['phone_text']}</a>{maps}
+                        <a href="{c['phone_href']}" class="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-medium underline">{icon('phone', 'w-4 h-4')}{c['phone_text']}</a>{maps}
                     </div>
                 </li>""")
     return "\n".join(out)
@@ -562,7 +564,6 @@ def build_index():
 
                         <p class="mx-[1.1rem] mt-3 pt-3.5 border-t border-line text-[13px] leading-relaxed text-muted">
                             Every batch is warm-up, asanas, pranayama and relaxation.
-                            Select one to see who it suits.
                         </p>
                     </div>
                 </div>

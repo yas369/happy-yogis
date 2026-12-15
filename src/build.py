@@ -1013,6 +1013,57 @@ CSS = FONT_FACE + TAILWIND + """
                 background:radial-gradient(closest-side, rgba(77,168,218,.28), transparent 70%);
                 animation:breathe 20s ease-in-out infinite alternate; }
 
+        /* One tap rule. Buttons look like buttons, tappable cards carry an
+           arrow badge and press down, links are underlined, and tags that do
+           nothing look flat. Tap targets are 44px or more. */
+        :root { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A84300' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+                --zoom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A84300' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5M11 8v6M8 11h6'/%3E%3C/svg%3E"); }
+
+        a.tile, a.post, a.feature { transition:transform .18s var(--ease), border-color .2s, box-shadow .2s; }
+        a.tile:hover, a.post:hover, a.feature:hover { border-color:var(--saffron); }
+        a.tile:active, a.post:active, a.feature:active, a.group.block:active { transform:scale(.985); }
+
+        a.post > span:last-child::after, a.feature > span:last-child::after {
+            content:"Read →"; display:inline-flex; align-items:center; margin-top:.75rem;
+            min-height:36px; padding:0 .85rem; border-radius:999px;
+            border:1.5px solid var(--saffron); color:var(--saffron-deep);
+            background:rgba(255,106,0,.08); font-size:13px; font-weight:600; }
+        a.post:lang(ta) > span:last-child::after, a.feature:lang(ta) > span:last-child::after { content:"படிக்க →"; }
+        a.post:hover > span:last-child::after, a.feature:hover > span:last-child::after { background:var(--saffron); color:#fff; }
+
+        a.group.block { position:relative; padding-right:3.4rem; }
+        a.group.block::after {
+            content:""; position:absolute; right:.35rem; top:50%; width:2.25rem; height:2.25rem;
+            margin-top:-1.125rem; border-radius:999px; border:1.5px solid var(--saffron);
+            background:rgba(255,106,0,.08) var(--arrow) center / 1.05rem no-repeat;
+            transition:transform .2s var(--ease), background-color .2s; }
+        a.group.block:hover::after { transform:translateX(3px); background-color:rgba(255,106,0,.18); }
+
+        .tile.cls { position:relative; transition:transform .18s var(--ease), border-color .2s; }
+        .tile.cls:hover, .tile.cls:has(.cls-ask:focus-visible) { border-color:var(--saffron); }
+        .tile.cls:has(.cls-ask:active) { transform:scale(.985); }
+        .cls-ask { display:inline-flex; align-items:center; gap:.4rem; min-height:44px;
+            margin-top:.85rem; padding:0 1rem; border-radius:999px; font-size:14px; }
+        .cls-ask::after { content:""; position:absolute; inset:0; border-radius:inherit; }
+
+        .gallery-item { position:relative; }
+        .gallery-item::after {
+            content:""; position:absolute; right:.6rem; bottom:.6rem; width:2.25rem; height:2.25rem;
+            border-radius:999px; background:rgba(255,253,248,.92) var(--zoom) center / 1.1rem no-repeat;
+            box-shadow:0 2px 10px rgba(6,20,34,.25); pointer-events:none; }
+
+        .pill { border-radius:.4rem; box-shadow:none; cursor:default; }
+
+        main select { appearance:none; -webkit-appearance:none; min-height:44px;
+            padding-right:2.4rem; border:1.5px solid rgba(255,106,0,.55); border-radius:.6rem;
+            background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A84300' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right .75rem center / 1.1rem no-repeat;
+            cursor:pointer; }
+        main select:focus-visible { outline:2px solid var(--saffron); outline-offset:2px; }
+
+        nav[aria-label="Breadcrumb"] a, a.inline-block.py-1[class*="hover:text-ink"] {
+            color:var(--saffron-deep); text-decoration:underline; text-decoration-color:var(--saffron);
+            text-decoration-thickness:1.5px; text-underline-offset:3px; }
+
         @media (prefers-reduced-motion: reduce) {
             html, .rev-track { scroll-behavior:auto; }
             .js .reveal { opacity:1 !important; transform:none !important; }
@@ -1262,7 +1313,7 @@ def nav(home=False, words=None, links_data=None, trial_msg=None,
             </nav>
             <div class="p-5 space-y-2.5 border-t border-line">
                 <a href="{('' if home else 'index.html')}#enquire" class="mobile-link flex items-center justify-center w-full px-5 py-3.5 bg-ink text-white font-medium rounded">
-                    Book a 2-day trial
+                    {W["trial_full"]}
                 </a>
                 <a href="{PHONE_HREF}" class="mobile-link flex items-center justify-center gap-2 w-full px-5 py-3.5 border border-line text-ink font-medium rounded">
                     {icon('phone', 'w-4 h-4')}{PHONE_TEXT}

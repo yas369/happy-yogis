@@ -1121,8 +1121,8 @@ def build_index_page():
         lead_slug = TOPIC_LEADS.get(key)
         lead = next((p for p in members if p["slug"] == lead_slug), members[0])
         others = [p for p in members if p is not lead]
-        more = "\n".join(f"""                    <li class="flex items-baseline justify-between gap-4 border-b border-line py-3">
-                        <a href="{p['slug']}" class="text-[15px] leading-snug text-ink hover:text-blue hover:underline">{p['title']}</a>
+        more = "\n".join(f"""                    <li class="flex items-baseline justify-between gap-4 border-b border-line py-1">
+                        <a href="{p['slug']}" class="block py-2.5 text-[15px] leading-snug underline">{p['title']}</a>
                         <time datetime="{p['date']}" class="shrink-0 text-[12.5px] text-muted">{p['date_text']}</time>
                     </li>""" for p in others)
         more_block = (f"""
@@ -1210,7 +1210,7 @@ def build_post(p):
     reviewed = ""
     if p.get("reviewed_by"):
         reviewed = (f'\n        <p class="mt-1 text-[13px] text-muted">Reviewed by '
-                    f'<a href="/#teacher" class="text-ink hover:text-blue">{p["reviewed_by"]}</a>, '
+                    f'<a href="/#teacher" class="underline">{p["reviewed_by"]}</a>, '
                     f'Happy Yogis Yoga Centre</p>')
 
     related = ""
