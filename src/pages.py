@@ -48,13 +48,18 @@ def classes_section():
 # The pictures are decorative (alt=""): the heading beside each one already
 # names the class, and a caption describing someone else's pose would only
 # repeat noise to a screen reader.
-CLASS_PHOTOS = ["ima3", "ima20", "ima29", "ima7", "ima4", "ima10", "ima8", "ima9"]
+# Seniors uses ima6, the mixed-age tree pose with an older student, centred
+# on him; ima7 showed a young student, which said nothing about the class.
+CLASS_PHOTOS = ["ima3", "ima20", "ima29", "ima6", "ima4", "ima10", "ima8", "ima9"]
+CLASS_PHOTO_POS = {"ima6": "68% 35%"}
 
 
 def class_tile(group, name, desc, ask, k):
     key = CLASS_PHOTOS[k % len(CLASS_PHOTOS)]
     pic = photo(key, cls="", sizes="(min-width:1280px) 260px, (min-width:640px) 45vw, 88px")
     pic = pic.replace(f'alt="{alt_text(key)}"', 'alt=""')
+    if key in CLASS_PHOTO_POS:
+        pic = pic.replace('alt=""', f'alt="" style="object-position:{CLASS_PHOTO_POS[key]}"')
     return f"""                <li class="class-item" data-group="{group}">
                     <div class="tile cls">
                         <span class="cls__img">{pic}</span>

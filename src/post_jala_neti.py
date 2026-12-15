@@ -4,18 +4,20 @@ REGISTRATION = "https://docs.google.com/forms/d/e/1FAIpQLSdx6PzGD0Ewc_MQgcWvUIgm
 SLUG = "jala-neti-shat-kriyas-workshop-perungalathur.html"
 
 def make(para, bullets):
-    register = (f'<a href="{REGISTRATION}" target="_blank" rel="noopener" '
-                'class="inline-flex items-center px-5 py-3 bg-ink text-white font-medium rounded hover:bg-blue transition-colors">'
-                'Register for the workshop</a>')
+    # The workshop date has passed, so the Register button is gone. A plain
+    # note says so instead of sending people to a closed form.
+    ended = ('<span class="inline-flex items-center px-4 py-2.5 rounded border border-line '
+             'bg-sand text-ink text-[14.5px] font-medium">'
+             'This workshop was on 13 December 2026. Registration has closed.</span>')
     return {
         "slug": SLUG,
         "date": "2026-12-03",
         "date_text": "3 December 2026",
         "title": "Jala Neti & Shat Kriyas Workshop, Perungalathur",
-        "meta": "Join Happy Yogis for guided Jala Neti practice and an introduction to Shat Kriyas on 13 December 2026 in New Perungalathur. Register for Rs. 300.",
-        "standfirst": ("Dear Yogis, join Happy Yogis on Sunday, 13 December 2026, for a "
-                       "hands-on Jala Neti session and an introduction to traditional yogic "
-                       "cleansing techniques, guided by Mr. Nirmal Kumar, M.Sc."),
+        "meta": "Happy Yogis' guided Jala Neti practice and introduction to Shat Kriyas in New Perungalathur was on 13 December 2026. Registration has closed.",
+        "standfirst": ("Happy Yogis' hands-on Jala Neti session and introduction to "
+                       "traditional yogic cleansing techniques, guided by Mr. Nirmal Kumar, "
+                       "M.Sc., was on Sunday, 13 December 2026."),
         "photo": "ima5",
         "og_img": "jala-neti-workshop-poster-2026.jpg",
         "og_width": 1055,
@@ -26,7 +28,7 @@ def make(para, bullets):
             "<strong>Time:</strong> 8:00 AM to 9:30 AM",
             "<strong>Venue:</strong> Mother Teresa Park, SSM Nagar, New Perungalathur, Chennai",
             "<strong>Workshop fee:</strong> &#8377;300 per participant (18+ only)",
-            register,
+            ended,
         ],
         "body": [
             ("Explore yoga beyond asanas", para(
@@ -35,7 +37,7 @@ def make(para, bullets):
                 "and is part of Shat Kriyas, the six traditional yogic cleansing practices. "
                 "This workshop is an opportunity to learn about this aspect of yoga in a "
                 "guided setting, rather than trying the technique on your own for the first time.",
-                "The photograph above shows a regular Happy Yogis class, not the upcoming workshop.")),
+                "The photograph above shows a regular Happy Yogis class, not the workshop.")),
             ("Meet your instructor", para(
                 "<strong>Mr. Nirmal Kumar, M.Sc.</strong>",
                 "Yoga Professional and Therapist | Academic Facilitator | Yoga Research Scholar",
@@ -51,16 +53,11 @@ def make(para, bullets):
                 "or a history of nasal surgery. If you are unsure whether nasal cleansing is "
                 "appropriate for you, consult a qualified healthcare professional before participating.",
                 "This is an educational yoga workshop, not medical treatment.")),
-            ("Registration and payment", para(
-                "The registration fee for this special workshop is <strong>&#8377;300</strong>. "
-                "Complete the registration form below. Payment can be made via UPI to "
-                "<strong>99942 47450</strong>, as listed in the event announcement.",
-                register,
-                "For further information, contact our yoga trainers:",
+            ("Registration", para(
+                "This workshop was on Sunday, 13 December 2026, and registration has closed.",
+                "To hear about the next workshop, contact our yoga trainers:",
                 'Karthika: <a href="tel:+919994247450" class="text-blue font-medium hover:underline">99942 47450</a><br>'
-                'Surekha: <a href="tel:+919025629706" class="text-blue font-medium hover:underline">90256 29706</a>',
-                "We look forward to welcoming you for an enriching morning of learning and practice at "
-                "Mother Teresa Park. See you on Sunday!")),
+                'Surekha: <a href="tel:+919025629706" class="text-blue font-medium hover:underline">90256 29706</a>')),
         ],
         "event": {
             "@type": "Event",
