@@ -93,6 +93,7 @@ def footer():
     {B.analytics_settings(tamil=True)}
     </footer>
 
+{B.consent_banner(tamil=True)}
 """
 
 

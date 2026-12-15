@@ -356,11 +356,10 @@ if (analytics) {
         document.head.append(script);
     }
 
-    setting.checked = enabled;
-    setting.addEventListener('change', () => {
-        const allowed = setting.checked;
+    function apply(allowed) {
         try { localStorage.setItem(key, allowed ? 'allowed' : 'declined'); } catch {}
         window['ga-disable-' + measurementId] = !allowed;
+        setting.checked = allowed;
         if (allowed) loadAnalytics();
         else {
             if (typeof window.clarity === 'function') window.clarity('consent', false);
@@ -371,6 +370,47 @@ if (analytics) {
                 document.cookie = name + '=; Max-Age=0; Path=/; Domain=happyyogis.in';
             }
         }
+    }
+
+    // First-visit prompt: slides up from the bottom until a choice is stored.
+    // Skipped when storage is unavailable, since the choice could not stick
+    // and the prompt would return on every page.
+    const banner = document.querySelector('[data-consent-banner]');
+    let undecided = false;
+    try { undecided = localStorage.getItem(key) === null; } catch {}
+    let watchHeight = null;
+    function closeBanner() {
+        if (!banner || banner.hidden) return;
+        banner.classList.remove('is-open');
+        document.body.classList.remove('consent-open');
+        if (watchHeight) watchHeight.disconnect();
+        setTimeout(() => { banner.hidden = true; }, 400);
+    }
+    if (banner && undecided) {
+        banner.hidden = false;
+        const measure = () => document.body.style.setProperty('--consent-h', banner.offsetHeight + 'px');
+        measure();
+        if ('ResizeObserver' in window) {
+            watchHeight = new ResizeObserver(measure);
+            watchHeight.observe(banner);
+        }
+        // Two frames, so the closed position paints before the slide starts.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            banner.classList.add('is-open');
+            document.body.classList.add('consent-open');
+        }));
+        for (const button of banner.querySelectorAll('[data-consent]')) {
+            button.addEventListener('click', () => {
+                apply(button.dataset.consent === 'allowed');
+                closeBanner();
+            });
+        }
+    }
+
+    setting.checked = enabled;
+    setting.addEventListener('change', () => {
+        apply(setting.checked);
+        closeBanner();
     });
     if (enabled) loadAnalytics();
     show(analytics);

@@ -250,6 +250,22 @@ CSS = FONT_FACE + TAILWIND + """
                      z-index:100; background:var(--blue); color:#fff; padding:.75rem 1.5rem;
                      border-radius:0 0 .375rem .375rem; font-weight:600; transition:transform .2s ease; }
         .skip-link:focus { transform:translate(-50%,0); }
+
+        /* ---- analytics choice: slides up until the visitor picks ----
+           Below the nav (50) and mobile menu (60), above the WhatsApp
+           button (40), which site-interactions.js lifts clear of it while
+           it is open. Transform only, so it never shifts the layout. */
+        .consent { position:fixed; left:0; right:0; bottom:0; z-index:45;
+                   background:var(--paper); border-top:1px solid var(--line);
+                   box-shadow:0 -4px 16px rgba(16,38,58,.08);
+                   padding-bottom:env(safe-area-inset-bottom);
+                   transform:translateY(100%); transition:transform .35s ease; }
+        .consent.is-open { transform:none; }
+        .quick-contact a { transition:background-color .15s ease, transform .35s ease; }
+        .consent-open .quick-contact a { transform:translateY(calc(-1 * var(--consent-h, 0px))); }
+        @media (prefers-reduced-motion: reduce) {
+            .consent, .quick-contact a { transition:none; }
+        }
         a:focus-visible, button:focus-visible, input:focus-visible,
         select:focus-visible, textarea:focus-visible {
             outline:2px solid var(--blue); outline-offset:2px; border-radius:2px;
@@ -985,6 +1001,36 @@ def analytics_settings(tamil=False):
     </div>"""
 
 
+def consent_banner(tamil=False):
+    """The first-visit prompt for the analytics opt-in. Shown by
+    site-interactions.js only while no choice is stored; the footer switch
+    stays as the way to change it later. Both buttons carry equal weight."""
+    if tamil:
+        name, privacy, path = "பகுப்பாய்வு அனுமதி", "தனியுரிமைக் கொள்கை", "/ta/privacy-policy.html"
+        text = ("இணையதளம் எப்படிப் பயன்படுத்தப்படுகிறது என்பதை அறிய Google Analytics, "
+                "Microsoft Clarity-ஐப் பயன்படுத்த விரும்புகிறோம். Clarity கிளிக், ஸ்க்ரோல் "
+                "செயல்களைப் பதிவு செய்யும். நீங்கள் அனுமதித்தால் மட்டுமே இவை இயங்கும்.")
+        decline, allow = "வேண்டாம்", "அனுமதி"
+    else:
+        name, privacy, path = "Analytics choice", "Privacy details", "/privacy-policy.html"
+        text = ("May we use Google Analytics and Microsoft Clarity to see how visitors use "
+                "this site? Clarity records clicks and scrolling. Neither runs unless you allow it.")
+        decline, allow = "No thanks", "Allow"
+    button = ("min-h-[44px] flex-1 sm:flex-none px-5 rounded border border-ink "
+              "text-sm font-medium text-ink hover:bg-sand transition-colors")
+    return f"""    <section data-consent-banner hidden aria-label="{name}" class="consent">
+        <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-8 sm:px-8">
+            <p class="text-sm leading-relaxed text-ink/80">{text}
+                <a href="{path}#analytics" class="underline text-ink">{privacy}</a></p>
+            <div class="flex flex-wrap shrink-0 gap-3">
+                <button type="button" data-consent="declined" class="{button}">{decline}</button>
+                <button type="button" data-consent="allowed" class="{button}">{allow}</button>
+            </div>
+        </div>
+    </section>
+"""
+
+
 def footer():
     return f"""    <footer class="bg-ink text-white/65 mt-px">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14">
@@ -1038,7 +1084,8 @@ def footer():
     {analytics_settings()}
     </footer>
 
-    <aside aria-label="Quick contact">
+{consent_banner()}
+    <aside aria-label="Quick contact" class="quick-contact">
         <a href="{wa('Hello Happy Yogis! I would like to know more about your yoga classes.')}" target="_blank" rel="noopener"
            class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 pl-3.5 pr-4 py-3 rounded-full bg-[#17843F] text-white text-sm font-medium hover:bg-[#126B33] transition-colors"
            aria-label="Chat with Happy Yogis on WhatsApp">
