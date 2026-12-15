@@ -49,7 +49,9 @@
 }
 
 @media (min-width: 900px) {
-    .studio-hero .hero__shot { height: clamp(34rem, 46vw, 44rem); }
+    /* min-height, not height: a longer Tamil heading makes the copy taller,
+       and the photo has to grow with it instead of leaving a gap below. */
+    .studio-hero .hero__shot { min-height: clamp(34rem, 46vw, 44rem); }
 }
 
 html:has(.trial-dialog[open]) { overflow: hidden; }
