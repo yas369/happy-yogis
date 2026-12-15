@@ -39,7 +39,7 @@
     <link rel="preload" href="/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 
-    <script>document.documentElement.className += ' js';</script>
+    <script>(function(d){d.className+=' js';try{if(!sessionStorage.getItem('hy-splash')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('hy-splash','1');d.className+=' splash-on';window.__hyS=performance.now();}}catch(e){}})(document.documentElement);</script>
     <style>
         @font-face {
             font-family: 'DM Sans';
@@ -168,8 +168,9 @@
                    background:var(--paper); border-top:1px solid var(--line);
                    box-shadow:0 -4px 16px rgba(16,38,58,.08);
                    padding-bottom:env(safe-area-inset-bottom);
-                   transform:translateY(100%); transition:transform .35s ease; }
-        .consent.is-open { transform:none; }
+                   transform:translateY(100%); transition:transform .28s cubic-bezier(.4,0,1,1); }
+        .consent.is-open { transform:none; transition:transform .55s cubic-bezier(.3,1.35,.5,1); }
+        .consent::after { content:''; position:absolute; left:0; right:0; top:100%; height:24px; background:var(--paper); }
 
         /* ---- Mock-up: light glass and a saffron accent ----
            Glass sits on three things only: the nav, this bar and the text
@@ -306,8 +307,9 @@
         .mobile-menu.open::before { background:rgba(17,24,32,.45); }
         .mobile-menu-panel { position:absolute; top:0; right:0; bottom:0; width:100%;
             max-width:21rem; background:#fff; transform:translateX(100%);
-            transition:transform .3s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column; }
-        .mobile-menu.open .mobile-menu-panel { transform:translateX(0); }
+            transition:transform .28s cubic-bezier(.4,0,1,1); display:flex; flex-direction:column;
+            box-shadow:24px 0 0 #fff; }
+        .mobile-menu.open .mobile-menu-panel { transform:translateX(0); transition:transform .5s cubic-bezier(.3,1.25,.5,1); }
 
         /* ---- the one page-load moment: the next-class panel resolving ---- */
         @keyframes settle { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
@@ -461,6 +463,62 @@
            page appearing to fly. */
         @keyframes vt-out { to { opacity:0; transform:translate3d(-3vw,0,0); } }
         @keyframes vt-in  { from { opacity:0; transform:translate3d(3vw,0,0); } }
+
+        /* ---- Motion pass: splash, springy popups, reveals, press ---- */
+        .splash { display:none; }
+        .splash-on .splash { position:fixed; inset:0; z-index:200; display:flex;
+            flex-direction:column; align-items:center; justify-content:center; gap:1.6rem;
+            background:#fff; animation:splash-away .3s 1.6s ease forwards; }
+        .splash-done .splash { opacity:0; scale:1.04; pointer-events:none;
+            transition:opacity .3s ease, scale .3s ease; }
+        .splash__mark { position:relative; width:132px; height:132px; }
+        .splash__ring { position:absolute; inset:0; rotate:-90deg; overflow:visible; }
+        .splash__ring circle { fill:none; stroke:var(--saffron); stroke-width:3; stroke-linecap:round;
+            stroke-dasharray:390; stroke-dashoffset:390;
+            filter:drop-shadow(0 0 6px rgba(255,106,0,.55));
+            animation:ring-draw .65s .05s cubic-bezier(.6,0,.3,1) forwards; }
+        .splash__logo { position:absolute; inset:16px; border-radius:50%;
+            background:#fff url(/splash-logo.webp) center/contain no-repeat;
+            opacity:0; scale:.6;
+            animation:logo-pop .55s .12s cubic-bezier(.3,1.6,.5,1) forwards,
+                      logo-breathe 1.6s .7s ease-in-out infinite alternate; }
+        .splash__leaf { position:absolute; left:50%; top:50%; width:11px; height:11px; margin:-5.5px;
+            border-radius:0 60% 0 60%; background:var(--saffron);
+            box-shadow:0 0 8px rgba(255,106,0,.6);
+            transform:rotate(var(--a)) translateY(-74px) scale(0);
+            animation:leaf-pop .4s var(--t) cubic-bezier(.3,1.8,.5,1) forwards; }
+        .splash__dots { display:flex; gap:.55rem; }
+        .splash__dots i { width:9px; height:9px; border-radius:50%; background:var(--saffron);
+            animation:dot-hop .9s ease-in-out infinite; }
+        .splash__dots i:nth-child(2) { background:var(--blue); animation-delay:.12s; }
+        .splash__dots i:nth-child(3) { background:var(--saffron-hi); animation-delay:.24s; }
+        @keyframes ring-draw { to { stroke-dashoffset:0; } }
+        @keyframes logo-pop { to { opacity:1; scale:1; } }
+        @keyframes logo-breathe { from { transform:scale(1); } to { transform:scale(1.05); } }
+        @keyframes leaf-pop { to { transform:rotate(var(--a)) translateY(-74px) scale(1); } }
+        @keyframes dot-hop { 0%,60%,100% { transform:translateY(0); } 30% { transform:translateY(-9px); } }
+        @keyframes splash-away { to { opacity:0; visibility:hidden; } }
+        /* The hero waits for the splash, then plays its entrance. */
+        .splash-on:not(.splash-done) .enter > * { animation-play-state:paused; }
+
+        /* Auto reveals for cards, photos and headings further down every page.
+           Uses the `translate` property, so it never fights a card's own
+           hover transform. Added by script only to things below the fold. */
+        .js .rv { opacity:0; translate:0 18px; }
+        .js .rv.is-in { opacity:1; translate:none;
+            transition:opacity .6s cubic-bezier(.2,.7,.3,1) var(--d,0ms),
+                       translate .7s cubic-bezier(.3,1.25,.5,1) var(--d,0ms); }
+
+        /* Press: buttons dip a touch under the finger. */
+        a.btn-saffron:active, a.bg-ink.rounded:active, a[data-trial-link]:active,
+        button.filter:active, button.border:active, a.border.font-medium:active,
+        .consent button:active { scale:.96; }
+
+        /* Lightbox fades in, the photo springs up. */
+        .lightbox.active { animation:lb-in .25s ease both; }
+        .lightbox.active img { animation:lb-img .45s cubic-bezier(.3,1.4,.5,1) both; }
+        @keyframes lb-in { from { opacity:0; } }
+        @keyframes lb-img { from { opacity:0; transform:translateY(24px) scale(.94); } }
 
         /* 3. Hover and press. Photographs breathe inside their frame, cards
               lift, rows warm and step aside, links draw their underline. */
@@ -864,6 +922,10 @@
         @media (prefers-reduced-motion: reduce) {
             html, .rev-track { scroll-behavior:auto; }
             .js .reveal { opacity:1 !important; transform:none !important; }
+            .js .rv { opacity:1 !important; translate:none !important; }
+            .splash { display:none !important; }
+            .lightbox.active, .lightbox.active img { animation:none; }
+            .mobile-menu-panel, .mobile-menu.open .mobile-menu-panel, .consent.is-open { transition:none; }
             .js .enter > * { animation:none !important; }
             @view-transition { navigation: none; }
             *, *::before, *::after {
@@ -967,6 +1029,16 @@
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
 </svg>
 
+    <div class="splash" aria-hidden="true">
+        <div class="splash__mark">
+            <svg class="splash__ring" viewBox="0 0 132 132" focusable="false"><circle cx="66" cy="66" r="62"/></svg>
+            <span class="splash__logo"></span>
+            <i class="splash__leaf" style="--a:-70deg;--t:.32s"></i><i class="splash__leaf" style="--a:-20deg;--t:.38s"></i>
+            <i class="splash__leaf" style="--a:30deg;--t:.44s"></i><i class="splash__leaf" style="--a:150deg;--t:.5s"></i>
+            <i class="splash__leaf" style="--a:200deg;--t:.56s"></i><i class="splash__leaf" style="--a:250deg;--t:.62s"></i>
+        </div>
+        <div class="splash__dots"><i></i><i></i><i></i></div>
+    </div>
     <a href="#main" class="skip-link">Skip to main content</a>
 
     <header>
@@ -1571,6 +1643,48 @@
                 item.classList.toggle('is-open', !open);
             });
         });
+
+        /* ---------- splash: at least ~0.7s so it reads, then fade ---------- */
+        (function () {
+            var root = document.documentElement, s = document.querySelector('.splash');
+            if (!s) return;
+            if (root.className.indexOf('splash-on') < 0) { s.parentNode.removeChild(s); return; }
+            var shown = performance.now() - (window.__hyS || 0);
+            setTimeout(function () {
+                root.className += ' splash-done';
+                setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 350);
+            }, Math.max(0, 700 - shown));
+        })();
+
+        /* ---------- auto reveals: cards, photos, headings below the fold ---------- */
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+            var fold = window.innerHeight;
+            var picks = [].slice.call(document.querySelectorAll(
+                'main .tile, main figure, main .faq-item, main .lift, main h2, main .post, main .feature'));
+            var marked = [];
+            picks.forEach(function (el) {
+                if (el.closest('.reveal, .rv, dialog, [hidden]') || el.querySelector('.reveal')) return;
+                if (el.getBoundingClientRect().top < fold) return;
+                var sibs = el.parentNode ? [].filter.call(el.parentNode.children, function (c) {
+                    return marked.indexOf(c) >= 0; }).length : 0;
+                el.style.setProperty('--d', Math.min(sibs, 3) * 70 + 'ms');
+                el.classList.add('rv');
+                marked.push(el);
+            });
+            if (!marked.length) return;
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    e.target.classList.add('is-in');
+                    io.unobserve(e.target);
+                });
+            }, { rootMargin: '0px 0px -6% 0px', threshold: .05 });
+            marked.forEach(function (el) { io.observe(el); });
+            setTimeout(function () {
+                marked.forEach(function (el) { el.classList.add('is-in'); });
+            }, 6000);
+        })();
 
         /* ---------- scroll reveals ----------
            One fade per element, the first time it comes into view, then the

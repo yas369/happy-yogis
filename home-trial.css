@@ -104,5 +104,26 @@ html:has(.trial-dialog[open]) { overflow: hidden; }
         max-height: calc(100dvh - 1rem);
         padding-bottom: max(1.15rem, env(safe-area-inset-bottom));
         border-radius: 1.25rem 1.25rem 0 0;
+        /* covers the gap under the sheet while it bounces above the edge */
+        box-shadow: 0 -10px 40px #0e24394d, 0 30px 0 0 var(--paper);
     }
 }
+
+/* Opens with a spring: up from the bottom on phones, a soft pop on wider
+   screens. Closes quickly with no bounce (site-interactions.js holds the
+   dialog open for the exit animation). Transform and opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+    .trial-dialog[open] { animation: trial-pop .5s cubic-bezier(.3, 1.35, .5, 1) both; }
+    .trial-dialog[open]::backdrop { animation: trial-fade .3s ease both; }
+    .trial-dialog.is-closing { animation: trial-drop .22s cubic-bezier(.4, 0, 1, 1) both; }
+    .trial-dialog.is-closing::backdrop { animation: trial-fade .22s ease reverse both; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 519px) {
+    .trial-dialog[open] { animation-name: trial-up; animation-duration: .55s; }
+    .trial-dialog.is-closing { animation-name: trial-down; }
+}
+@keyframes trial-pop { from { opacity: 0; transform: translateY(28px) scale(.96); } }
+@keyframes trial-drop { to { opacity: 0; transform: translateY(20px) scale(.97); } }
+@keyframes trial-up { from { transform: translateY(100%); } }
+@keyframes trial-down { to { transform: translateY(100%); } }
+@keyframes trial-fade { from { opacity: 0; } }

@@ -101,8 +101,36 @@ if (schedule && picker) {
     }
 
     if (supportsDialog) {
-        dialog.querySelector('[data-trial-close]').addEventListener('click', () => dialog.close());
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+        // Play the exit animation first, then really close. A timer backs up
+        // animationend so the dialog can never stay stuck half-closed.
+        const closeTrial = () => {
+            if (!dialog.open || dialog.classList.contains('is-closing')) return;
+            if (still.matches) { dialog.close(); return; }
+            dialog.classList.add('is-closing');
+            let done = false;
+            const finish = () => {
+                if (done) return;
+                done = true;
+                dialog.classList.remove('is-closing');
+                if (dialog.open) dialog.close();
+            };
+            dialog.addEventListener('animationend', event => {
+                if (event.target === dialog) finish();
+            }, {once: true});
+            setTimeout(finish, 320);
+        };
+        dialog.querySelector('[data-trial-close]').addEventListener('click', closeTrial);
+        dialog.addEventListener('cancel', event => { event.preventDefault(); closeTrial(); });
+        // A tap on the dimmed area outside the sheet closes it too.
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const r = dialog.getBoundingClientRect();
+            if (event.clientX < r.left || event.clientX > r.right
+                || event.clientY < r.top || event.clientY > r.bottom) closeTrial();
+        });
         dialog.addEventListener('close', () => {
+            dialog.classList.remove('is-closing');
             pickerHome?.replaceWith(picker);
             opener?.focus({preventScroll: true});
             pickerHome = opener = undefined;
