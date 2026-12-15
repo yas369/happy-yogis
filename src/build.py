@@ -373,9 +373,10 @@ CSS = FONT_FACE + TAILWIND + """
             background:var(--saffron) !important; color:var(--ink) !important; }
 
         /* Timetable rows and FAQ */
-        .slot:hover { background:rgba(255,106,0,.06); }
-        .slot[data-next] { background:rgba(255,106,0,.07); box-shadow:inset 3px 0 0 var(--saffron); }
-        .slot[data-next] .slot__t { color:var(--saffron-deep); }
+        /* Doubled class: the timetable's own rules come later in this file. */
+        .slot.slot:hover { background:rgba(255,106,0,.06); }
+        .slot.slot[data-next] { background:rgba(255,106,0,.07); box-shadow:inset 3px 0 0 var(--saffron); }
+        .slot.slot[data-next] .slot__t { color:var(--saffron-deep); }
         .faq-q svg { color:var(--saffron-deep); }
         .faq-q:hover span { color:var(--saffron-deep); }
 
