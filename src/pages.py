@@ -353,6 +353,29 @@ def photo(key, *, cls, sizes, box=None, priority=False, eager=False, caption=Non
             </figure>""")
 
 
+STRIP_PHOTOS = ["ima4", "ima10", "ima8", "ima21", "ima5", "ima22", "ima1", "ima3", "ima23", "ima7"]
+
+
+def photo_strip():
+    """A thin row of class photos drifting sideways under the hero. It is
+    decoration (the gallery further down carries the same photos with their
+    descriptions), so screen readers skip it. The set is listed twice so the
+    loop is seamless. Images start lazy; site-interactions.js asks for them
+    all once the strip comes near the screen, so none scroll in blank."""
+    def tile(key):
+        return (f'<li><picture>'
+                f'<source type="image/webp" sizes="(min-width:1024px) 240px, 150px" '
+                f'srcset="{ASSET_PREFIX}{key}-xs.webp 320w, {ASSET_PREFIX}{key}-sm.webp 640w">'
+                f'<img src="{ASSET_PREFIX}{key}-xs.jpg" '
+                f'srcset="{ASSET_PREFIX}{key}-xs.jpg 320w, {ASSET_PREFIX}{key}-sm.jpg 640w" '
+                f'sizes="(min-width:1024px) 240px, 150px" width="240" height="160" alt="" '
+                f'loading="lazy" decoding="async"></picture></li>')
+    tiles = "".join(tile(k) for k in STRIP_PHOTOS)
+    return f"""        <div class="photo-strip" data-photo-strip aria-hidden="true">
+            <ul class="photo-strip__track">{tiles}{tiles}</ul>
+        </div>"""
+
+
 def band(key, caption, *, h="h-[240px] sm:h-[340px] lg:h-[420px]"):
     """A photograph running the full width of the page between two sections.
     Beach frames carry a caption saying what they are - classes are taught in
@@ -527,6 +550,7 @@ def build_index():
             </div>
             </div>
 
+{photo_strip()}
         <div class="studio-location-strip">
             <ul class="studio-location-strip__inner">
 {centre_cards()}

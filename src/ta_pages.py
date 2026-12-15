@@ -308,6 +308,7 @@ def build_index():
             </div>
             </div>
 
+{P.photo_strip()}
         <div class="studio-location-strip">
             <ul class="studio-location-strip__inner">
 {centre_cards()}

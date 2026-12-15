@@ -223,3 +223,34 @@ html:has(.trial-dialog[open]) { overflow: hidden; }
 @media (min-width: 520px) {
     .tp-actions { grid-template-columns: auto auto; justify-content: start; align-items: center; }
 }
+
+/* A thin row of class photos drifting sideways under the hero. About 100px
+   tall on phones (2 or 3 photos in view), 160px on laptops (5 or 6). It
+   pauses on hover, when it is off screen, and stays still for anyone who
+   asks for reduced motion, where it scrolls by hand instead. */
+.photo-strip { overflow: hidden; background: var(--ink); padding: .5rem 0; }
+.photo-strip__track {
+    display: flex; gap: .5rem; width: max-content; margin: 0; padding: 0; list-style: none;
+    animation: photo-strip 70s linear infinite;
+}
+.photo-strip__track li {
+    flex: 0 0 auto; width: 150px; height: 100px; overflow: hidden;
+    border-radius: .6rem; background: #1b3550;
+}
+.photo-strip__track picture, .photo-strip__track img { display: block; width: 100%; height: 100%; }
+.photo-strip__track img { object-fit: cover; }
+.photo-strip:hover .photo-strip__track,
+.photo-strip[data-paused] .photo-strip__track { animation-play-state: paused; }
+@keyframes photo-strip { to { transform: translateX(calc(-50% - .25rem)); } }
+
+@media (min-width: 1024px) {
+    .photo-strip { padding: .75rem 0; }
+    .photo-strip__track { gap: .75rem; }
+    .photo-strip__track li { width: 240px; height: 160px; border-radius: .8rem; }
+    @keyframes photo-strip { to { transform: translateX(calc(-50% - .375rem)); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-strip { overflow-x: auto; }
+    .photo-strip__track { animation: none; }
+}

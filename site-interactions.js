@@ -177,6 +177,25 @@ if (schedule && picker) {
     picker.querySelectorAll('[data-enhanced]').forEach(show);
 }
 
+// Photo strip under the hero: load every photo once it comes near the
+// screen (lazy images that are clipped sideways would otherwise scroll in
+// blank), and pause the drift while it is out of view.
+const photoStrip = document.querySelector('[data-photo-strip]');
+if (photoStrip) {
+    const loadAll = () => photoStrip.querySelectorAll('img[loading="lazy"]')
+        .forEach(img => { img.loading = 'eager'; });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) loadAll();
+                photoStrip.toggleAttribute('data-paused', !entry.isIntersecting);
+            }
+        }, {rootMargin: '400px 0px'}).observe(photoStrip);
+    } else {
+        loadAll();
+    }
+}
+
 function setUpFilter(buttons, items, groupOf, status, resultLabel) {
     if (!buttons.length || !items.length) return;
     function apply(button) {
