@@ -372,7 +372,7 @@ def photo_cta(key):
             <div class="cta-scrim" role="presentation"></div>
         </div>
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-24 lg:py-36">
-            <div class="max-w-xl">
+            <div class="max-w-xl glass-panel">
                 <h2 id="cta-h" class="text-d2 text-white">Four batches a day, Monday to Friday</h2>
                 <p class="mt-4 text-[16px] leading-relaxed text-white/85">
                     Ladies, gents and children, in one hall in New Perungalathur. Most who
@@ -381,7 +381,7 @@ def photo_cta(key):
                 </p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     <a href="{wa(TRIAL_MSG)}" target="_blank" rel="noopener"
-                       class="inline-flex items-center px-5 py-3 bg-white text-ink font-medium rounded hover:bg-sand transition-colors">
+                       class="btn-saffron inline-flex items-center px-5 py-3 rounded">
                         Find a batch for your trial
                     </a>
                     <a href="#schedule"
@@ -505,7 +505,7 @@ def build_index():
                     Small weekday classes at SSM Nagar and Park 63, with every batch available online.
                 </p>
                 <div class="studio-hero__actions gap-x-6 gap-y-3">
-                    <a href="#enquire" data-trial-open class="studio-hero__primary px-7 hover:bg-ink">
+                    <a href="#enquire" data-trial-open class="studio-hero__primary btn-saffron px-7">
                         Request a 2-day trial
                     </a>
                     <a href="#schedule" class="studio-hero__secondary px-1">

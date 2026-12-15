@@ -193,6 +193,9 @@ CSS = FONT_FACE + TAILWIND + """
                grounds lighten - see the note there. */
             --sand:#E4EDF6; --paper:#FAFCFE; --line:#D3E0EA; --muted:#5A6B7B;
             --clay:#755C36;
+            /* Mock-up: one saffron accent, for the main booking buttons only.
+               Ink text on it is 5.9:1; white on it would fail, so never use it. */
+            --saffron:#FF7A1A; --saffron-hi:#FF8A33;
         }
         html { scroll-behavior: smooth; }
         body { -webkit-font-smoothing: antialiased; }
@@ -261,10 +264,42 @@ CSS = FONT_FACE + TAILWIND + """
                    padding-bottom:env(safe-area-inset-bottom);
                    transform:translateY(100%); transition:transform .35s ease; }
         .consent.is-open { transform:none; }
+
+        /* ---- Mock-up: light glass and a saffron accent ----
+           Glass sits on three things only: the nav, this bar and the text
+           panel over the class photo. Each blurs a small strip, the radius
+           stays at 12-14px, and a browser without backdrop-filter (or a
+           visitor who asks for less transparency) gets the solid colour. */
+        .glass-bar { background:rgba(250,252,254,.97); }
+        .consent { border-top-color:rgba(211,224,234,.9); }
+        .glass-panel { background:rgba(6,20,34,.80); border:1px solid rgba(255,255,255,.14);
+            border-radius:1rem; padding:1.5rem 1.35rem 1.65rem;
+            box-shadow:0 18px 40px -18px rgba(0,0,0,.55); }
+        @media (min-width:640px) { .glass-panel { padding:2rem 2.1rem 2.2rem; } }
+        @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+            .glass-bar { background:rgba(250,252,254,.72);
+                -webkit-backdrop-filter:blur(12px) saturate(160%); backdrop-filter:blur(12px) saturate(160%); }
+            .consent { background:rgba(250,252,254,.78);
+                -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); }
+            .glass-panel { background:rgba(6,20,34,.46);
+                -webkit-backdrop-filter:blur(10px) saturate(140%); backdrop-filter:blur(10px) saturate(140%); }
+        }
+        @media (prefers-reduced-transparency: reduce) {
+            .glass-bar, .consent { background:var(--paper); -webkit-backdrop-filter:none; backdrop-filter:none; }
+            .glass-panel { background:rgba(6,20,34,.86); -webkit-backdrop-filter:none; backdrop-filter:none; }
+        }
+        .btn-saffron { background:var(--saffron) !important; color:var(--ink) !important; font-weight:600;
+            box-shadow:0 0 0 1px rgba(255,122,26,.45), 0 6px 20px -6px rgba(255,122,26,.75);
+            transition:background-color .15s ease, box-shadow .2s ease, transform .15s ease; }
+        .btn-saffron:hover { background:var(--saffron-hi) !important; color:var(--ink) !important;
+            box-shadow:0 0 0 1px rgba(255,138,51,.6), 0 8px 28px -4px rgba(255,138,51,.9); }
+        .btn-saffron:active { transform:translateY(1px); }
+        .btn-saffron:focus-visible { outline:2px solid var(--paper); outline-offset:3px;
+            box-shadow:0 0 0 5px var(--ink); }
         .quick-contact a { transition:background-color .15s ease, transform .35s ease; }
         .consent-open .quick-contact a { transform:translateY(calc(-1 * var(--consent-h, 0px))); }
         @media (prefers-reduced-motion: reduce) {
-            .consent, .quick-contact a { transition:none; }
+            .consent, .quick-contact a, .btn-saffron { transition:none; }
         }
         a:focus-visible, button:focus-visible, input:focus-visible,
         select:focus-visible, textarea:focus-visible {
@@ -987,7 +1022,7 @@ def nav(home=False, words=None, links_data=None, trial_msg=None,
     return f"""    <a href="#main" class="skip-link">{W["skip"]}</a>
 
     <header>
-      <nav id="navbar" aria-label="Primary" class="fixed top-0 inset-x-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-transparent transition-colors">
+      <nav id="navbar" aria-label="Primary" class="glass-bar fixed top-0 inset-x-0 z-50 border-b border-transparent transition-colors">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="{home_href}" class="flex items-center gap-2.5 shrink-0">
@@ -1004,7 +1039,7 @@ def nav(home=False, words=None, links_data=None, trial_msg=None,
                     <a href="{PHONE_HREF}" class="{W['phone_cls']} items-center gap-1.5 text-[13.5px] font-medium text-ink px-3 py-2 hover:text-blue transition-colors">
                         {icon('phone', 'w-4 h-4')}{PHONE_TEXT}
                     </a>
-                    <a href="{'#enquire' if home else 'index.html#enquire'}" class="hidden sm:inline-flex items-center px-4 py-2 bg-ink text-white text-[13.5px] font-medium rounded hover:bg-blue transition-colors">
+                    <a href="{'#enquire' if home else 'index.html#enquire'}" class="btn-saffron hidden sm:inline-flex items-center px-4 py-2 text-[13.5px] rounded">
                         {W["trial"]}
                     </a>
                     <button id="menu-btn" type="button" aria-label="{W["open_menu"]}" aria-expanded="false" aria-controls="mobile-menu"
