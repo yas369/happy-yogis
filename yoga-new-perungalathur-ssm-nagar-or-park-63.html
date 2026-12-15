@@ -100,8 +100,8 @@
             --sand:#E4EDF6; --paper:#FAFCFE; --line:#D3E0EA; --muted:#5A6B7B;
             --clay:#755C36;
             /* Mock-up: one saffron accent, for the main booking buttons only.
-               Ink text on it is 5.9:1; white on it would fail, so never use it. */
-            --saffron:#FF7A1A; --saffron-hi:#FF8A33;
+               Ink text on it is 5.4:1; white on it would fail, so never use it. */
+            --saffron:#FF6A00; --saffron-hi:#FF8A2B;
         }
         html { scroll-behavior: smooth; }
         body { -webkit-font-smoothing: antialiased; }
@@ -195,10 +195,10 @@
             .glass-panel { background:rgba(6,20,34,.86); -webkit-backdrop-filter:none; backdrop-filter:none; }
         }
         .btn-saffron { background:var(--saffron) !important; color:var(--ink) !important; font-weight:600;
-            box-shadow:0 0 0 1px rgba(255,122,26,.45), 0 6px 20px -6px rgba(255,122,26,.75);
+            box-shadow:0 0 0 1px rgba(255,106,0,.55), 0 0 16px rgba(255,106,0,.55), 0 0 40px -6px rgba(255,106,0,.6);
             transition:background-color .15s ease, box-shadow .2s ease, transform .15s ease; }
         .btn-saffron:hover { background:var(--saffron-hi) !important; color:var(--ink) !important;
-            box-shadow:0 0 0 1px rgba(255,138,51,.6), 0 8px 28px -4px rgba(255,138,51,.9); }
+            box-shadow:0 0 0 1px rgba(255,138,43,.7), 0 0 22px rgba(255,106,0,.75), 0 0 56px -4px rgba(255,106,0,.8); }
         .btn-saffron:active { transform:translateY(1px); }
         .btn-saffron:focus-visible { outline:2px solid var(--paper); outline-offset:3px;
             box-shadow:0 0 0 5px var(--ink); }
@@ -689,6 +689,44 @@
             .js .studio-hero .enter > * { animation-name:studio-type-enter; animation-duration:.72s; }
             .studio-hero .hero__shot picture { display:block; height:100%; animation:studio-photo-enter .95s var(--ease) both; }
             @keyframes studio-photo-enter { from { scale:1.045; } to { scale:1; } }
+        }
+
+        /* ---- Mock-up: cinematic hero ----
+           The class photo fills the first screen on phone and laptop and runs
+           up under the glass nav. The copy sits over its lower part on a dark
+           fade, so the white heading stays readable whatever the photo does. */
+        .studio-hero { padding-top:0; }
+        .studio-hero__grid { grid-template-columns:minmax(0,1fr) !important;
+            min-height:max(36rem,100vh); min-height:max(36rem,100svh); background:var(--ink); }
+        .studio-hero .hero__shot { grid-row:1 !important; grid-column:1 !important; aspect-ratio:auto !important;
+            min-height:0 !important; align-self:stretch; }
+        .studio-hero .hero__shot picture { position:absolute; inset:0; }
+        .studio-hero .hero__shot::after { content:""; position:absolute; inset:0; pointer-events:none;
+            background:linear-gradient(180deg, rgba(6,20,34,.55) 0%, rgba(6,20,34,0) 20%,
+                       rgba(6,20,34,.05) 38%, rgba(6,20,34,.80) 70%, rgba(6,20,34,.96) 100%),
+                       radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.35) 100%); }
+        .studio-hero__copy { grid-row:1 !important; grid-column:1 !important; position:relative; z-index:1;
+            align-self:end; background:transparent !important; padding:7rem 1.25rem 2.25rem; }
+        .studio-hero .studio-hero__copy h1 { text-shadow:0 2px 28px rgba(0,0,0,.5); }
+        .studio-hero .studio-hero__copy .lede { color:rgba(250,252,254,.88); }
+        @media (min-width:900px) {
+            .studio-hero .hero__shot::after {
+                background:linear-gradient(90deg, rgba(6,20,34,.88) 0%, rgba(6,20,34,.55) 38%, rgba(6,20,34,0) 68%),
+                           linear-gradient(180deg, rgba(6,20,34,.5) 0%, rgba(6,20,34,0) 22%,
+                           rgba(6,20,34,0) 60%, rgba(6,20,34,.7) 100%); }
+            .studio-hero__copy { align-self:center; display:block;
+                padding:8rem 2rem 4rem max(2rem, calc((100vw - 68rem)/2)); }
+            .studio-hero .studio-hero__copy h1 { font-size:clamp(3.2rem,5.2vw,5.6rem); }
+            :lang(ta) .studio-hero .studio-hero__copy h1 { font-size:clamp(2.2rem,3.4vw,3.4rem); }
+            .studio-hero__copy > * { max-width:40rem; }
+        }
+        @media (prefers-reduced-motion:no-preference) {
+            /* A slow pull-back as the page opens, then a barely-there drift. */
+            .studio-hero .hero__shot picture {
+                animation:cine-pull 2.6s cubic-bezier(.2,.7,.2,1) both,
+                          cine-drift 28s ease-in-out 2.6s infinite alternate; }
+            @keyframes cine-pull { from { scale:1.14; opacity:.35; } to { scale:1; opacity:1; } }
+            @keyframes cine-drift { from { translate:0 0; } to { translate:0 -1.5%; } }
         }
 
         /* The original photos keep their natural proportions in the moving rail. */
