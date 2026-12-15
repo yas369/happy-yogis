@@ -625,7 +625,7 @@ POSTS = [{
         ("Where to start", para(
             "Pick the batch you could attend on a bad week, not the one you "
             "would attend in an ideal one. Come for both days of the trial, "
-            "see how your body feels on the fourth morning, and decide then.")),
+            "see how your body feels the morning after, and decide then.")),
     ],
 }, {
     "slug": "yoga-classes-for-men-perungalathur.html",

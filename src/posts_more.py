@@ -254,8 +254,8 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
                "Are you sleeping enough to get up for 5:30 am without cutting "
                "sleep short?",
                "Would a women-only room make you more likely to come?")
-       + para("The 2-day trial exists for exactly this. Come three times, at "
-              "whichever hour you could keep to, and see how the fourth morning "
+       + para("The 2-day trial exists for exactly this. Come on both days, at "
+              "whichever hour you could keep to, and see how the morning after "
               "feels before deciding.")),
 
       ("Common questions",
