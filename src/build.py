@@ -952,7 +952,7 @@ CSS = FONT_FACE + TAILWIND + """
                 max-width:76rem; margin-inline:auto;
                 padding:clamp(6.5rem,10vh,8rem) clamp(1.75rem,3vw,3rem) clamp(3rem,6vh,4.5rem); }
             .studio-hero .hero__shot { grid-row:1 !important; grid-column:2 !important;
-                width:100%; max-width:40rem; justify-self:end; border-radius:1.25rem;
+                width:100%; max-width:40rem; justify-self:end; align-self:center !important; border-radius:1.25rem;
                 box-shadow:0 0 0 1px rgba(255,140,40,.35), 0 30px 80px -30px rgba(255,120,20,.45),
                            0 40px 70px -40px rgba(0,0,0,.6); }
             .studio-hero .hero__shot::after { background:none; }
