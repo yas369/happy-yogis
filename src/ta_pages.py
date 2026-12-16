@@ -614,6 +614,26 @@ import ta_posts as TP
 import blog as BL
 
 
+def _ta_photo(key, caption):
+    """An in-article photo for a Tamil post. Same markup as blog.photo, but
+    with root-relative paths (these pages live under /ta/) and the Tamil alt
+    text."""
+    w, h = BL.dims(key)
+    return f"""            <figure class="mt-8">
+                <div class="rounded zoom grade">
+                <picture>
+                    <source type="image/webp" sizes="(min-width:768px) 720px, 92vw"
+                            srcset="/{key}-xs.webp 320w, /{key}-sm.webp 640w, /{key}-md.webp 768w, /{key}.webp {w}w">
+                    <source type="image/jpeg" sizes="(min-width:768px) 720px, 92vw"
+                            srcset="/{key}-xs.jpg 320w, /{key}-sm.jpg 640w, /{key}-md.jpg 768w, /{key}.jpeg {w}w">
+                    <img src="/{key}.jpeg" width="{w}" height="{h}" alt="{P.alt_text(key)}"
+                         class="w-full rounded" loading="lazy" decoding="async">
+                </picture>
+                </div>
+                <figcaption class="mt-2.5 text-[13px] text-muted">{caption}</figcaption>
+            </figure>"""
+
+
 def _ta_body(sections):
     """Render a Tamil post body. A section is (heading, content) where content
     is a list of paragraphs, or a dict carrying bullets / qa / a trailing
@@ -635,6 +655,10 @@ def _ta_body(sections):
         if isinstance(content, list):
             out.append(BL.para(*[fill(x) for x in content]))
         else:
+            if content.get("paras"):
+                out.append(BL.para(*[fill(x) for x in content["paras"]]))
+            for key, caption in content.get("photos", ()):
+                out.append(_ta_photo(key, caption))
             if content.get("bullets"):
                 out.append(BL.bullets(*[fill(x) for x in content["bullets"]]))
             if content.get("qa"):
@@ -768,7 +792,7 @@ def build_blog_index():
     <section class="max-w-4xl mx-auto px-5 sm:px-8 pt-32 pb-20">
         <h1 class="text-d1 text-ink">{I["h1"]}</h1>
         <p class="mt-5 text-[17px] leading-relaxed text-ink/80 max-w-2xl">{I["lede"]}</p>
-        <p class="mt-3 text-[14px] leading-relaxed text-muted max-w-2xl">{TP.ONLY_FOUR}</p>
+        <p class="mt-3 text-[14px] leading-relaxed text-muted max-w-2xl">{TP.ONLY_FOUR.format(count=len(TP.POSTS), total=len(BL.POSTS))}</p>
         {topic_buttons((p["slug"] for p in TP.POSTS), tamil=True)}
         <ul class="mt-6 grid gap-4">
 {rows}
