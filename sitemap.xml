@@ -8,8 +8,8 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
-      <image:title>இரண்டு மாணவிகள் சுவரில் சாய்ந்து, கைகளை முன்னே நீட்டி நாற்காலி ஆசனத்தில் இருக்கிறார்கள்</image:title>
+      <image:loc>https://happyyogis.in/ima47.jpeg</image:loc>
+      <image:title>ஆசிரியர் சம்மணமிட்டு அமர்ந்து வணக்கம் செய்கிறார்; முன்னால் Happy Yogis டி-ஷர்ட் அணிந்த ஒரு மாணவர்</image:title>
     </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima4.jpeg</image:loc>
@@ -62,6 +62,10 @@
     <image:image>
       <image:loc>https://happyyogis.in/ima1.jpeg</image:loc>
       <image:title>Happy Yogis மையத்தில் ஆசிரியரை நோக்கி பெரியவர்களும் குழந்தைகளும் தியானத்தில் அமர்ந்திருக்கிறார்கள்</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
+      <image:title>இரண்டு மாணவிகள் சுவரில் சாய்ந்து, கைகளை முன்னே நீட்டி நாற்காலி ஆசனத்தில் இருக்கிறார்கள்</image:title>
     </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima45.jpeg</image:loc>
@@ -188,8 +192,8 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
-      <image:title>Two students in a wall-supported chair pose, arms stretched forward</image:title>
+      <image:loc>https://happyyogis.in/ima47.jpeg</image:loc>
+      <image:title>A teacher seated cross-legged in namaste, facing a student in a Happy Yogis T-shirt</image:title>
     </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima3.jpeg</image:loc>
@@ -234,6 +238,10 @@
     <image:image>
       <image:loc>https://happyyogis.in/surekha-portrait.jpeg</image:loc>
       <image:title>Surekha, yoga teacher at the Happy Yogis centre at Park 63, New Perungalathur</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
+      <image:title>Two students in a wall-supported chair pose, arms stretched forward</image:title>
     </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima45.jpeg</image:loc>

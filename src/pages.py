@@ -546,7 +546,7 @@ def build_index():
             </div>
 
             <div class="hero__shot grade">
-                {photo('ima46', cls='object-center', priority=True, sizes=HERO_SIZES)}
+                {photo('ima47', cls='object-center', priority=True, sizes=HERO_SIZES)}
             </div>
             </div>
 

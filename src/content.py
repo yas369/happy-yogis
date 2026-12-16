@@ -201,6 +201,7 @@ PHOTOS = {
     "ima44": "Two students resting in savasana on their mats in front of a yoga mural",
     "ima45": "Three students lying on their mats with their legs raised up against the wall",
     "ima46": "Two students in a wall-supported chair pose, arms stretched forward",
+    "ima47": "A teacher seated cross-legged in namaste, facing a student in a Happy Yogis T-shirt",
 }
 
 GALLERY = ["ima13", "ima4", "ima46", "ima45", "ima44", "ima14", "ima6", "ima23", "ima1", "ima15", "ima31",
