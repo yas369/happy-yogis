@@ -197,9 +197,13 @@ PHOTOS = {
               "stretch, an arm balance and side poses at the same moment"),
     "ima43": ("Backbends, standing balances and an inversion in the second half of "
               "the Navaratri demonstration at Park 63"),
+    # Indoor practice, added December 2026
+    "ima44": "Two students resting in savasana on their mats in front of a yoga mural",
+    "ima45": "Three students lying on their mats with their legs raised up against the wall",
+    "ima46": "Two students in a wall-supported chair pose, arms stretched forward",
 }
 
-GALLERY = ["ima13", "ima4", "ima14", "ima6", "ima23", "ima1", "ima15", "ima31",
+GALLERY = ["ima13", "ima4", "ima46", "ima45", "ima44", "ima14", "ima6", "ima23", "ima1", "ima15", "ima31",
            "ima21", "ima8", "ima12", "ima5", "ima20", "ima10", "ima16", "ima3",
            "ima26", "ima7", "ima11", "ima9", "ima22", "ima17", "ima25", "ima19",
            "ima24", "ima18"]

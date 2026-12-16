@@ -303,8 +303,8 @@ def build_index():
                 {hero_review(tamil=True)}
             </div>
 
-            <div class="hero__shot grade par">
-                {P.photo('ima6', cls='object-[center_38%]', priority=True, sizes=P.HERO_SIZES)}
+            <div class="hero__shot grade">
+                {P.photo('ima46', cls='object-center', priority=True, sizes=P.HERO_SIZES)}
             </div>
             </div>
 

@@ -310,7 +310,7 @@ def alt_text(key):
 # directly. One lookup, so a change in content.py reaches all of them.
 SRIRAM = C.CENTRE["sriram"]
 
-HERO_SIZES = "100vw"
+HERO_SIZES = "(min-width:900px) 640px, 100vw"
 
 
 def photo(key, *, cls, sizes, box=None, priority=False, eager=False, caption=None):
@@ -545,8 +545,8 @@ def build_index():
                 {hero_review()}
             </div>
 
-            <div class="hero__shot grade par">
-                {photo('ima6', cls='object-[center_38%]', priority=True, sizes=HERO_SIZES)}
+            <div class="hero__shot grade">
+                {photo('ima46', cls='object-center', priority=True, sizes=HERO_SIZES)}
             </div>
             </div>
 

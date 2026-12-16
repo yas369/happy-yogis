@@ -927,42 +927,46 @@ CSS = FONT_FACE + TAILWIND + """
             @keyframes studio-photo-enter { from { scale:1.045; } to { scale:1; } }
         }
 
-        /* ---- Mock-up: cinematic hero ----
-           The class photo fills the first screen on phone and laptop and runs
-           up under the glass nav. The copy sits over its lower part on a dark
-           fade, so the white heading stays readable whatever the photo does. */
-        .studio-hero { padding-top:0; }
-        .studio-hero__grid { grid-template-columns:minmax(0,1fr) !important;
-            min-height:max(36rem,100vh); min-height:max(36rem,100svh); background:var(--ink); }
-        .studio-hero .hero__shot { grid-row:1 !important; grid-column:1 !important; aspect-ratio:auto !important;
-            min-height:0 !important; height:auto !important; align-self:stretch; }
+        /* ---- Hero: dark and cinematic, photo never stretched ----
+           The class photos are about 1280px wide. Laid full-screen on a laptop
+           they were blown up two to three times on a sharp screen and read as
+           pixelated. So the photo is shown at a size the file can fill: full
+           width at its own 4:3 shape on a phone, a framed picture beside the
+           copy on a laptop. The navy ground and the saffron glow keep the
+           dark, cinematic feel. */
+        .studio-hero { padding-top:4rem; background:var(--ink); }
+        .studio-hero__grid { grid-template-columns:minmax(0,1fr) !important; background:var(--ink); }
+        .studio-hero .hero__shot { grid-row:1 !important; grid-column:1 !important; aspect-ratio:4/3 !important;
+            min-height:0 !important; height:auto !important; border-radius:0; box-shadow:none; }
         .studio-hero .hero__shot picture { position:absolute; inset:0; }
+        .studio-hero .hero__shot img { object-fit:cover; object-position:center; transform:none !important; }
         .studio-hero .hero__shot::after { content:""; position:absolute; inset:0; pointer-events:none;
-            background:linear-gradient(180deg, rgba(6,20,34,.55) 0%, rgba(6,20,34,0) 20%,
-                       rgba(6,20,34,.05) 38%, rgba(6,20,34,.80) 70%, rgba(6,20,34,.96) 100%),
-                       radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.35) 100%); }
-        .studio-hero__copy { grid-row:1 !important; grid-column:1 !important; position:relative; z-index:1;
-            align-self:end; background:transparent !important; padding:7rem 1.25rem 2.25rem; }
-        .studio-hero .studio-hero__copy h1 { text-shadow:0 2px 28px rgba(0,0,0,.5); }
+            background:linear-gradient(180deg, rgba(6,20,34,0) 62%, rgba(6,20,34,.85) 100%); }
+        .studio-hero__copy { grid-row:2 !important; grid-column:1 !important; position:relative; z-index:1;
+            background:transparent !important; padding:.4rem 1.25rem 2.25rem; }
         .studio-hero .studio-hero__copy .lede { color:rgba(250,252,254,.88); }
         @media (min-width:900px) {
-            .studio-hero .hero__shot::after {
-                background:linear-gradient(90deg, rgba(6,20,34,.88) 0%, rgba(6,20,34,.55) 38%, rgba(6,20,34,0) 68%),
-                           linear-gradient(180deg, rgba(6,20,34,.5) 0%, rgba(6,20,34,0) 22%,
-                           rgba(6,20,34,0) 60%, rgba(6,20,34,.7) 100%); }
-            .studio-hero__copy { align-self:center; display:block;
-                padding:8rem 2rem 4rem max(2rem, calc((100vw - 68rem)/2)); }
-            .studio-hero .studio-hero__copy h1 { font-size:clamp(3.2rem,5.2vw,5.6rem); }
-            :lang(ta) .studio-hero .studio-hero__copy h1 { font-size:clamp(2.2rem,3.4vw,3.4rem); }
-            .studio-hero__copy > * { max-width:40rem; }
+            .studio-hero { padding-top:0; }
+            .studio-hero__grid { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) !important;
+                align-items:center; gap:clamp(2rem,4vw,4rem);
+                max-width:76rem; margin-inline:auto;
+                padding:clamp(6.5rem,10vh,8rem) clamp(1.75rem,3vw,3rem) clamp(3rem,6vh,4.5rem); }
+            .studio-hero .hero__shot { grid-row:1 !important; grid-column:2 !important;
+                width:100%; max-width:40rem; justify-self:end; border-radius:1.25rem;
+                box-shadow:0 0 0 1px rgba(255,140,40,.35), 0 30px 80px -30px rgba(255,120,20,.45),
+                           0 40px 70px -40px rgba(0,0,0,.6); }
+            .studio-hero .hero__shot::after { background:none; }
+            .studio-hero__copy { grid-row:1 !important; grid-column:1 !important; align-self:center;
+                display:block; padding:0; }
+            .studio-hero .studio-hero__copy h1 { font-size:clamp(2.9rem,4.4vw,4.8rem); }
+            :lang(ta) .studio-hero .studio-hero__copy h1 { font-size:clamp(2.1rem,3vw,3.2rem); }
+            .studio-hero__copy > * { max-width:36rem; }
         }
         @media (prefers-reduced-motion:no-preference) {
-            /* A slow pull-back as the page opens, then a barely-there drift. */
-            .studio-hero .hero__shot picture {
-                animation:cine-pull 2.6s cubic-bezier(.2,.7,.2,1) both,
-                          cine-drift 28s ease-in-out 2.6s infinite alternate; }
-            @keyframes cine-pull { from { scale:1.14; opacity:.35; } to { scale:1; opacity:1; } }
-            @keyframes cine-drift { from { translate:0 0; } to { translate:0 -1.5%; } }
+            /* A short settle as the page opens. Kept small: a big zoom-in is
+               the same stretching this layout exists to avoid. */
+            .studio-hero .hero__shot picture { animation:cine-pull 1.4s cubic-bezier(.2,.7,.2,1) both; }
+            @keyframes cine-pull { from { scale:1.04; opacity:.4; } to { scale:1; opacity:1; } }
         }
 
         /* The original photos keep their natural proportions in the moving rail. */

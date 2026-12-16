@@ -36,8 +36,6 @@
 .hero-review figcaption { margin-top: .25rem; font-size: .8rem; }
 
 @media (max-width: 899px) {
-    .studio-hero__copy { grid-row: 1; padding-block: 1.5rem 1.4rem; }
-    .studio-hero .hero__shot { grid-row: 2; }
     .studio-hero .studio-hero__copy h1 { margin-top: .65rem; }
     .studio-hero .studio-hero__copy .lede { margin-top: .85rem; }
 }
@@ -46,12 +44,6 @@
     .studio-hero__actions { flex-direction: column; align-items: stretch; gap: .25rem; }
     .studio-hero .studio-hero__secondary { justify-content: center; }
     .hero-review { margin-top: .35rem; }
-}
-
-@media (min-width: 900px) {
-    /* min-height, not height: a longer Tamil heading makes the copy taller,
-       and the photo has to grow with it instead of leaving a gap below. */
-    .studio-hero .hero__shot { min-height: clamp(34rem, 46vw, 44rem); }
 }
 
 html:has(.trial-dialog[open]) { overflow: hidden; }
