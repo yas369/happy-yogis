@@ -70,9 +70,11 @@ def _batches(tamil):
             label = time.replace("&ndash;", "–")
             if tamil:
                 label = label.replace("am", "காலை").replace("pm", "மாலை")
-                who = "பெண்கள் மட்டும்" if who == "Ladies only" else ""
+                who = {"Ladies only": "பெண்கள் மட்டும்",
+                       "Park 63 residents": "குடியிருப்போர் மட்டும்"}.get(who, "")
             else:
-                who = "Ladies only" if who == "Ladies only" else ""
+                who = {"Ladies only": "Ladies only",
+                       "Park 63 residents": "Residents only"}.get(who, "")
             out.append((key, f"{key}-{index}", label, who))
     return out
 
@@ -92,8 +94,13 @@ def plans_section(tamil=False):
                 <span class="pl-card__pick" aria-hidden="true">{icon("check", "w-4 h-4")}</span>
             </button></li>''')
 
+    # Park 63 is for Park 63 residents only (yas, 17 December 2026). The
+    # note sits in the chip's <small>, so the WhatsApp message, which reads
+    # only the <span>, still just says "Park 63".
+    centre_subs = {"park": t("குடியிருப்போர் மட்டும்", "Residents only")}
     centre_chips = "".join(
-        _chip("centre", key, ta if tamil else en, pressed=False) for key, en, ta in CENTRES)
+        _chip("centre", key, ta if tamil else en, centre_subs.get(key, ""), pressed=False)
+        for key, en, ta in CENTRES)
     centre_chips += _chip("centre", "online", t("ஆன்லைன்", "Online"),
                           t("வீட்டிலிருந்தே", "From home"))
 
@@ -139,8 +146,10 @@ def plans_section(tamil=False):
              "தேர்வுகளைத் தொட்டால் WhatsApp செய்தி தானாகத் தயாராகும்.",
              "Every plan is monthly, with classes 5 days a week, Monday to Friday. "
              "Tap your choices and we will write the WhatsApp message for you.")
-    same = t("ஆன்லைனிலும் மையத்திலும் ஒரே கட்டணம். ஆன்லைனில் சேர்ந்தவர்கள் மையத்துக்கு நேரில் வந்தும் பயிற்சி செய்யலாம்.",
-             "Same price online or at the centre, and if you join online you can come to the centre in person too.")
+    same = t("ஆன்லைனிலும் மையத்திலும் ஒரே கட்டணம். ஆன்லைன் வகுப்புகள் அனைவருக்கும்; ஆன்லைனில் சேர்ந்தவர்கள் "
+             "எஸ்.எஸ்.எம். நகருக்கு நேரில் வந்தும் பயிற்சி செய்யலாம். பார்க் 63 யோகா அறை " + "பார்க் 63 குடியிருப்போருக்கு மட்டும்" + ".",
+             "Same price online or at the centre. Online classes are open to everyone, and if you join "
+             "online you can come to SSM Nagar in person too. The Park 63 room is for Park 63 residents only.")
     india = t("இந்தக் கட்டணங்கள் இந்தியாவில் உள்ளவர்களுக்கு. வெளிநாட்டிலிருந்து சேர விரும்பினால் WhatsApp-ல் கேளுங்கள்.",
               "These prices are for students in India. Joining from abroad? Ask us on WhatsApp.")
 

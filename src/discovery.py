@@ -6,7 +6,8 @@ from content import BATCHES, REVIEWS
 
 CENTRES = (("ssm", "SSM Nagar", "எஸ்.எஸ்.எம். நகர்"),
            ("park", "Park 63", "பார்க் 63"))
-PARK = ("05:30", "5:30 &ndash; 6:30 am", "60 min", "Everyone", "")
+# Park 63 residents only (yas, 17 December 2026). Online is open to all.
+PARK = ("05:30", "5:30 &ndash; 6:30 am", "60 min", "Park 63 residents", "")
 
 
 def select(label, key, options, step=None):
@@ -29,14 +30,15 @@ def batch_panel(tamil=False):
     step2 = t("ஒரு வகுப்பு நேரத்தைத் தொட்டு, அறிமுக வகுப்பைக் கேளுங்கள்", "Tap a batch to book your trial")
     go = t("டிரையல் புக் செய்ய", "Book trial")
     next_tag = t("அடுத்த வகுப்பு இன்று", "Next today")
-    subs = {"ssm": t("நான்கு வகுப்புகளும்", "All four batches"), "park": t("காலை 5:30", "5:30 am batch")}
+    subs = {"ssm": t("நான்கு வகுப்புகளும்", "All four batches"), "park": t("காலை 5:30 · குடியிருப்போர் மட்டும்", "5:30 am · residents only")}
     rows = []
     for key, en_name, ta_name in CENTRES:
         rows.append(f'<li class="tb-centre" data-schedule-centre="{key}">{ta_name if tamil else en_name}</li>')
         for index, (start, time, duration, who, _) in enumerate(BATCHES if key == "ssm" else [PARK]):
             time = time.replace("am", "காலை").replace("pm", "மாலை") if tamil else time
             if tamil:
-                who = "பெண்கள் மட்டும்" if who == "Ladies only" else "அனைவருக்கும்"
+                who = {"Ladies only": "பெண்கள் மட்டும்",
+                       "Park 63 residents": "பார்க் 63 குடியிருப்போர்"}.get(who, "அனைவருக்கும்")
                 duration = duration.replace(" min", " நிமிடம்")
             rows.append(f'''<li data-schedule-centre="{key}">
                 <a class="tb-row" href="#enquire" data-pick-batch="{key}-{index}" data-centre="{key}" data-start="{start}">

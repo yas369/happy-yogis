@@ -22,7 +22,7 @@ PRIVACY = [
 
 TERMS = [
     ("trial", "Ask about a trial or enrolment",
-     "Contact the centre owner directly on WhatsApp, by phone, or in person at SSM Nagar or Park 63. The owner can explain the 2-day trial, confirm availability, and help you choose a centre, batch and format. Choosing a batch on the website starts an enquiry. Your place is confirmed when the centre owner confirms it."),
+     "Contact the centre owner directly on WhatsApp, by phone, or in person at SSM Nagar (or at Park 63, if you live there). The owner can explain the 2-day trial, confirm availability, and help you choose a centre, batch and format. Choosing a batch on the website starts an enquiry. Your place is confirmed when the centre owner confirms it."),
     ("payments", "Ask before paying",
      "Ask the centre owner about fees, what the class includes, payment, cancellations, missed classes, rescheduling, and any refund arrangements before you enrol or pay. The owner can explain what applies to your chosen batch or arrangement."),
     ("participation", "Taking part in classes",
@@ -46,7 +46,7 @@ PRIVACY_TA = [
 
 TERMS_TA = [
     ("trial", "அறிமுக வகுப்பு அல்லது சேர்க்கை பற்றி கேளுங்கள்",
-     "WhatsApp, தொலைபேசி அல்லது எஸ்.எஸ்.எம். நகர், பார்க் 63 மையங்களில் நேரில் உரிமையாளரிடம் கேளுங்கள். இரண்டு நாள் அறிமுக வகுப்பு, காலியிடங்கள், மையம், நேரம் மற்றும் வகுப்பு முறையை உரிமையாளர் விளக்குவார். இணையதளத்தில் நேரத்தைத் தேர்ந்தெடுப்பது ஒரு விசாரணையே. உரிமையாளர் உறுதி செய்த பிறகுதான் உங்களுக்கு இடம் ஒதுக்கப்படும்."),
+     "WhatsApp, தொலைபேசி அல்லது எஸ்.எஸ்.எம். நகர் மையத்தில் (பார்க் 63-இல் வசிப்பவர்கள் அங்கும்) நேரில் உரிமையாளரிடம் கேளுங்கள். இரண்டு நாள் அறிமுக வகுப்பு, காலியிடங்கள், மையம், நேரம் மற்றும் வகுப்பு முறையை உரிமையாளர் விளக்குவார். இணையதளத்தில் நேரத்தைத் தேர்ந்தெடுப்பது ஒரு விசாரணையே. உரிமையாளர் உறுதி செய்த பிறகுதான் உங்களுக்கு இடம் ஒதுக்கப்படும்."),
     ("payments", "பணம் செலுத்துவதற்கு முன் கேளுங்கள்",
      "கட்டணம், அதில் உள்ள சேவைகள், வகுப்பை ரத்து செய்தல், தவறவிட்ட வகுப்பு, நேர மாற்றம் மற்றும் பணத்தைத் திரும்பப் பெறுவது குறித்து சேர்வதற்கு முன் உரிமையாளரிடம் கேளுங்கள். நீங்கள் தேர்ந்தெடுக்கும் வகுப்புக்கு என்ன பொருந்தும் என்பதை அவர் விளக்குவார்."),
     ("participation", "வகுப்பில் பங்கேற்பது",

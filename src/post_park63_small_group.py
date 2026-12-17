@@ -5,9 +5,9 @@ Built from the three Park 63 photos (ima44-46) and facts already on the site:
 the room at Tower 20, the one 5:30-6:30 am batch, Surekha and her number, the
 shape of the hour, the 2-day trial and the monthly plans yas set on
 17 December. On purpose, nothing else: no group size, because none was given;
-no claim that the complex is gated or that the class is residents-only,
-because the site has said since October that anyone may come; no names of the
-people in the photos.
+no claim that the complex is gated; no names of the people in the photos.
+yas confirmed the same day that Park 63 is for Park 63 residents only and that
+online classes are open to everyone, so the post now says so.
 """
 
 LINK = 'class="text-blue font-medium hover:underline"'
@@ -32,7 +32,7 @@ def make(para, bullets, photo):
                        "neighbours on the mats, and a teacher with time for each of them."),
         "photo": "ima46",
         "short": [
-            "One batch inside the Park 63 complex: 5:30 to 6:30 am, Monday to Friday.",
+            "One batch inside the Park 63 complex, for Park 63 residents only: 5:30 to 6:30 am, Monday to Friday.",
             "The group is kept small, so the teacher can watch and adjust each person.",
             f"Monthly plans: {RS}1,999 per person, or {RS}3,799 for two from the same home.",
         ],
@@ -72,7 +72,8 @@ def make(para, bullets, photo):
              + photo("ima44", "Savasana to close the hour.")),
 
             ("Who it suits", bullets(
-                "<strong>People who live in Park&nbsp;63.</strong> The room is a short "
+                "<strong>People who live in Park&nbsp;63.</strong> The batch is for "
+                "residents only. The room is a short "
                 "walk from home, and the class is over before the working day begins.",
                 "<strong>Beginners.</strong> Nobody is pushed into a pose they are not "
                 "ready for, and in a small group the teacher can show you each one.",
@@ -80,7 +81,7 @@ def make(para, bullets, photo):
                 "in a busy class.",
                 "<strong>Two people from the same home.</strong> There is a plan for two "
                 "people who live together.")
-             + para("If you live elsewhere in New Perungalathur, SSM Nagar runs four "
+             + para("If you live elsewhere, SSM Nagar is open to everyone and runs four "
                     "batches a day, and every batch is also available online. "
                     + a("yoga-new-perungalathur-ssm-nagar-or-park-63.html",
                         "SSM Nagar or Park 63?")

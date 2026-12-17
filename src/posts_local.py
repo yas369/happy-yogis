@@ -75,7 +75,8 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
         ("2. What times are there?",
          "Monday to Friday, 5:30 am to 7:00 pm. At SSM Nagar the batches are "
          "5:30&ndash;6:15 am, 6:15&ndash;7:15 am, 10:00&ndash;11:00 am (ladies "
-         "only) and 5:00&ndash;6:00 pm. Park 63 runs 5:30&ndash;6:30 am. We are "
+         "only) and 5:00&ndash;6:00 pm. Park 63 runs 5:30&ndash;6:30 am, for "
+         "Park 63 residents only. We are "
          "closed on Saturdays, Sundays and public holidays."),
         ("3. Can I try before I commit?",
          "Yes. " + TRIAL),
@@ -89,7 +90,7 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
          + cite("nccih_safe", "NCCIH") + "."),
         ("7. Is there an online option?",
          "Yes. Online classes run at all four times, from either centre, and "
-         "you can switch between online and in person."),
+         "are open to everyone. You can switch between online and in person."),
         ("8. What do I need to bring?",
          "A mat for the trial. Once you join you can leave it at the centre, "
          "and every student gets a Happy Yogis t-shirt."),
@@ -169,7 +170,7 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
      "meta": ("Early morning yoga near Perungalathur station: 5:30 am batches at "
               "SSM Nagar and Park 63, Monday to Friday, in New Perungalathur."),
      "short": [
-        "Three early batches: 5:30 and 6:15 am at SSM Nagar, 5:30 am at Park 63.",
+        "Three early batches: 5:30 and 6:15 am at SSM Nagar, 5:30 am at Park 63 for its residents.",
         "Both centres are close to the railway station area.",
         "Online is there for the mornings you cannot get out.",
      ],
@@ -179,7 +180,7 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
             "which suits anyone who needs to be out of the door by seven. The "
             "6:15&ndash;7:15 am batch is our busiest hour, with a mix of "
             "ages and abilities. At Park 63, Surekha teaches 5:30&ndash;6:30 "
-            "am. All of this runs Monday to Friday.")
+            "am for Park 63 residents. All of this runs Monday to Friday.")
        + photo("ima6", "Students holding tree pose together.")),
 
       ("Where we are",
@@ -218,7 +219,8 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
      "body": [
       ("Two centres in New Perungalathur",
        para("We teach from SSM Nagar and from Park 63, both in New "
-            "Perungalathur and close to the station area. For the full "
+            "Perungalathur and close to the station area. SSM Nagar is open "
+            "to everyone; Park 63 is for its residents. For the full "
             "picture, including hours, see our page on " + PERU + ".")
        + photo("ima1", CAP1)),
 
@@ -253,7 +255,7 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
      "meta": ("Yoga in New Perungalathur: SSM Nagar or Park 63? Batches, "
               "teachers, addresses and phone numbers for both centres."),
      "short": [
-        "SSM Nagar has four batches; Park 63 has one, at 5:30 am.",
+        "SSM Nagar has four batches; Park 63 has one, at 5:30 am, for residents.",
         "Karthika teaches at SSM Nagar; Surekha teaches at Park 63.",
         "Both are in New Perungalathur and close to the station area.",
      ],
@@ -272,16 +274,17 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
       ("Park 63",
        para("Address: Yoga Room, Tower 20, Park 63, Sriram Apartments, New "
             "Perungalathur. Surekha teaches 5:30&ndash;6:30 am, Monday to "
-            "Friday. Phone "
+            "Friday, for Park 63 residents only. Phone "
             "<a href=\"tel:+919025629706\" " + LINK + ">+91 90256 29706</a>. "
             "<a href=\"https://maps.app.goo.gl/rk2vP6Sfuvw3FS347\" "
             "target=\"_blank\" rel=\"noopener\" " + LINK + ">Directions</a>. "
             "More in our " + PARK + " post.")),
 
       ("How to choose",
-       para("If you live in Park 63 or nearby, the 5:30 am batch there saves "
-            "you the journey. If you need a mid-morning, evening or ladies-only "
-            "hour, SSM Nagar is where those run. If you are unsure, message "
+       para("If you live in Park 63, the 5:30 am batch there saves you the "
+            "journey; it is for residents only. Everyone else comes to SSM "
+            "Nagar, which is also where the mid-morning, evening and "
+            "ladies-only hours run, or joins online. If you are unsure, message "
             "us on WhatsApp and we will help you pick a batch.")
        + photo("ima5", CAP5)),
 
@@ -382,7 +385,7 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
       ("Our own answer",
        para("Karthika has practised and taught for more than ten years and "
             "takes every batch at SSM Nagar; Surekha teaches the 5:30 am "
-            "batch at Park 63. " + TRIAL)),
+            "batch for Park 63 residents. " + TRIAL)),
      ],
      "related": ("private-yoga-instructor-or-group-class.html",
                  "Private yoga instructor or a small group class?",
@@ -585,8 +588,8 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
       ("Find a class and a time that works",
        para("At Happy Yogis, women can join the ladies-only 10:00&ndash;11:00 am "
             "batch at SSM Nagar or the mixed morning and evening batches. The "
-            "Park 63 centre has an early-morning batch, and online sessions are "
-            "also available. See " + a("yoga-classes-near-me-for-women-chennai.html",
+            "Park 63 centre has an early-morning batch for its residents, and "
+            "online sessions are open to everyone. See " + a("yoga-classes-near-me-for-women-chennai.html",
             "the guide to women's yoga classes") + " and "
             + a("yoga-classes-perungalathur.html", "centre details") + ".")
        + para("If you are new to yoga, read " + FIRST + " and ask about the "

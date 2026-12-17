@@ -121,8 +121,9 @@ FAQS = [
      "t-shirt to wear to class."),
     ("Can I switch between online and in-person?",
      "Yes. We teach both, and students move between them as their week allows "
-     "&mdash; online sign-ups can come to the centre instead, and the other "
-     "way round."),
+     "&mdash; online sign-ups can come to SSM Nagar instead, and the other "
+     "way round. Online classes are open to everyone; the Park 63 room is for "
+     "Park 63 residents only."),
     ("Are the classes in Tamil or English?",
      "Both. Instructions are given in whichever language the batch is comfortable with."),
     ("Do you teach men as well as women?",
@@ -282,6 +283,7 @@ CENTRES = [
         "phone_text": "+91 99942 47450",
         "phone_href": "tel:+919994247450",
         "batches": "All four batches, Monday to Friday",
+        "access": "Open to everyone",
         "geo": (12.8938068, 80.1131382),
         "maps": ("https://www.google.com/maps/search/?api=1"
                  "&query=SSM+Nagar+New+Perungalathur+Chennai"),
@@ -295,6 +297,8 @@ CENTRES = [
         "phone_text": "+91 90256 29706",
         "phone_href": "tel:+919025629706",
         "batches": "The 5:30 &ndash; 6:30 am batch, Monday to Friday",
+        # yas, 17 December 2026: Park 63 residents only; online is for everyone.
+        "access": "For Park 63 residents only",
         # Still no coordinates. Google serves its map page as a JavaScript
         # shell, so the listing gives a verified URL but no lat/lng, and a
         # guessed one is worse than none. The pin in the link is the centre's
@@ -378,7 +382,8 @@ def branch_node():
         "name": "Happy Yogis Yoga Centre \u2013 Park63",
         "description": ("The second Happy Yogis centre, open since 21 October 2026, in "
                         "the yoga room at Tower 20, Park 63, New "
-                        "Perungalathur. One morning batch in person, 5:30 to 6:30 am."),
+                        "Perungalathur. One morning batch in person, 5:30 to 6:30 am, "
+                        "for Park 63 residents only."),
         "url": f"{BASE}/",
         "parentOrganization": {"@id": f"{BASE}/#business"},
         "address": address_node(c),

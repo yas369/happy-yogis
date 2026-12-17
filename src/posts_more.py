@@ -408,9 +408,9 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
             "own complex, there is no commute to lose, no autorickshaw to "
             "find at half past five, and no reason the rain should end your "
             "week.",
-            "You do not have to live there to come. If the 5:30 hour suits "
-            "you and Park&nbsp;63 is the easier of the two to reach, it is "
-            "open to you.")),
+            "The batch is for Park&nbsp;63 residents only. If you live "
+            "elsewhere, the SSM Nagar centre is open to everyone, and every "
+            "batch is also taught online.")),
 
       ("It is the same practice",
        para("Nothing about the teaching changes between the two rooms. The "
@@ -468,7 +468,8 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
             "work running late, to a child needing something. A 5:30 class "
             "competes with sleep, and that is a fight you can settle once by "
             "going to bed earlier, rather than every single evening.",
-            "For a batch inside the complex it matters even more. There is no "
+            "The batch is for the people who live in Park&nbsp;63, and for a "
+            "batch inside the complex it matters even more. There is no "
             "journey to fail.")),
 
       ("Your body at 5:30",
@@ -499,8 +500,9 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
        para("Then come to SSM Nagar instead. There are four batches there, "
             "Monday to Friday, including a ladies-only hour mid-morning and "
             "an evening batch that a lot of school and college students use. "
-            "Park&nbsp;63 is an extra room, not a replacement &mdash; pick "
-            "whichever hour you can actually keep.")),
+            "Park&nbsp;63 is an extra room for its residents, not a "
+            "replacement &mdash; if you live there, pick whichever hour you "
+            "can actually keep.")),
      ],
      "related": ("new-yoga-centre-park-63-perungalathur.html",
                  "A second centre: the yoga room at Park 63",
@@ -578,7 +580,7 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
 
       ("Come and see for yourself",
        para("The yoga room at Tower&nbsp;20, Park&nbsp;63 runs a batch every "
-            "weekday morning, 5:30 to 6:30, taught by Surekha &mdash; call "
+            "weekday morning for Park&nbsp;63 residents, 5:30 to 6:30, taught by Surekha &mdash; call "
             "90256&nbsp;29706. The SSM Nagar centre runs four batches a day, "
             "Monday to Friday, including a ladies-only hour mid-morning.",
             "Both do a 2-day trial. Come for two mornings, do the class, and "

@@ -116,7 +116,7 @@ def centre_cards(level=2):
                             <span class="pill {'pill--blue' if i == 0 else 'pill--quiet'} shrink-0">{T.CENTRE_BADGES[i]}</span>
                         </div>
                         <address class="mt-2 not-italic text-[14.5px] leading-relaxed text-muted">{T.CENTRE_STREETS[i]}</address>
-                        <p class="mt-2 text-[13.5px] text-muted">{T.TAUGHT_BY}: {T.TEACHER_NAMES[i]}</p>
+                        <p class="mt-2 text-[13.5px] text-muted">{T.CENTRE_ACCESS[i]} &middot; {T.TAUGHT_BY}: {T.TEACHER_NAMES[i]}</p>
                         <a href="{c['phone_href']}" class="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-medium underline">{B.icon('phone', 'w-4 h-4')}{c['phone_text']}</a>{maps}
                     </div>
                 </li>""")

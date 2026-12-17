@@ -377,8 +377,8 @@ POSTS = [{
             "We teach from a single hall in SSM Nagar, New Perungalathur "
             "&mdash; just off the GST Road stretch between Tambaram and "
             "Vandalur, close to Perungalathur railway station. A second centre "
-            "opened in October in the yoga room at Tower 20, Park 63, "
-            "a few streets away. No franchise, no other towns.",
+            "for Park 63 residents opened in October in the yoga room at "
+            "Tower 20, Park 63, a few streets away. No franchise, no other towns.",
             'Students travel in from Old Perungalathur, East and West Tambaram, '
             'Selaiyur, Chromepet, Vandalur, Urapakkam, Guduvanchery and Medavakkam. If '
             'you are looking for <a href="yoga-classes-perungalathur.html" '
@@ -669,7 +669,8 @@ POSTS = [{
         ("Coming for a look", para(
             "Batches run Monday to Friday at our hall in SSM Nagar, New Perungalathur, "
             "with a 2-day trial so you can sit in before deciding anything. There is "
-            "also a 5:30 am batch in the yoga room at Tower&nbsp;20, Park&nbsp;63 "
+            "also a 5:30 am batch for Park&nbsp;63 residents in the yoga room at "
+            "Tower&nbsp;20, Park&nbsp;63 "
             "(<a href=\"new-yoga-centre-park-63-perungalathur.html\" "
             "class=\"text-blue font-medium hover:underline\">how it opened</a>). "
             "We teach online as well, for weeks when the road wins. If you are "

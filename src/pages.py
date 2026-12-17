@@ -208,7 +208,7 @@ def centre_cards(level=2):
                             <span class="pill {'pill--blue' if i == 0 else 'pill--quiet'} shrink-0">{'All four batches' if i == 0 else '5:30–6:30 am IST'}</span>
                         </div>
                         <address class="mt-2 not-italic text-[14.5px] leading-relaxed text-muted">{c['street']}, Chennai {c['postal']}</address>
-                        <p class="mt-2 text-[13.5px] text-muted">Taught by {c['teacher']}</p>
+                        <p class="mt-2 text-[13.5px] text-muted">{c['access']} &middot; Taught by {c['teacher']}</p>
                         <a href="{c['phone_href']}" class="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-medium underline">{icon('phone', 'w-4 h-4')}{c['phone_text']}</a>{maps}
                     </div>
                 </li>""")
@@ -810,8 +810,9 @@ def build_index():
                 <p class="mt-4 text-[16px] leading-relaxed text-ink/75">
                     Both are just off the GST Road stretch between Tambaram and Vandalur,
                     close to Perungalathur railway station. SSM Nagar runs all four
-                    batches; the yoga room at Tower&nbsp;20, Park&nbsp;63 has run the
-                    early morning batch since October. Students travel in from the
+                    batches and is open to everyone; the yoga room at Tower&nbsp;20,
+                    Park&nbsp;63 has run an early morning batch for Park&nbsp;63
+                    residents since October. Students travel in from the
                     neighbourhoods nearby, and we teach online for anyone who cannot
                     travel to either.
                 </p>
@@ -870,7 +871,7 @@ LOCATIONS = {
         # It now carries what only it can: both centres, side by side.
         "title": "Yoga Classes in Perungalathur: Two Centres | Happy Yogis",
         "desc": ("Happy Yogis has two centres in New Perungalathur: SSM Nagar with "
-                 "four daily batches, and Park 63 at 5:30 am. Ladies-only batch. "
+                 "four daily batches, and Park 63 at 5:30 am for residents. Ladies-only batch. "
                  "2-day trial."),
         "h1": "Yoga classes in Perungalathur",
         "lede": ("Happy Yogis has two centres in New Perungalathur &mdash; SSM Nagar and "
@@ -880,8 +881,8 @@ LOCATIONS = {
             ("Two centres, both in New Perungalathur",
              "Both are just off the GST Road stretch running down towards Vandalur, "
              "and students walk or ride in from New Perungalathur, Old Perungalathur "
-             "and the streets around. Which one suits you is mostly a question of "
-             "the hour you want."),
+             "and the streets around. SSM Nagar is open to everyone; the Park 63 "
+             "room is for Park 63 residents only, and online classes are open to all."),
             ("SSM Nagar: four batches a day",
              "The original centre, close to Perungalathur railway station, and the "
              "one that runs all four batches: 5:30 to 6:15 am, 6:15 to 7:15 am, a "
@@ -890,7 +891,8 @@ LOCATIONS = {
             ("Park 63: the early morning batch",
              "The yoga room at Tower&nbsp;20, Park&nbsp;63, open since October, runs "
              "one batch &mdash; 5:30 to 6:30 am, Monday to Friday &mdash; taught by "
-             "Surekha. If you live in the complex, there is no journey to fail. "
+             "Surekha, for Park&nbsp;63 residents only. If you live in the complex, "
+             "there is no journey to fail. "
              "<a href=\"new-yoga-centre-park-63-perungalathur.html\" "
              "class=\"text-blue font-medium hover:underline\">Read how it opened</a>."),
             ("Who practises here",
@@ -1004,7 +1006,7 @@ def build_location(slug, cfg):
     centres = "\n".join(f"""                <div>
                     <p class="font-medium text-ink">{c['name']} &middot; {'all four batches' if c['key'] == 'ssm' else '5:30 am'}</p>
                     <address class="not-italic text-muted mt-1">{c['street']}, Chennai {c['postal']}</address>
-                    <p class="text-muted mt-1.5">Taught by {c['teacher']}</p>
+                    <p class="text-muted mt-1.5">{c['access']} &middot; Taught by {c['teacher']}</p>
                     <a href="{c['maps']}" target="_blank" rel="noopener"
                        class="mt-2 py-1 inline-flex items-center gap-1.5 font-medium text-blue hover:underline">
                         Get directions {icon('arrow-up-right', 'w-4 h-4')}
