@@ -82,54 +82,6 @@ def _plans(tamil):
     ]
 
 
-def _compare(tamil):
-    """How the plans differ, from the same facts the cards and the timetable
-    show. Nothing here is new: prices from _plans(), batch lengths from
-    content.BATCHES and discovery.PARK, one-on-one terms from yas (17 Dec)."""
-    t = _t(tamil)
-    month = t("/ மாதம்", "/ month")
-    group = t("குழு வகுப்பு, 45–60 நிமிடம்", "Group batch, 45–60 min")
-    solo = t("நீங்களும் ஆசிரியரும் மட்டும், 50 நிமிடம்", "Just you and the teacher, 50 min")
-    where_g = t("எஸ்.எஸ்.எம். நகர், பார்க் 63 (குடியிருப்போர் மட்டும்) அல்லது ஆன்லைன்",
-                "SSM Nagar, Park 63 (residents only) or online")
-    where_o = t("ஆன்லைன்", "Online")
-    when_g = t("வகுப்பு நேர அட்டவணைப்படி", "Set batch times")
-    when_o = t("உங்களுக்கு வசதியான நேரம்", "A time that suits you")
-    rows = [
-        (t("குழு, 1 நபர்", "Group, 1 person"), "1,799", "", t("வாரத்தில் 5 நாள்", "5 days a week"), group, when_g, where_g),
-        (t("ஒரே வீட்டிலிருந்து 2 பேர்", "2 from the same home"), "3,449", t(f"{RUPEE}149 சேமிப்பு", f"Save {RUPEE}149"),
-         t("வாரத்தில் 5 நாள்", "5 days a week"), group, when_g, where_g),
-        (t("ஒரே வீட்டிலிருந்து 3 பேர்", "3 from the same home"), "5,099", t(f"{RUPEE}298 சேமிப்பு", f"Save {RUPEE}298"),
-         t("வாரத்தில் 5 நாள்", "5 days a week"), group, when_g, where_g),
-        (t("ஒருவருக்கு ஒருவர், 3 நாள்", "One-on-one, 3 days"), "5,999", "", t("வாரத்தில் 3 நாள்", "3 days a week"), solo, when_o, where_o),
-        (t("ஒருவருக்கு ஒருவர், 5 நாள்", "One-on-one, 5 days"), "6,499", "", t("வாரத்தில் 5 நாள்", "5 days a week"), solo, when_o, where_o),
-    ]
-    heads = (t("திட்டம்", "Plan"), t("கட்டணம்", "Price"), t("நாட்கள்", "Days"),
-             t("வகுப்பு", "Class"), t("நேரம்", "Time"), t("எங்கே", "Where"))
-    body = []
-    for name, price, save, days, kind, when, where in rows:
-        save_html = f'<span class="pl-tag">{save}</span>' if save else ""
-        body.append(f'''<tr>
-                            <th scope="row">{name}</th>
-                            <td data-l="{heads[1]}"><span class="pl-cmp__price">{RUPEE}{price}</span> <span class="pl-cmp__per">{month}</span>{save_html}</td>
-                            <td data-l="{heads[2]}">{days}</td>
-                            <td data-l="{heads[3]}">{kind}</td>
-                            <td data-l="{heads[4]}">{when}</td>
-                            <td data-l="{heads[5]}">{where}</td>
-                        </tr>''')
-    th = "".join(f'<th scope="col">{h}</th>' for h in heads)
-    title = t("திட்டங்களுக்கு இடையிலான வேறுபாடு", "How the plans differ")
-    return f'''<div class="pl-cmp">
-                    <h3 class="pl-cmp__h">{title}</h3>
-                    <div class="pl-cmp__wrap">
-                    <table class="pl-cmp__t">
-                        <thead><tr>{th}</tr></thead>
-                        <tbody>{"".join(body)}</tbody>
-                    </table>
-                    </div>
-                </div>'''
-
-
 def _chip(group, value, label, sub="", pressed=False, extra=""):
     """A tap-to-pick chip. The WhatsApp message reads only the <span>."""
     small = f"<small>{sub}</small>" if sub else ""
@@ -301,7 +253,6 @@ def plans_section(tamil=False):
                     <p class="pl-fine">{india}</p>
                 </div>
 
-                {_compare(tamil)}
 
                 <div class="pl-builder card" data-enhanced hidden>
                     <div class="pl-flow" data-pl-flow="group" hidden>

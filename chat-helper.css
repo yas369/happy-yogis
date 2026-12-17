@@ -65,6 +65,8 @@
 .ch__chip:hover { background: rgba(255, 106, 0, .1); }
 .ch__chip--wa { border-color: #17843F; background: #17843F; color: #fff; }
 .ch__chip--wa:hover { background: #126B33; }
+.ch__chip--back { border-color: var(--line, #D3E0EA); color: var(--muted, #5A6B7B); }
+.ch__chip--back:hover { background: rgba(16, 38, 58, .05); }
 .ch__chip:focus-visible, .ch__close:focus-visible, .ch__send:focus-visible, .ch__field input:focus-visible {
     outline: 2px solid var(--saffron, #FF6A00); outline-offset: 2px;
 }
@@ -80,9 +82,11 @@
 .ch__err { margin: 0; font-size: .85rem; color: #B3261E; }
 .ch__err:empty { display: none; }
 .ch__send {
-    min-height: 44px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer;
+    min-height: 44px; padding: 0 1.2rem; border: 0; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer;
     background: var(--saffron, #FF6A00); color: #fff;
 }
 .ch__send:hover { background: #E85F00; }
 .ch__send:disabled { opacity: .7; cursor: progress; }
+.ch__row { display: flex; gap: .5rem; align-items: center; }
+.ch__row .ch__send { flex: 1; }
 .ch__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

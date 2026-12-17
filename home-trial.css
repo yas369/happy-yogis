@@ -385,34 +385,6 @@ html:not(.js) .pl-card__pick { display: none; }
 .pl-same { display: flex; align-items: flex-start; gap: .5rem; margin: 0; font-size: .92rem; line-height: 1.5; color: var(--ink); }
 .pl-same svg { flex: 0 0 auto; margin-top: .2rem; color: #1E6B3A; }
 
-/* How the plans differ (plans.py _compare). A table from 760px; below that
-   each plan is its own small card with labelled lines. */
-.pl-cmp { display: grid; gap: .8rem; }
-.pl-cmp__h { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--ink); }
-.pl-cmp__t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; line-height: 1.45; color: var(--ink); }
-.pl-cmp__t th, .pl-cmp__t td { text-align: start; vertical-align: top; }
-.pl-cmp__price { font: 700 1.25rem/1.1 'DM Sans', system-ui, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
-.pl-cmp__price .pl-rs { color: var(--saffron); }
-.pl-cmp__per { font-size: .8rem; color: var(--muted); white-space: nowrap; }
-.pl-cmp__t .pl-tag { margin-inline-start: .4rem; }
-@media (min-width: 760px) {
-    .pl-cmp__wrap { background: var(--card, #fff); border: 1.5px solid var(--line); border-radius: 1rem; overflow: hidden; }
-    .pl-cmp__t thead th { padding: .75rem .9rem; font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--sand); }
-    .pl-cmp__t tbody th, .pl-cmp__t tbody td { padding: .8rem .9rem; border-top: 1px solid var(--line); }
-    .pl-cmp__t tbody th { font-weight: 600; }
-    .pl-cmp__t tbody tr:nth-child(4) th, .pl-cmp__t tbody tr:nth-child(4) td { border-top: 2px solid var(--saffron); }
-}
-@media (max-width: 759.98px) {
-    .pl-cmp__t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .pl-cmp__t, .pl-cmp__t tbody, .pl-cmp__t tr, .pl-cmp__t th, .pl-cmp__t td { display: block; }
-    .pl-cmp__t tbody { display: grid; gap: .6rem; }
-    .pl-cmp__t tr { padding: .85rem 1rem; background: var(--card, #fff); border: 1.5px solid var(--line); border-radius: .9rem; }
-    .pl-cmp__t tbody th { font-weight: 600; font-size: .98rem; margin-bottom: .35rem; }
-    .pl-cmp__t td { display: grid; grid-template-columns: 5.2rem 1fr; gap: .6rem; padding: .18rem 0; }
-    .pl-cmp__t td::before { content: attr(data-l); font-size: .78rem; color: var(--muted); padding-top: .1rem; }
-    .pl-cmp__t td:first-of-type { align-items: baseline; }
-}
-
 /* Happy sale banner over the plan cards (plans.py _sale). */
 .pl-sale {
     display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin: 0;

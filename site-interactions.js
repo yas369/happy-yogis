@@ -608,6 +608,51 @@ if (chat && chatOpener) {
     const waBase = chatOpener.href.split('?')[0];
     const waLink = (text) => `${waBase}?text=${encodeURIComponent(text)}`;
     let panel, log, choices, state = {};
+    // Every step the visitor reaches is remembered, so Back can return to the
+    // one before: the chat is cut back to where that step began and redrawn.
+    let steps = [];
+    const go = (fn) => {
+        steps.push({fn, at: log.children.length, state: {...state}});
+        fn();
+    };
+    const back = () => {
+        steps.pop();
+        const prev = steps[steps.length - 1];
+        if (!prev) return restart();
+        while (log.children.length > prev.at) log.lastChild.remove();
+        state = {...prev.state};
+        prev.fn();
+    };
+    const restart = () => {
+        steps = [];
+        state = {};
+        log.replaceChildren();
+        go(start);
+    };
+    const backButton = () => {
+        const b = el('button', 'ch__chip ch__chip--back', w.back);
+        b.type = 'button';
+        b.addEventListener('click', back);
+        return b;
+    };
+
+    // Limits, so the form can't be used to flood the centre's sheet and inbox:
+    // one send a minute, three a day from one browser. The sheet's script
+    // keeps its own limits too, since anything in the browser can be skipped.
+    const SENT_KEY = 'hy-chat-sent';
+    const sentTimes = () => {
+        try {
+            const day = Date.now() - 864e5;
+            return (JSON.parse(localStorage.getItem(SENT_KEY)) || []).filter((n) => n > day);
+        } catch (e) { return []; }
+    };
+    const noteSent = () => {
+        try { localStorage.setItem(SENT_KEY, JSON.stringify([...sentTimes(), Date.now()])); } catch (e) { /* private mode */ }
+    };
+    const limited = () => {
+        const times = sentTimes();
+        return times.length >= 3 || (times.length && Date.now() - times[times.length - 1] < 6e4);
+    };
 
     const el = (tag, cls, text) => {
         const node = document.createElement(tag);
@@ -645,11 +690,13 @@ if (chat && chatOpener) {
                 chip.addEventListener('click', () => {
                     say(label, 'me');
                     choices.replaceChildren();
-                    action();
+                    if (action === restart) return restart();
+                    go(action);
                 });
             }
             choices.append(chip);
         });
+        if (steps.length > 1) choices.append(backButton());
         const first = choices.querySelector('button, a');
         if (first && panel && !panel.hidden) first.focus({preventScroll: true});
     }
@@ -674,8 +721,6 @@ if (chat && chatOpener) {
     }
 
     function start() {
-        state = {};
-        log.replaceChildren();
         say(w.hello);
         ask([[w.oGroup, group], [w.oSolo, solo], [w.oAbroad, abroad], [w.oUnsure, unsure],
             [w.oAsk, waLink(w.waAsk)]]);
@@ -736,7 +781,7 @@ if (chat && chatOpener) {
 
     function next() {
         say(w.next);
-        ask([[w.aWa, waLink(message())], [w.aCall, () => form(w.callIntro)], [w.aRestart, start]]);
+        ask([[w.aWa, waLink(message())], [w.aCall, () => form(w.callIntro)], [w.aRestart, restart]]);
     }
 
     function unsure() {
@@ -744,28 +789,41 @@ if (chat && chatOpener) {
         form(w.unsure);
     }
 
-    function field(name, label, type, auto) {
+    function field(name, label, type, auto, max) {
         const wrap = el('label', 'ch__field');
         wrap.append(el('span', '', label));
         const input = el('input');
         input.name = name;
         input.type = type;
         input.autocomplete = auto;
-        if (type === 'tel') input.inputMode = 'tel';
+        input.maxLength = max;
         wrap.append(input);
         return [wrap, input];
     }
 
+    function waChip() {
+        const wa = el('a', 'ch__chip ch__chip--wa', w.aWa);
+        wa.href = state.kind && state.kind !== 'unsure' ? waLink(message()) : waLink(w.waAsk);
+        wa.target = '_blank';
+        wa.rel = 'noopener';
+        return wa;
+    }
+
     function form(intro) {
+        if (limited()) {
+            say(w.limit);
+            choices.replaceChildren(waChip(), backButton());
+            return;
+        }
         say(intro);
         const f = el('form', 'ch__form');
         f.noValidate = true;
-        const [nameWrap, name] = field('name', w.fName, 'text', 'name');
         const away = state.kind === 'abroad';
-        const [phoneWrap, phone] = field('phone', away ? w.fPhoneAbroad : w.fPhone, 'tel', 'tel');
-        const [emailWrap, email] = field('email', w.fEmail, 'email', 'email');
+        // One box takes a phone number or an email, whichever the visitor has.
+        const [contactWrap, contact] = field('contact', away ? w.fContactAbroad : w.fContact, 'text', 'on', 80);
+        const [nameWrap, name] = field('name', w.fName, 'text', 'name', 60);
         // Students abroad also give their country, so the centre knows the time zone.
-        const [countryWrap, country] = away ? field('country', w.fCountry, 'text', 'country-name') : [null, null];
+        const [countryWrap, country] = away ? field('country', w.fCountry, 'text', 'country-name', 40) : [null, null];
         // A box people never see; bots fill it in and the sheet ignores them.
         const trap = el('input');
         trap.name = 'website';
@@ -782,47 +840,53 @@ if (chat && chatOpener) {
         const policy = el('a', '', w.privacyLink);
         policy.href = w.privacyHref;
         fine.append(policy);
-        f.append(nameWrap, ...(away ? [countryWrap] : []), phoneWrap, emailWrap, trapWrap, el('p', 'ch__hint', w.fHint), err, send, fine);
+        const row = el('div', 'ch__row');
+        row.append(send, backButton());
+        f.append(contactWrap, ...(away ? [countryWrap] : []), nameWrap, trapWrap, err, row, fine);
         choices.replaceChildren(f);
-        phone.focus({preventScroll: true});
+        contact.focus({preventScroll: true});
+        const shownAt = Date.now();
 
         f.addEventListener('submit', (event) => {
             event.preventDefault();
-            const p = phone.value.trim();
-            const e = email.value.trim();
-            const digits = p.replace(/\D/g, '');
             err.textContent = '';
+            const v = contact.value.trim();
             const c = country ? country.value.trim() : '';
+            const isEmail = v.includes('@');
+            const digits = v.replace(/\D/g, '');
+            if (!v) { err.textContent = w.eNone; contact.focus(); return; }
+            if (isEmail && !/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.textContent = w.eEmail; contact.focus(); return; }
+            if (!isEmail && (!/^[\d\s+().-]+$/.test(v) || digits.length < (away ? 8 : 10) || digits.length > 15)) {
+                err.textContent = w.ePhone; contact.focus(); return;
+            }
             if (away && !c) { err.textContent = w.eCountry; country.focus(); return; }
-            if (!p && !e) { err.textContent = w.eNone; return; }
-            if (p && digits.length < (away ? 8 : 10)) { err.textContent = w.ePhone; phone.focus(); return; }
-            if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = w.eEmail; email.focus(); return; }
+            const finish = () => {
+                noteSent();
+                choices.replaceChildren();
+                say(w.done);
+                steps = [];
+                ask([[w.aRestart, restart]]);
+            };
+            // Filled in faster than a person can type, or the hidden box is
+            // filled: thank them and send nothing.
+            if (trap.value || Date.now() - shownAt < 1500) return finish();
+            if (limited()) { err.textContent = w.limit; return; }
             send.disabled = true;
             send.textContent = w.sending;
             const body = new URLSearchParams({
-                name: name.value.trim(), phone: p, email: e, plan: planText(),
+                name: name.value.trim(), phone: isEmail ? '' : v, email: isEmail ? v : '', plan: planText(),
                 centre: state.centre || '', lang: document.documentElement.lang || '',
-                note: (c ? `Country: ${c}. ` : '') + 'Page: ' + location.pathname, website: trap.value,
+                note: (c ? `Country: ${c}. ` : '') + 'Page: ' + location.pathname, website: '',
             });
             // Apps Script answers from another domain without CORS headers,
             // so the reply is opaque; a network failure is all we can see.
             fetch(endpoint, {method: 'POST', mode: 'no-cors', body})
-                .then(() => {
-                    choices.replaceChildren();
-                    say(w.done);
-                    ask([[w.aRestart, start]]);
-                })
+                .then(finish)
                 .catch(() => {
                     send.disabled = false;
                     send.textContent = w.fSend;
                     err.textContent = w.fail;
-                    if (!f.querySelector('.ch__chip--wa')) {
-                        const wa = el('a', 'ch__chip ch__chip--wa', w.aWa);
-                        wa.href = state.kind && state.kind !== 'unsure' ? waLink(message()) : waLink(w.waAsk);
-                        wa.target = '_blank';
-                        wa.rel = 'noopener';
-                        f.append(wa);
-                    }
+                    if (!f.querySelector('.ch__chip--wa')) f.append(waChip());
                 });
         });
     }
@@ -848,7 +912,7 @@ if (chat && chatOpener) {
         panel.append(head, log, choices);
         panel.addEventListener('keydown', (event) => { if (event.key === 'Escape') hide(); });
         chat.append(panel);
-        start();
+        restart();
     }
 
     function show() {

@@ -455,12 +455,6 @@ def build_index():
                 </div>
             </div>
 
-            <div class="mt-12 lg:mt-14 reveal">
-                <a href="{wa(TRIAL_MSG)}" target="_blank" rel="noopener"
-                   class="inline-flex items-center px-5 py-3 bg-ink text-white font-medium rounded hover:bg-blue transition-colors">
-                    {T.BOOK_TRIAL}
-                </a>
-            </div>
         </div>
     </section>
 
