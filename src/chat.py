@@ -24,7 +24,7 @@ CHAT_ENDPOINT = ("https://script.google.com/macros/s/AKfycbyhp_6RJBN65mGeNdfNcHL
 
 
 def _words(tamil):
-    from plans import PRICES as P  # plans imports build, so import late
+    from plans import PRICES as P, ABROAD as A  # plans imports build, so import late
     t = (lambda ta, en: ta) if tamil else (lambda ta, en: en)
     week = t("வாரத்தில் 5 நாள், திங்கள் முதல் வெள்ளி.", "Classes run 5 days a week, Monday to Friday.")
     return dict(
@@ -35,6 +35,7 @@ def _words(tamil):
                 "Hi! I can help you pick a plan. What are you looking for?"),
         oGroup=t("குழு வகுப்புகள்", "Group classes"),
         oSolo=t("ஒருவருக்கு ஒருவர், ஆன்லைன்", "One-on-one, online"),
+        oAbroad=t("இந்தியாவுக்கு வெளியே இருக்கிறேன்", "I live outside India"),
         oUnsure=t("இன்னும் தெரியவில்லை", "Not sure yet"),
         oAsk=t("ஒரு கேள்வி கேட்க வேண்டும்", "I have a question"),
         where=t("எங்கே சேர விரும்புகிறீர்கள்?", "Where would you like to join?"),
@@ -60,6 +61,30 @@ def _words(tamil):
         rd5=t(f"வாரத்தில் 5 நாளுக்கு மாதம் ₹{P['o5']}. ஒவ்வொரு வகுப்பும் 50 நிமிடம், ஆன்லைனில், உங்களுக்கு வசதியான நேரத்தில்.",
               f"That's ₹{P['o5']} a month for 5 days a week. Each class is 50 minutes, online, at a time that suits you."),
         india=t("இந்தக் கட்டணங்கள் இந்தியாவில் உள்ளவர்களுக்கு.", "These prices are for students in India."),
+        # Students who live outside India (plans.ABROAD): one-on-one only, USD.
+        abIntro=t("இந்தியாவுக்கு வெளியே இருப்பவர்களுக்கு ஒருவருக்கு ஒருவர் ஆன்லைன் வகுப்புகள், உங்கள் நேரத்துக்கு ஏற்ப. "
+                  "கட்டணம் அமெரிக்க டாலரில். எதைத் தேர்வு செய்கிறீர்கள்?",
+                  "For students outside India, classes are one-on-one and online, at times set around you. "
+                  "Prices are in US dollars. Which would you like?"),
+        abT=t(f"அறிமுகத் தொகுப்பு, 2 வகுப்புகள் · ${A['trial']}", f"Trial pack, 2 classes · ${A['trial']}"),
+        ab3=t(f"வாரத்தில் 3 நாள் · மாதம் ${A['o3']}", f"3 days a week · ${A['o3']} a month"),
+        ab5=t(f"வாரத்தில் 5 நாள் · மாதம் ${A['o5']}", f"5 days a week · ${A['o5']} a month"),
+        rabT=t(f"அறிமுகத் தொகுப்பு: 2 ஒருவருக்கு ஒருவர் வகுப்புகள், ${A['trial']}. ஒருவருக்கு ஒரு முறை மட்டும்.",
+               f"The trial pack is 2 one-on-one classes for ${A['trial']}. It's one per student."),
+        rab3=t(f"வாரத்தில் 3 நாளுக்கு மாதம் ${A['o3']}, ஒருவருக்கு ஒருவர், ஆன்லைனில்.",
+               f"That's ${A['o3']} a month for 3 days a week, one-on-one and online."),
+        rab5=t(f"வாரத்தில் 5 நாளுக்கு மாதம் ${A['o5']}, ஒருவருக்கு ஒருவர், ஆன்லைனில்.",
+               f"That's ${A['o5']} a month for 5 days a week, one-on-one and online."),
+        pabT=t("அறிமுகத் தொகுப்பு, 2 வகுப்புகள்", "Trial pack, 2 classes"),
+        pab3=t("வாரத்தில் 3 நாள்", "3 days a week"), pab5=t("வாரத்தில் 5 நாள்", "5 days a week"),
+        priceAbT=f"${A['trial']}", priceAb3=f"${A['o3']}", priceAb5=f"${A['o5']}",
+        pAbroad=t("இந்தியாவுக்கு வெளியே, ஒருவருக்கு ஒருவர் ஆன்லைன்", "Outside India, one-on-one online"),
+        waAbroad=t("வணக்கம் Happy Yogis! நான் இந்தியாவுக்கு வெளியே இருக்கிறேன். ஒருவருக்கு ஒருவர் ஆன்லைன் வகுப்புகள் பற்றி அறிய விரும்புகிறேன்.",
+                   "Hello Happy Yogis! I live outside India and I'd like to ask about one-on-one online classes."),
+        wCountry=t("நாடு", "Country"),
+        fCountry=t("உங்கள் நாடு", "Your country"),
+        fPhoneAbroad=t("தொலைபேசி எண் (நாட்டுக் குறியீட்டுடன்)", "Phone number, with country code"),
+        eCountry=t("உங்கள் நாட்டைச் சேர்க்கவும்.", "Please add your country."),
         next=t("அடுத்து என்ன செய்யலாம்?", "What would you like to do next?"),
         aWa=t("WhatsApp-ல் அனுப்பு", "Send on WhatsApp"),
         aCall=t("என்னைத் தொடர்புகொள்ளுங்கள்", "Ask them to call me"),

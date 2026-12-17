@@ -655,6 +655,10 @@ if (chat && chatOpener) {
     }
 
     function message() {
+        if (state.kind === 'abroad') {
+            const price = state.monthly ? `${state.price} ${w.wMonth}` : state.price;
+            return [w.waAbroad, `${w.wPlan}: ${state.plan} (${price})`, `${w.wCountry}: `].join('\n');
+        }
         if (state.kind === 'group') {
             return [w.waGroup, `${w.wCentre}: ${state.centre}`,
                 `${w.wPlan}: ${state.plan} (${state.price} ${w.wMonth})`].join('\n');
@@ -665,6 +669,7 @@ if (chat && chatOpener) {
     function planText() {
         if (state.kind === 'group') return `${w.pGroup}, ${state.plan}, ${state.price}`;
         if (state.kind === 'solo') return `${w.pSolo}, ${state.plan}, ${state.price}`;
+        if (state.kind === 'abroad') return `${w.pAbroad}, ${state.plan}, ${state.price}`;
         return w.pUnsure;
     }
 
@@ -672,7 +677,8 @@ if (chat && chatOpener) {
         state = {};
         log.replaceChildren();
         say(w.hello);
-        ask([[w.oGroup, group], [w.oSolo, solo], [w.oUnsure, unsure], [w.oAsk, waLink(w.waAsk)]]);
+        ask([[w.oGroup, group], [w.oSolo, solo], [w.oAbroad, abroad], [w.oUnsure, unsure],
+            [w.oAsk, waLink(w.waAsk)]]);
     }
 
     function group() {
@@ -712,6 +718,22 @@ if (chat && chatOpener) {
         next();
     }
 
+    // Students who live outside India: one-on-one only, priced in US dollars.
+    function abroad() {
+        state.kind = 'abroad';
+        say(w.abIntro);
+        ask([[w.abT, () => abroadPlan('T', false)], [w.ab3, () => abroadPlan('3', true)],
+            [w.ab5, () => abroadPlan('5', true)]]);
+    }
+
+    function abroadPlan(key, monthly) {
+        state.plan = w['pab' + key];
+        state.price = w['priceAb' + key];
+        state.monthly = monthly;
+        say(w['rab' + key]);
+        next();
+    }
+
     function next() {
         say(w.next);
         ask([[w.aWa, waLink(message())], [w.aCall, () => form(w.callIntro)], [w.aRestart, start]]);
@@ -739,8 +761,11 @@ if (chat && chatOpener) {
         const f = el('form', 'ch__form');
         f.noValidate = true;
         const [nameWrap, name] = field('name', w.fName, 'text', 'name');
-        const [phoneWrap, phone] = field('phone', w.fPhone, 'tel', 'tel');
+        const away = state.kind === 'abroad';
+        const [phoneWrap, phone] = field('phone', away ? w.fPhoneAbroad : w.fPhone, 'tel', 'tel');
         const [emailWrap, email] = field('email', w.fEmail, 'email', 'email');
+        // Students abroad also give their country, so the centre knows the time zone.
+        const [countryWrap, country] = away ? field('country', w.fCountry, 'text', 'country-name') : [null, null];
         // A box people never see; bots fill it in and the sheet ignores them.
         const trap = el('input');
         trap.name = 'website';
@@ -757,7 +782,7 @@ if (chat && chatOpener) {
         const policy = el('a', '', w.privacyLink);
         policy.href = w.privacyHref;
         fine.append(policy);
-        f.append(nameWrap, phoneWrap, emailWrap, trapWrap, el('p', 'ch__hint', w.fHint), err, send, fine);
+        f.append(nameWrap, ...(away ? [countryWrap] : []), phoneWrap, emailWrap, trapWrap, el('p', 'ch__hint', w.fHint), err, send, fine);
         choices.replaceChildren(f);
         phone.focus({preventScroll: true});
 
@@ -767,15 +792,17 @@ if (chat && chatOpener) {
             const e = email.value.trim();
             const digits = p.replace(/\D/g, '');
             err.textContent = '';
+            const c = country ? country.value.trim() : '';
+            if (away && !c) { err.textContent = w.eCountry; country.focus(); return; }
             if (!p && !e) { err.textContent = w.eNone; return; }
-            if (p && digits.length < 10) { err.textContent = w.ePhone; phone.focus(); return; }
+            if (p && digits.length < (away ? 8 : 10)) { err.textContent = w.ePhone; phone.focus(); return; }
             if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = w.eEmail; email.focus(); return; }
             send.disabled = true;
             send.textContent = w.sending;
             const body = new URLSearchParams({
                 name: name.value.trim(), phone: p, email: e, plan: planText(),
                 centre: state.centre || '', lang: document.documentElement.lang || '',
-                note: 'Page: ' + location.pathname, website: trap.value,
+                note: (c ? `Country: ${c}. ` : '') + 'Page: ' + location.pathname, website: trap.value,
             });
             // Apps Script answers from another domain without CORS headers,
             // so the reply is opaque; a network failure is all we can see.

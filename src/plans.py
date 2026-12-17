@@ -32,6 +32,12 @@ RUPEE = '<span class="pl-rs">&#8377;</span>'
 PRICES = dict(g1="1,799", g2="3,449", g3="5,099", save2="149", save3="298",
               o3="5,999", o5="6,499")
 
+# Students who live outside India (yas, 17 Dec 2026): one-on-one only, in US
+# dollars a month, "169 for 3 classes per week and 189 for five days per
+# week", plus a trial pack of 2 classes for $19, one per student. Kept apart
+# from the Indian plans; yas: "Don't mention as foreigners or something."
+ABROAD = dict(trial="19", o3="169", o5="189")
+
 # "Happy sale" banner (yas, 17 Dec 2026: "Happy sale, the prices may get higher
 # after this week"; the end was set as 24 Dec). It ships hidden and the script
 # shows it only until the end of 24 Dec IST, so it never shows a stale sale;
@@ -158,6 +164,42 @@ def _sale(tamil):
             f'<span>{t("டிசம்பர் 24-க்குப் பிறகு கட்டணங்கள் உயரலாம்.", "Prices may go up after Dec 24.")}</span></p>')
 
 
+def _abroad(tamil):
+    """Plans for students who live outside India (see ABROAD). One-on-one
+    online only, in US dollars, each card opening its own WhatsApp message."""
+    t = _t(tamil)
+    A = ABROAD
+    month = t("/ மாதம்", "/ month")
+    hello = t("வணக்கம் Happy Yogis! நான் இந்தியாவுக்கு வெளியே இருக்கிறேன். ஒருவருக்கு ஒருவர் ஆன்லைன் வகுப்புகள் பற்றி அறிய விரும்புகிறேன்.",
+              "Hello Happy Yogis! I live outside India and I'd like to ask about one-on-one online classes.")
+    plan_w, country_w = t("திட்டம்", "Plan"), t("நாடு", "Country")
+    cards = [
+        (t("அறிமுகத் தொகுப்பு", "Trial pack"), A["trial"], "",
+         t("2 ஒருவருக்கு ஒருவர் வகுப்புகள். ஒருவருக்கு ஒரு முறை மட்டும்.", "2 one-on-one classes. One per student."),
+         t(f"அறிமுகத் தொகுப்பு, 2 வகுப்புகள் (${A['trial']})", f"Trial pack, 2 classes (${A['trial']})")),
+        (t("வாரத்தில் 3 நாள்", "3 days a week"), A["o3"], month,
+         t("ஒருவருக்கு ஒருவர், ஆன்லைன்.", "One-on-one, online."),
+         t(f"வாரத்தில் 3 நாள் (மாதம் ${A['o3']})", f"3 days a week (${A['o3']} a month)")),
+        (t("வாரத்தில் 5 நாள்", "5 days a week"), A["o5"], month,
+         t("ஒருவருக்கு ஒருவர், ஆன்லைன்.", "One-on-one, online."),
+         t(f"வாரத்தில் 5 நாள் (மாதம் ${A['o5']})", f"5 days a week (${A['o5']} a month)")),
+    ]
+    items = "".join(f"""
+                    <li class="pl-ab__card">
+                        <p class="pl-ab__name">{name}</p>
+                        <p class="pl-ab__price"><span class="pl-amt">${price}</span> <span class="pl-ab__per">{per}</span></p>
+                        <p class="pl-ab__note">{note}</p>
+                        <a class="pl-ab__cta" href="{wa(f"{hello}\n{plan_w}: {msg}\n{country_w}: ")}" target="_blank" rel="noopener noreferrer">{icon("message-circle", "w-4 h-4")}{t("WhatsApp-ல் கேளுங்கள்", "Ask on WhatsApp")}</a>
+                    </li>""" for name, price, per, note, msg in cards)
+    return f"""<div class="pl-ab" id="plans-abroad">
+                <h3 class="pl-ab__h">{t("இந்தியாவுக்கு வெளியே இருந்து கற்கிறீர்களா?", "Learning from outside India?")}</h3>
+                <p class="pl-ab__lede">{t("உங்களுக்கும் ஆசிரியருக்கும் மட்டுமான ஆன்லைன் வகுப்புகள், உங்கள் நேரத்துக்கு ஏற்ப. கட்டணம் அமெரிக்க டாலரில்.",
+                                           "One-on-one classes online, just you and your teacher, at times set around you. Prices in US dollars.")}</p>
+                <ul class="pl-ab__cards" role="list">{items}
+                </ul>
+            </div>"""
+
+
 def plans_section(tamil=False):
     t = _t(tamil)
     plans = _plans(tamil)
@@ -234,8 +276,8 @@ def plans_section(tamil=False):
              "எஸ்.எஸ்.எம். நகருக்கு நேரில் வந்தும் பயிற்சி செய்யலாம். பார்க் 63 யோகா அறை " + "பார்க் 63 குடியிருப்போருக்கு மட்டும்" + ".",
              "Same price online or at the centre. Online classes are open to everyone, and if you join "
              "online you can come to SSM Nagar in person too. The Park 63 room is for Park 63 residents only.")
-    india = t("இந்தக் கட்டணங்கள் இந்தியாவில் உள்ளவர்களுக்கு. வெளிநாட்டிலிருந்து சேர விரும்பினால் WhatsApp-ல் கேளுங்கள்.",
-              "These prices are for students in India. Joining from abroad? Ask us on WhatsApp.")
+    india = t('இந்தக் கட்டணங்கள் இந்தியாவில் உள்ளவர்களுக்கு. இந்தியாவுக்கு வெளியே இருந்து கற்கிறீர்களா? <a href="#plans-abroad">உங்களுக்கான திட்டங்கள் கீழே</a>.',
+              'These prices are for students in India. Learning from outside India? <a href="#plans-abroad">Your plans are below</a>.')
 
     return f'''    <!-- Monthly plans and the WhatsApp plan enquiry (plans.py). -->
     <section id="plans" aria-labelledby="plans-h" class="pl-band py-16 lg:py-24"><div class="pl-glow" aria-hidden="true"></div>
@@ -300,6 +342,8 @@ def plans_section(tamil=False):
                 <p class="tp-hint">{t("WhatsApp திறந்ததும் Send-ஐ அழுத்தவும். மைய உரிமையாளர் உங்களுக்கு பதிலளிப்பார்.",
                                        "WhatsApp opens with your message typed in. Press Send and the centre owner will reply.")}</p>
             </div>
+
+            {_abroad(tamil)}
         </div>
     </section>
 '''

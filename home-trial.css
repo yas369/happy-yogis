@@ -424,3 +424,34 @@ html:not(.js) .pl-card__pick { display: none; }
     display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 999px;
     background: var(--saffron); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
 }
+
+/* Plans for students who live outside India (plans.py _abroad): their own
+   block under the Indian plans, prices in US dollars, one WhatsApp link each. */
+.pl-ab {
+    display: grid; gap: .9rem; margin-top: 2.5rem; padding: clamp(1.1rem, 3vw, 1.6rem);
+    background: var(--card, #fff); border: 1.5px solid var(--line); border-radius: 1.2rem;
+    box-shadow: 0 1px 2px #0e24390d; scroll-margin-top: 6rem;
+}
+.pl-ab__h { margin: 0; font-size: 1.3rem; font-weight: 600; color: var(--ink); }
+.pl-ab__lede { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--muted); max-width: 40rem; }
+.pl-ab__cards { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .75rem; }
+@media (min-width: 760px) { .pl-ab__cards { grid-template-columns: repeat(3, 1fr); } }
+.pl-ab__card {
+    display: grid; align-content: start; gap: .4rem; padding: 1.05rem 1.1rem;
+    border: 1.5px solid var(--line); border-radius: 1rem; background: var(--paper, #fff);
+}
+.pl-ab__card:first-child { border-color: rgba(255, 106, 0, .45); background: #FFF7F0; }
+.pl-ab__name { margin: 0; font-weight: 600; font-size: 1rem; color: var(--ink); }
+.pl-ab__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem; margin: 0;
+    font: 700 2.2rem/1.05 'DM Sans', system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink); }
+.pl-ab__per { font-size: .9rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.pl-ab__note { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.pl-ab__cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem; margin-top: .35rem;
+    min-height: 44px; padding: .5rem .9rem; border-radius: 999px; background: #128C4A; color: #fff;
+    font-size: .9rem; font-weight: 600; text-decoration: none; transition: background-color .2s, transform .15s;
+}
+.pl-ab__cta:hover { background: #0F7A40; color: #fff; }
+.pl-ab__cta:active { transform: scale(.97); }
+.pl-ab__cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pl-ab__cta { transition: none; } }
