@@ -484,6 +484,11 @@ if (analytics) {
 // this script the plan cards are plain content and the button opens a
 // general plans message.
 const plans = document.querySelector('[data-plans]');
+// The Happy sale banner shows only until its end date (plans.py SALE_ENDS).
+document.querySelectorAll('[data-pl-sale]').forEach(sale => {
+    const ends = Date.parse(sale.dataset.ends);
+    if (Date.now() < ends) sale.hidden = false; else sale.remove();
+});
 if (plans) {
     const w = (key) => plans.dataset['w' + key[0].toUpperCase() + key.slice(1)];
     const cards = [...plans.querySelectorAll('[data-pl-plan]')];

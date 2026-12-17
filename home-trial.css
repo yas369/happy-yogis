@@ -251,7 +251,26 @@ html:has(.trial-dialog[open]) { overflow: hidden; }
    are plain content without JavaScript; the steps under them appear once the
    script runs. Picked things fill with saffron, the same language as the
    timetable's centre buttons, so a choice always looks like a choice. */
-.pl-band { background: var(--paper); }
+.pl-band { background: var(--paper); position: relative; overflow: hidden; isolation: isolate; }
+.pl-band > :not(.pl-glow) { position: relative; z-index: 1; }
+/* A soft saffron glow that drifts from the top-left corner of the section to
+   the bottom-right and back. The wrapper is the size of the section, so
+   moving it by -50% .. 50% of itself takes the glow's centre corner to corner
+   whatever the section's height. Still for prefers-reduced-motion. */
+.pl-glow { position: absolute; inset: 0; z-index: 0; pointer-events: none; transform: translate(-30%, -30%); }
+.pl-glow::before, .pl-glow::after {
+    content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%;
+    width: min(46rem, 130vw); aspect-ratio: 1; translate: -50% -50%;
+    background: radial-gradient(closest-side, rgba(255, 138, 43, .30), rgba(255, 106, 0, .12) 45%, rgba(255, 106, 0, 0) 100%);
+}
+.pl-glow::after { width: min(26rem, 80vw); background: radial-gradient(closest-side, rgba(255, 196, 120, .35), rgba(255, 196, 120, 0)); }
+@media (prefers-reduced-motion: no-preference) {
+    .pl-glow { animation: pl-sweep 18s ease-in-out infinite alternate; will-change: transform; }
+}
+@keyframes pl-sweep {
+    from { transform: translate(-50%, -50%); }
+    to { transform: translate(50%, 50%); }
+}
 .pl { display: grid; gap: 1.4rem; max-width: 56rem; }
 .pl-step { display: grid; gap: .7rem; }
 .pl-step[hidden], .pl-flow[hidden] { display: none; }
@@ -280,8 +299,16 @@ html:has(.trial-dialog[open]) { overflow: hidden; }
 }
 .pl-card__price {
     display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem;
-    font: 600 2rem/1.1 'DM Sans', system-ui, sans-serif; letter-spacing: -.01em; color: var(--ink);
+    font: 700 2.5rem/1.05 'DM Sans', system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink);
 }
+.pl-card__price .pl-rs { color: var(--saffron); font-size: .8em; }
+@media (min-width: 1100px) { .pl-card__price { font-size: 2.15rem; } }
+/* The amount sits on a saffron highlighter stroke so the eye lands on it. */
+.pl-amt {
+    font-variant-numeric: tabular-nums; padding-inline: .08em;
+    background: linear-gradient(transparent 64%, rgba(255, 106, 0, .22) 64%, rgba(255, 106, 0, .22) 92%, transparent 92%);
+}
+.pl-card[aria-pressed="true"] .pl-amt { background: linear-gradient(transparent 64%, rgba(255, 106, 0, .34) 64%, rgba(255, 106, 0, .34) 92%, transparent 92%); }
 .pl-card__price small { font-size: .95rem; font-weight: 500; color: var(--muted); }
 .pl-card__per { font-size: .9rem; font-weight: 500; color: var(--muted); }
 .pl-rs { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Tamil', sans-serif; font-weight: 600; margin-inline-end: .05em; }
@@ -357,3 +384,43 @@ html:not(.js) .pl-card__pick { display: none; }
 }
 .pl-same { display: flex; align-items: flex-start; gap: .5rem; margin: 0; font-size: .92rem; line-height: 1.5; color: var(--ink); }
 .pl-same svg { flex: 0 0 auto; margin-top: .2rem; color: #1E6B3A; }
+
+/* How the plans differ (plans.py _compare). A table from 760px; below that
+   each plan is its own small card with labelled lines. */
+.pl-cmp { display: grid; gap: .8rem; }
+.pl-cmp__h { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.pl-cmp__t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; line-height: 1.45; color: var(--ink); }
+.pl-cmp__t th, .pl-cmp__t td { text-align: start; vertical-align: top; }
+.pl-cmp__price { font: 700 1.25rem/1.1 'DM Sans', system-ui, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+.pl-cmp__price .pl-rs { color: var(--saffron); }
+.pl-cmp__per { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.pl-cmp__t .pl-tag { margin-inline-start: .4rem; }
+@media (min-width: 760px) {
+    .pl-cmp__wrap { background: var(--card, #fff); border: 1.5px solid var(--line); border-radius: 1rem; overflow: hidden; }
+    .pl-cmp__t thead th { padding: .75rem .9rem; font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--sand); }
+    .pl-cmp__t tbody th, .pl-cmp__t tbody td { padding: .8rem .9rem; border-top: 1px solid var(--line); }
+    .pl-cmp__t tbody th { font-weight: 600; }
+    .pl-cmp__t tbody tr:nth-child(4) th, .pl-cmp__t tbody tr:nth-child(4) td { border-top: 2px solid var(--saffron); }
+}
+@media (max-width: 759.98px) {
+    .pl-cmp__t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .pl-cmp__t, .pl-cmp__t tbody, .pl-cmp__t tr, .pl-cmp__t th, .pl-cmp__t td { display: block; }
+    .pl-cmp__t tbody { display: grid; gap: .6rem; }
+    .pl-cmp__t tr { padding: .85rem 1rem; background: var(--card, #fff); border: 1.5px solid var(--line); border-radius: .9rem; }
+    .pl-cmp__t tbody th { font-weight: 600; font-size: .98rem; margin-bottom: .35rem; }
+    .pl-cmp__t td { display: grid; grid-template-columns: 5.2rem 1fr; gap: .6rem; padding: .18rem 0; }
+    .pl-cmp__t td::before { content: attr(data-l); font-size: .78rem; color: var(--muted); padding-top: .1rem; }
+    .pl-cmp__t td:first-of-type { align-items: baseline; }
+}
+
+/* Happy sale banner over the plan cards (plans.py _sale). */
+.pl-sale {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin: 0;
+    padding: .7rem .9rem; border-radius: .9rem; font-size: .92rem; font-weight: 500; color: var(--ink);
+    background: linear-gradient(100deg, #FFF1E4, #FFE2C7); border: 1.5px solid rgba(255, 106, 0, .35);
+}
+.pl-sale[hidden] { display: none; }
+.pl-sale__tag {
+    display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 999px;
+    background: var(--saffron); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+}

@@ -17,6 +17,7 @@ The visitor taps through the options and the page builds a WhatsApp message to
 the SSM Nagar number from those choices. Without JavaScript the plans still
 read as plain content and the button opens a general plans message.
 """
+from datetime import datetime, timedelta, timezone
 from html import escape
 
 from build import PHONE_HREF, PHONE_TEXT, WA, icon, wa
@@ -24,6 +25,12 @@ from content import BATCHES
 from discovery import CENTRES, PARK
 
 RUPEE = '<span class="pl-rs">&#8377;</span>'
+
+# "Happy sale" banner (yas, 17 Dec 2026: "Happy sale, the prices may get higher
+# after this week"; the end was set as 24 Dec). It ships hidden and the script
+# shows it only until the end of 24 Dec IST, so it never shows a stale sale;
+# a build after that date leaves it out of the page altogether.
+SALE_ENDS = datetime(2026, 12, 25, tzinfo=timezone(timedelta(hours=5, minutes=30)))
 
 
 def _t(tamil):
@@ -36,31 +43,79 @@ def _plans(tamil):
     return [
         dict(key="solo", kind="group",
              name=t("குழு வகுப்பு, 1 நபர்", "Group class, 1 person"),
-             price=f"{RUPEE}1,799", per=f"/ {month}", tag="",
+             price=f'{RUPEE}<span class="pl-amt">1,799</span>', per=f"/ {month}", tag="",
              msg_price="₹1,799",
              note=t("வாரத்தில் 5 நாள், திங்கள் முதல் வெள்ளி.",
                     "5 classes a week, Monday to Friday.")),
         dict(key="duo", kind="group",
              name=t("ஒரே வீட்டிலிருந்து 2 பேர்", "2 people from the same home"),
-             price=f"{RUPEE}3,449", per=f"/ {month}",
+             price=f'{RUPEE}<span class="pl-amt">3,449</span>', per=f"/ {month}",
              tag=t(f"{RUPEE}149 சேமிப்பு", f"Save {RUPEE}149"),
              msg_price="₹3,449",
              note=t("இருவருக்கும் சேர்த்து. வாரத்தில் 5 நாள்.",
                     "Total for both of you. 5 classes a week.")),
         dict(key="trio", kind="group",
              name=t("ஒரே வீட்டிலிருந்து 3 பேர்", "3 people from the same home"),
-             price=f"{RUPEE}5,099", per=f"/ {month}",
+             price=f'{RUPEE}<span class="pl-amt">5,099</span>', per=f"/ {month}",
              tag=t(f"{RUPEE}298 சேமிப்பு", f"Save {RUPEE}298"),
              msg_price="₹5,099",
              note=t("மூவருக்கும் சேர்த்து. வாரத்தில் 5 நாள்.",
                     "Total for all three of you. 5 classes a week.")),
         dict(key="one", kind="one",
              name=t("ஒருவருக்கு ஒருவர், ஆன்லைன்", "One-on-one, online"),
-             price=t(f"{RUPEE}5,999 <small>முதல்</small>", f"<small>from</small> {RUPEE}5,999"), per=f"/ {month}", tag="",
+             price=t(f'{RUPEE}<span class="pl-amt">5,999</span> <small>முதல்</small>', f'<small>from</small> {RUPEE}<span class="pl-amt">5,999</span>'), per=f"/ {month}", tag="",
              msg_price="",
              note=t(f"வாரத்தில் 3 நாள் {RUPEE}5,999, 5 நாள் {RUPEE}6,499. 50 நிமிட வகுப்புகள்.",
                     f"{RUPEE}5,999 for 3 days a week, {RUPEE}6,499 for 5 days. 50-minute classes.")),
     ]
+
+
+def _compare(tamil):
+    """How the plans differ, from the same facts the cards and the timetable
+    show. Nothing here is new: prices from _plans(), batch lengths from
+    content.BATCHES and discovery.PARK, one-on-one terms from yas (17 Dec)."""
+    t = _t(tamil)
+    month = t("/ மாதம்", "/ month")
+    group = t("குழு வகுப்பு, 45–60 நிமிடம்", "Group batch, 45–60 min")
+    solo = t("நீங்களும் ஆசிரியரும் மட்டும், 50 நிமிடம்", "Just you and the teacher, 50 min")
+    where_g = t("எஸ்.எஸ்.எம். நகர், பார்க் 63 (குடியிருப்போர் மட்டும்) அல்லது ஆன்லைன்",
+                "SSM Nagar, Park 63 (residents only) or online")
+    where_o = t("ஆன்லைன்", "Online")
+    when_g = t("வகுப்பு நேர அட்டவணைப்படி", "Set batch times")
+    when_o = t("உங்களுக்கு வசதியான நேரம்", "A time that suits you")
+    rows = [
+        (t("குழு, 1 நபர்", "Group, 1 person"), "1,799", "", t("வாரத்தில் 5 நாள்", "5 days a week"), group, when_g, where_g),
+        (t("ஒரே வீட்டிலிருந்து 2 பேர்", "2 from the same home"), "3,449", t(f"{RUPEE}149 சேமிப்பு", f"Save {RUPEE}149"),
+         t("வாரத்தில் 5 நாள்", "5 days a week"), group, when_g, where_g),
+        (t("ஒரே வீட்டிலிருந்து 3 பேர்", "3 from the same home"), "5,099", t(f"{RUPEE}298 சேமிப்பு", f"Save {RUPEE}298"),
+         t("வாரத்தில் 5 நாள்", "5 days a week"), group, when_g, where_g),
+        (t("ஒருவருக்கு ஒருவர், 3 நாள்", "One-on-one, 3 days"), "5,999", "", t("வாரத்தில் 3 நாள்", "3 days a week"), solo, when_o, where_o),
+        (t("ஒருவருக்கு ஒருவர், 5 நாள்", "One-on-one, 5 days"), "6,499", "", t("வாரத்தில் 5 நாள்", "5 days a week"), solo, when_o, where_o),
+    ]
+    heads = (t("திட்டம்", "Plan"), t("கட்டணம்", "Price"), t("நாட்கள்", "Days"),
+             t("வகுப்பு", "Class"), t("நேரம்", "Time"), t("எங்கே", "Where"))
+    body = []
+    for name, price, save, days, kind, when, where in rows:
+        save_html = f'<span class="pl-tag">{save}</span>' if save else ""
+        body.append(f'''<tr>
+                            <th scope="row">{name}</th>
+                            <td data-l="{heads[1]}"><span class="pl-cmp__price">{RUPEE}{price}</span> <span class="pl-cmp__per">{month}</span>{save_html}</td>
+                            <td data-l="{heads[2]}">{days}</td>
+                            <td data-l="{heads[3]}">{kind}</td>
+                            <td data-l="{heads[4]}">{when}</td>
+                            <td data-l="{heads[5]}">{where}</td>
+                        </tr>''')
+    th = "".join(f'<th scope="col">{h}</th>' for h in heads)
+    title = t("திட்டங்களுக்கு இடையிலான வேறுபாடு", "How the plans differ")
+    return f'''<div class="pl-cmp">
+                    <h3 class="pl-cmp__h">{title}</h3>
+                    <div class="pl-cmp__wrap">
+                    <table class="pl-cmp__t">
+                        <thead><tr>{th}</tr></thead>
+                        <tbody>{"".join(body)}</tbody>
+                    </table>
+                    </div>
+                </div>'''
 
 
 def _chip(group, value, label, sub="", pressed=False, extra=""):
@@ -86,6 +141,15 @@ def _batches(tamil):
                        "Park 63 residents": "Residents only"}.get(who, "")
             out.append((key, f"{key}-{index}", label, who))
     return out
+
+
+def _sale(tamil):
+    if datetime.now(timezone.utc) >= SALE_ENDS:
+        return ""
+    t = _t(tamil)
+    return (f'<p class="pl-sale" data-pl-sale data-ends="{SALE_ENDS.isoformat()}" hidden>'
+            f'<span class="pl-sale__tag">{t("ஹேப்பி சேல்", "Happy sale")}</span>'
+            f'<span>{t("டிசம்பர் 24-க்குப் பிறகு கட்டணங்கள் உயரலாம்.", "Prices may go up after Dec 24.")}</span></p>')
 
 
 def plans_section(tamil=False):
@@ -168,7 +232,7 @@ def plans_section(tamil=False):
               "These prices are for students in India. Joining from abroad? Ask us on WhatsApp.")
 
     return f'''    <!-- Monthly plans and the WhatsApp plan enquiry (plans.py). -->
-    <section id="plans" aria-labelledby="plans-h" class="pl-band py-16 lg:py-24">
+    <section id="plans" aria-labelledby="plans-h" class="pl-band py-16 lg:py-24"><div class="pl-glow" aria-hidden="true"></div>
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="max-w-2xl">
                 <p class="lbl">{lbl}</p>
@@ -179,10 +243,13 @@ def plans_section(tamil=False):
             <div class="pl mt-10" data-plans data-wa="{WA}" {data}>
                 <div class="pl-step">
                     <p class="tb-step__l"><span class="tp-n" aria-hidden="true">1</span>{t("திட்டத்தைத் தேர்ந்தெடுங்கள்", "Pick your plan")}</p>
+                    {_sale(tamil)}
                     <ul class="pl-cards" role="list">{''.join(cards)}</ul>
                     <p class="pl-same">{icon("check", "w-4 h-4")}<span>{same}</span></p>
                     <p class="pl-fine">{india}</p>
                 </div>
+
+                {_compare(tamil)}
 
                 <div class="pl-builder card" data-enhanced hidden>
                     <div class="pl-flow" data-pl-flow="group" hidden>
