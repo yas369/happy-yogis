@@ -202,12 +202,24 @@ PHOTOS = {
     "ima45": "Three students lying on their mats with their legs raised up against the wall",
     "ima46": "Two students in a wall-supported chair pose, arms stretched forward",
     "ima47": "A teacher seated cross-legged in namaste, facing a student in a Happy Yogis T-shirt",
+    # Students performing on stage, added 16 December 2026. Described from the
+    # frames only: no names, results, place, date or organiser. The other
+    # organisation's banner behind them was blurred before these were made.
+    "ima48": "A group of Happy Yogis students together on the day they performed on stage",
+    "ima49": "A student balancing on one leg, holding the other foot up behind her head with both hands",
+    "ima50": "One student seated cross-legged on her mat while another balances on one leg beside her",
+    "ima51": "A boy balancing on one leg with his arms lifted, a girl in a seated twist beside him",
+    "ima52": "A student lying back and holding both feet overhead while others wait their turn",
+    "ima53": "One student lifting her crossed legs off the mat on her hands, another bringing her foot up to her forehead",
+    "ima54": "A boy in a kneeling balance with his arms wrapped together, a girl folded forward with her head on the mat",
+    "ima55": "A student in a crouched balance, ankles crossed and fingertips on the mat",
+    "ima56": "A student in a deep standing backbend, smiling at the camera from between her legs",
 }
 
-GALLERY = ["ima13", "ima4", "ima46", "ima45", "ima44", "ima14", "ima6", "ima23", "ima1", "ima15", "ima31",
+GALLERY = ["ima13", "ima4", "ima46", "ima45", "ima44", "ima56", "ima49", "ima53", "ima14", "ima6", "ima23", "ima1", "ima15", "ima31",
            "ima21", "ima8", "ima12", "ima5", "ima20", "ima10", "ima16", "ima3",
            "ima26", "ima7", "ima11", "ima9", "ima22", "ima17", "ima25", "ima19",
-           "ima24", "ima18"]
+           "ima24", "ima18", "ima48", "ima50", "ima51", "ima52", "ima54", "ima55"]
 
 # The nine beach photographs. Anywhere one of these is shown large it is
 # captioned as a one-off session, never as a regular class.

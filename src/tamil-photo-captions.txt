@@ -7,7 +7,7 @@
 # still machine-drafted Tamil, so please correct anything that reads wrong.
 # Edit src/ta_strings.py (PHOTOS), or mark this file up and send it back.
 #
-# 26 captions.
+# 35 captions.
 
 ima6.jpeg
   en: Students of all ages holding tree pose together
@@ -112,6 +112,42 @@ ima24.jpeg
 ima18.jpeg
   en: Members of the men's group sitting together on the sand at the beach session
   ta: கடற்கரைப் பயிற்சியில் ஆண்கள் குழுவினர் மணலில் ஒன்றாக அமர்ந்திருக்கிறார்கள்
+
+ima48.jpeg
+  en: A group of Happy Yogis students together on the day they performed on stage
+  ta: மேடையில் பயிற்சி செய்து காட்டிய நாளில் Happy Yogis மாணவர்கள் ஒன்றாக
+
+ima49.jpeg
+  en: A student balancing on one leg, holding the other foot up behind her head with both hands
+  ta: ஒரு மாணவி ஒற்றைக் காலில் நின்று, மற்றொரு காலை இரு கைகளாலும் தலைக்குப் பின்னால் பிடித்திருக்கிறார்
+
+ima50.jpeg
+  en: One student seated cross-legged on her mat while another balances on one leg beside her
+  ta: ஒரு மாணவி பாயில் சம்மணமிட்டு அமர்ந்திருக்க, அருகில் மற்றொருவர் ஒற்றைக் காலில் சமநிலையில் நிற்கிறார்
+
+ima51.jpeg
+  en: A boy balancing on one leg with his arms lifted, a girl in a seated twist beside him
+  ta: ஒரு சிறுவன் கைகளை உயர்த்தி ஒற்றைக் காலில் நிற்கிறான், அருகில் ஒரு சிறுமி அமர்ந்து உடலைத் திருப்பியிருக்கிறாள்
+
+ima52.jpeg
+  en: A student lying back and holding both feet overhead while others wait their turn
+  ta: ஒரு மாணவி பின்னால் சாய்ந்து இரு பாதங்களையும் தலைக்கு மேல் பிடித்திருக்க, மற்றவர்கள் தங்கள் முறைக்குக் காத்திருக்கிறார்கள்
+
+ima53.jpeg
+  en: One student lifting her crossed legs off the mat on her hands, another bringing her foot up to her forehead
+  ta: ஒரு மாணவி கைகளில் உடலைத் தாங்கி மடக்கிய கால்களை பாயிலிருந்து உயர்த்துகிறார், மற்றொருவர் பாதத்தை நெற்றி வரை கொண்டு வருகிறார்
+
+ima54.jpeg
+  en: A boy in a kneeling balance with his arms wrapped together, a girl folded forward with her head on the mat
+  ta: ஒரு சிறுவன் மண்டியிட்டு சமநிலையில் கைகளைப் பின்னியிருக்கிறான், ஒரு சிறுமி முன்னோக்கி வளைந்து தலையைப் பாயில் வைத்திருக்கிறாள்
+
+ima55.jpeg
+  en: A student in a crouched balance, ankles crossed and fingertips on the mat
+  ta: ஒரு மாணவி குந்தியபடி கணுக்கால்களைக் குறுக்காக வைத்து, விரல் நுனிகளைப் பாயில் ஊன்றி சமநிலையில் இருக்கிறார்
+
+ima56.jpeg
+  en: A student in a deep standing backbend, smiling at the camera from between her legs
+  ta: ஒரு மாணவி நின்றபடி பின்னோக்கி ஆழமாக வளைந்து, கால்களுக்கு இடையிலிருந்து புன்னகைக்கிறார்
 
 # ---------------------------------------------------------------
 # One to check against the photo, not the Tamil:
