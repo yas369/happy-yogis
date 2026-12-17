@@ -203,10 +203,10 @@
         .btn-saffron:active { transform:translateY(1px); }
         .btn-saffron:focus-visible { outline:2px solid var(--paper); outline-offset:3px;
             box-shadow:0 0 0 5px var(--ink); }
-        .quick-contact a { transition:background-color .15s ease, transform .35s ease; }
-        .consent-open .quick-contact a { transform:translateY(calc(-1 * var(--consent-h, 0px))); }
+        .quick-contact > a { transition:background-color .15s ease, transform .35s ease; }
+        .consent-open .quick-contact > a { transform:translateY(calc(-1 * var(--consent-h, 0px))); }
         @media (prefers-reduced-motion: reduce) {
-            .consent, .quick-contact a, .btn-saffron { transition:none; }
+            .consent, .quick-contact > a, .btn-saffron { transition:none; }
         }
         /* ---- Preview: neon saffron on every button and link ----
            Buttons get a neon fill or a neon outline with ink text (5.4:1).
