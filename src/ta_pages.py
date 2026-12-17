@@ -22,6 +22,7 @@ OUT = os.path.join(B.OUT, "ta")
 
 
 from plans import plans_section
+from chat import chat_helper
 from discovery import article_contents, hero_review, post_topic, topic_buttons, trial_dialog
 
 def wa(msg):
@@ -95,7 +96,7 @@ def footer():
     </footer>
 
 {B.consent_banner(tamil=True)}
-"""
+{chat_helper(tamil=True)}"""
 
 
 # --------------------------------------------------------------- fragments

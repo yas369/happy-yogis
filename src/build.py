@@ -1372,6 +1372,11 @@ def consent_banner(tamil=False):
 """
 
 
+def _chat():
+    from chat import chat_helper  # chat imports build, so import late
+    return chat_helper()
+
+
 def footer():
     return f"""    <footer class="bg-ink text-white/65 mt-px">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14">
@@ -1426,14 +1431,7 @@ def footer():
     </footer>
 
 {consent_banner()}
-    <aside aria-label="Quick contact" class="quick-contact">
-        <a href="{wa('Hello Happy Yogis! I would like to know more about your yoga classes.')}" target="_blank" rel="noopener"
-           class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 pl-3.5 pr-4 py-3 rounded-full bg-[#17843F] text-white text-sm font-medium hover:bg-[#126B33] transition-colors"
-           aria-label="Chat with Happy Yogis on WhatsApp">
-            {icon('message-circle', 'w-5 h-5')}<span class="hidden sm:inline">WhatsApp</span>
-        </a>
-    </aside>
-
+{_chat()}
 
 """
 

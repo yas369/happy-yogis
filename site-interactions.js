@@ -594,3 +594,273 @@ if (plans) {
     plans.querySelectorAll('[data-enhanced]').forEach(show);
     update();
 }
+
+// Chat helper (src/chat.py): the floating button opens a small tap-to-pick
+// chat that helps a visitor find a plan, then either writes the WhatsApp
+// message for them or takes a phone number or email for the centre to call
+// back. Numbers and emails go to the centre's Google Sheet through its Apps
+// Script web app. Without this script the button is a plain WhatsApp link.
+const chat = document.querySelector('[data-chat]');
+const chatOpener = chat && chat.querySelector('[data-chat-open]');
+if (chat && chatOpener) {
+    const w = JSON.parse(chat.dataset.words);
+    const endpoint = chat.dataset.endpoint;
+    const waBase = chatOpener.href.split('?')[0];
+    const waLink = (text) => `${waBase}?text=${encodeURIComponent(text)}`;
+    let panel, log, choices, state = {};
+
+    const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text) node.textContent = text;
+        return node;
+    };
+    // The site fonts have no rupee sign, so it gets a system font (.ch-rs).
+    const withRupee = (node, text) => {
+        text.split('₹').forEach((part, i) => {
+            if (i) node.append(el('span', 'ch-rs', '₹'));
+            node.append(part);
+        });
+        return node;
+    };
+
+    function say(text, who) {
+        log.append(withRupee(el('p', `ch__msg ch__msg--${who || 'bot'}`), text));
+        log.scrollTop = log.scrollHeight;
+    }
+
+    // Each option is [label, action]; an action that is a string is a link.
+    function ask(options) {
+        choices.replaceChildren();
+        options.forEach(([label, action]) => {
+            let chip;
+            if (typeof action === 'string') {
+                chip = el('a', 'ch__chip ch__chip--wa', label);
+                chip.href = action;
+                chip.target = '_blank';
+                chip.rel = 'noopener';
+            } else {
+                chip = el('button', 'ch__chip', label);
+                chip.type = 'button';
+                chip.addEventListener('click', () => {
+                    say(label, 'me');
+                    choices.replaceChildren();
+                    action();
+                });
+            }
+            choices.append(chip);
+        });
+        const first = choices.querySelector('button, a');
+        if (first && panel && !panel.hidden) first.focus({preventScroll: true});
+    }
+
+    function message() {
+        if (state.kind === 'group') {
+            return [w.waGroup, `${w.wCentre}: ${state.centre}`,
+                `${w.wPlan}: ${state.plan} (${state.price} ${w.wMonth})`].join('\n');
+        }
+        return [w.waSolo, `${w.wClasses}: ${state.plan} (${state.price} ${w.wMonth})`].join('\n');
+    }
+
+    function planText() {
+        if (state.kind === 'group') return `${w.pGroup}, ${state.plan}, ${state.price}`;
+        if (state.kind === 'solo') return `${w.pSolo}, ${state.plan}, ${state.price}`;
+        return w.pUnsure;
+    }
+
+    function start() {
+        state = {};
+        log.replaceChildren();
+        say(w.hello);
+        ask([[w.oGroup, group], [w.oSolo, solo], [w.oUnsure, unsure], [w.oAsk, waLink(w.waAsk)]]);
+    }
+
+    function group() {
+        state.kind = 'group';
+        say(w.where);
+        ask([[w.cSsm, () => centre(w.cSsm, false)], [w.cPark, () => centre(w.cPark, false)],
+            [w.cOnline, () => centre(w.cOnline, true)]]);
+    }
+
+    function centre(label, online) {
+        state.centre = label;
+        state.online = online;
+        say(w.count);
+        ask([[w.n1, () => count(1)], [w.n2, () => count(2)], [w.n3, () => count(3)]]);
+    }
+
+    function count(n) {
+        state.plan = w['g' + n];
+        state.price = w['price' + n];
+        say(w['r' + n]);
+        if (state.online) say(w.onlineNote);
+        say(w.india);
+        next();
+    }
+
+    function solo() {
+        state.kind = 'solo';
+        say(w.days);
+        ask([[w.d3, () => days(3)], [w.d5, () => days(5)]]);
+    }
+
+    function days(n) {
+        state.plan = w['d' + n];
+        state.price = w['priceD' + n];
+        say(w['rd' + n]);
+        say(w.india);
+        next();
+    }
+
+    function next() {
+        say(w.next);
+        ask([[w.aWa, waLink(message())], [w.aCall, () => form(w.callIntro)], [w.aRestart, start]]);
+    }
+
+    function unsure() {
+        state.kind = 'unsure';
+        form(w.unsure);
+    }
+
+    function field(name, label, type, auto) {
+        const wrap = el('label', 'ch__field');
+        wrap.append(el('span', '', label));
+        const input = el('input');
+        input.name = name;
+        input.type = type;
+        input.autocomplete = auto;
+        if (type === 'tel') input.inputMode = 'tel';
+        wrap.append(input);
+        return [wrap, input];
+    }
+
+    function form(intro) {
+        say(intro);
+        const f = el('form', 'ch__form');
+        f.noValidate = true;
+        const [nameWrap, name] = field('name', w.fName, 'text', 'name');
+        const [phoneWrap, phone] = field('phone', w.fPhone, 'tel', 'tel');
+        const [emailWrap, email] = field('email', w.fEmail, 'email', 'email');
+        // A box people never see; bots fill it in and the sheet ignores them.
+        const trap = el('input');
+        trap.name = 'website';
+        trap.tabIndex = -1;
+        trap.autocomplete = 'off';
+        const trapWrap = el('div', 'ch__trap');
+        trapWrap.setAttribute('aria-hidden', 'true');
+        trapWrap.append(trap);
+        const err = el('p', 'ch__err');
+        err.setAttribute('role', 'alert');
+        const send = el('button', 'ch__send', w.fSend);
+        send.type = 'submit';
+        const fine = el('p', 'ch__fine', w.fPrivacy + ' ');
+        const policy = el('a', '', w.privacyLink);
+        policy.href = w.privacyHref;
+        fine.append(policy);
+        f.append(nameWrap, phoneWrap, emailWrap, trapWrap, el('p', 'ch__hint', w.fHint), err, send, fine);
+        choices.replaceChildren(f);
+        phone.focus({preventScroll: true});
+
+        f.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const p = phone.value.trim();
+            const e = email.value.trim();
+            const digits = p.replace(/\D/g, '');
+            err.textContent = '';
+            if (!p && !e) { err.textContent = w.eNone; return; }
+            if (p && digits.length < 10) { err.textContent = w.ePhone; phone.focus(); return; }
+            if (e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { err.textContent = w.eEmail; email.focus(); return; }
+            send.disabled = true;
+            send.textContent = w.sending;
+            const body = new URLSearchParams({
+                name: name.value.trim(), phone: p, email: e, plan: planText(),
+                centre: state.centre || '', lang: document.documentElement.lang || '',
+                note: 'Page: ' + location.pathname, website: trap.value,
+            });
+            // Apps Script answers from another domain without CORS headers,
+            // so the reply is opaque; a network failure is all we can see.
+            fetch(endpoint, {method: 'POST', mode: 'no-cors', body})
+                .then(() => {
+                    choices.replaceChildren();
+                    say(w.done);
+                    ask([[w.aRestart, start]]);
+                })
+                .catch(() => {
+                    send.disabled = false;
+                    send.textContent = w.fSend;
+                    err.textContent = w.fail;
+                    if (!f.querySelector('.ch__chip--wa')) {
+                        const wa = el('a', 'ch__chip ch__chip--wa', w.aWa);
+                        wa.href = state.kind && state.kind !== 'unsure' ? waLink(message()) : waLink(w.waAsk);
+                        wa.target = '_blank';
+                        wa.rel = 'noopener';
+                        f.append(wa);
+                    }
+                });
+        });
+    }
+
+    function build() {
+        panel = el('section', 'ch');
+        panel.id = 'chat-panel';
+        panel.hidden = true;
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-label', `${w.title}: ${w.sub}`);
+        const head = el('div', 'ch__head');
+        const titles = el('div');
+        titles.append(el('p', 'ch__title', w.title), el('p', 'ch__sub', w.sub));
+        const close = el('button', 'ch__close', '×');
+        close.type = 'button';
+        close.setAttribute('aria-label', w.close);
+        close.addEventListener('click', hide);
+        head.append(titles, close);
+        log = el('div', 'ch__log');
+        log.setAttribute('role', 'log');
+        log.setAttribute('aria-live', 'polite');
+        choices = el('div', 'ch__choices');
+        panel.append(head, log, choices);
+        panel.addEventListener('keydown', (event) => { if (event.key === 'Escape') hide(); });
+        chat.append(panel);
+        start();
+    }
+
+    function show() {
+        panel.hidden = false;
+        chat.classList.add('is-open');
+        chatOpener.setAttribute('aria-expanded', 'true');
+        const first = choices.querySelector('button, a, input');
+        if (first) first.focus({preventScroll: true});
+    }
+
+    function hide() {
+        panel.hidden = true;
+        chat.classList.remove('is-open');
+        chatOpener.setAttribute('aria-expanded', 'false');
+        chatOpener.focus();
+    }
+
+    // The panel's styles load the first time it opens, so pages that never
+    // open it carry no extra weight.
+    function withStyles(done) {
+        if (document.querySelector('link[data-chat-css]')) return done();
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/chat-helper.css';
+        link.dataset.chatCss = '';
+        link.onload = link.onerror = () => done();
+        document.head.append(link);
+    }
+
+    chatOpener.setAttribute('role', 'button');
+    chatOpener.setAttribute('aria-controls', 'chat-panel');
+    chatOpener.setAttribute('aria-expanded', 'false');
+    chatOpener.addEventListener('keydown', (event) => {
+        if (event.key === ' ') { event.preventDefault(); chatOpener.click(); }
+    });
+    chatOpener.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (panel && !panel.hidden) return hide();
+        if (panel) return show();
+        withStyles(() => { build(); show(); });
+    });
+}

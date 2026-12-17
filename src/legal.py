@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PRIVACY = [
     ("enquiries", "Trial and class enquiries",
-     "The website lets you choose a centre, format and batch. These choices are included in a prefilled message when you open WhatsApp. Happy Yogis receives your WhatsApp contact details and the message when you send it. The website does not store your enquiry. Avoid including medical details in your initial message. If you need an accommodation, ask the owner how to discuss it privately with the teacher."),
+     "The website lets you choose a centre, format and batch. These choices are included in a prefilled message when you open WhatsApp. Happy Yogis receives your WhatsApp contact details and the message when you send it. If you leave your phone number or email in the website's chat helper so the centre can get back to you, it is saved in the centre's Google Sheet and the owner gets an email about it. Otherwise the website does not store your enquiry. Avoid including medical details in your initial message. If you need an accommodation, ask the owner how to discuss it privately with the teacher."),
     ("messages", "Who handles enquiries and how long they stay",
      "The centre owner handles enquiries to answer questions, discuss enrolment and arrange classes. Disappearing messages are enabled for WhatsApp enquiries. The timer shown in the chat controls when messages disappear there. Saved copies and records needed to manage enrolment may remain separately. Ask the owner about a specific message or record."),
     ("analytics", "Analytics and directions",
@@ -33,7 +33,7 @@ TERMS = [
 
 PRIVACY_TA = [
     ("enquiries", "அறிமுக வகுப்பு மற்றும் பிற விசாரணைகள்",
-     "மையம், வகுப்பு முறை, நேரம் ஆகியவற்றைத் தேர்ந்தெடுக்கலாம். WhatsApp திறக்கும்போது இவை செய்தியில் சேர்க்கப்படும். நீங்கள் செய்தியை அனுப்பிய பிறகு உங்கள் WhatsApp தொடர்பு விவரங்களும் செய்தியும் Happy Yogis மையத்துக்குக் கிடைக்கும். இந்த இணையதளம் உங்கள் விசாரணையைச் சேமிப்பதில்லை. ஆரம்பச் செய்தியில் மருத்துவ விவரங்களைச் சேர்க்க வேண்டாம். தனிப்பட்ட தேவைகளை ஆசிரியரிடம் எப்படித் தெரிவிப்பது என்று உரிமையாளரிடம் கேளுங்கள்."),
+     "மையம், வகுப்பு முறை, நேரம் ஆகியவற்றைத் தேர்ந்தெடுக்கலாம். WhatsApp திறக்கும்போது இவை செய்தியில் சேர்க்கப்படும். நீங்கள் செய்தியை அனுப்பிய பிறகு உங்கள் WhatsApp தொடர்பு விவரங்களும் செய்தியும் Happy Yogis மையத்துக்குக் கிடைக்கும். மையம் உங்களைத் தொடர்புகொள்ள இணையதள உதவியில் உங்கள் தொலைபேசி எண் அல்லது மின்னஞ்சலைக் கொடுத்தால், அது மையத்தின் Google Sheet-ல் சேமிக்கப்படும்; உரிமையாளருக்கு மின்னஞ்சல் அறிவிப்பும் வரும். இல்லையெனில் இந்த இணையதளம் உங்கள் விசாரணையைச் சேமிப்பதில்லை. ஆரம்பச் செய்தியில் மருத்துவ விவரங்களைச் சேர்க்க வேண்டாம். தனிப்பட்ட தேவைகளை ஆசிரியரிடம் எப்படித் தெரிவிப்பது என்று உரிமையாளரிடம் கேளுங்கள்."),
     ("messages", "விசாரணைகளை யார் கையாள்கிறார்கள்",
      "விசாரணைகளுக்குப் பதிலளிக்கவும் வகுப்புகளில் சேர உதவவும் மைய உரிமையாளர் செய்திகளைக் கையாள்கிறார். WhatsApp விசாரணைகளில் தானாக மறையும் செய்திகள் இயக்கப்பட்டுள்ளன. உரையாடலில் காட்டப்படும் காலத்திற்குப் பிறகு செய்திகள் மறையும். சேமிக்கப்பட்ட நகல்களும் சேர்க்கைக்குத் தேவையான பதிவுகளும் தனியாக இருக்கலாம். ஒரு குறிப்பிட்ட பதிவு பற்றித் தெரிந்துகொள்ள உரிமையாளரைக் கேளுங்கள்."),
     ("analytics", "Analytics மற்றும் வழிகாட்டி",

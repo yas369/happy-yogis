@@ -26,6 +26,12 @@ from discovery import CENTRES, PARK
 
 RUPEE = '<span class="pl-rs">&#8377;</span>'
 
+# The same prices as plain figures, for the chat helper (src/chat.py), which
+# shows on every page and so cannot read them off the plans section. Keep in
+# step with the cards below when a price changes.
+PRICES = dict(g1="1,799", g2="3,449", g3="5,099", save2="149", save3="298",
+              o3="5,999", o5="6,499")
+
 # "Happy sale" banner (yas, 17 Dec 2026: "Happy sale, the prices may get higher
 # after this week"; the end was set as 24 Dec). It ships hidden and the script
 # shows it only until the end of 24 Dec IST, so it never shows a stale sale;
