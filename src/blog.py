@@ -1307,7 +1307,10 @@ TRANSLATED = {"how-often-should-you-do-yoga.html",
               "yoga-for-back-pain-chennai.html",
               "kids-yoga-students-on-stage.html",
               "children-yoga-poses-our-students-hold.html",
-              "small-group-yoga-classes-park-63-perungalathur.html"}
+              "small-group-yoga-classes-park-63-perungalathur.html",
+              "legs-up-the-wall-pose-after-gst-road-traffic.html",
+              "wall-chair-pose-for-beginners-and-seniors.html",
+              "savasana-how-to-really-rest.html"}
 
 import posts_more  # noqa: E402
 POSTS += posts_more.make(para, bullets, photo, qa, cite, DISCLAIMER)
@@ -1321,6 +1324,8 @@ import post_kids_stage  # noqa: E402
 POSTS += post_kids_stage.make(para, bullets, photo)
 import post_park63_small_group  # noqa: E402
 POSTS.append(post_park63_small_group.make(para, bullets, photo))
+import post_wall_poses  # noqa: E402
+POSTS += post_wall_poses.make(para, bullets, photo)
 
 
 if __name__ == "__main__":
