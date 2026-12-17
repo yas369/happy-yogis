@@ -184,13 +184,17 @@ def _abroad(tamil):
          t("ஒருவருக்கு ஒருவர், ஆன்லைன்.", "One-on-one, online."),
          t(f"வாரத்தில் 5 நாள் (மாதம் ${A['o5']})", f"5 days a week (${A['o5']} a month)")),
     ]
-    items = "".join(f"""
+    ask = icon("message-circle", "w-4 h-4") + t("WhatsApp-ல் கேளுங்கள்", "Ask on WhatsApp")
+    items = ""
+    for name, price, per, note, msg in cards:
+        link = wa(hello + "\n" + plan_w + ": " + msg + "\n" + country_w + ": ")
+        items += f"""
                     <li class="pl-ab__card">
                         <p class="pl-ab__name">{name}</p>
                         <p class="pl-ab__price"><span class="pl-amt">${price}</span> <span class="pl-ab__per">{per}</span></p>
                         <p class="pl-ab__note">{note}</p>
-                        <a class="pl-ab__cta" href="{wa(f"{hello}\n{plan_w}: {msg}\n{country_w}: ")}" target="_blank" rel="noopener noreferrer">{icon("message-circle", "w-4 h-4")}{t("WhatsApp-ல் கேளுங்கள்", "Ask on WhatsApp")}</a>
-                    </li>""" for name, price, per, note, msg in cards)
+                        <a class="pl-ab__cta" href="{link}" target="_blank" rel="noopener noreferrer">{ask}</a>
+                    </li>"""
     return f"""<div class="pl-ab" id="plans-abroad">
                 <h3 class="pl-ab__h">{t("இந்தியாவுக்கு வெளியே இருந்து கற்கிறீர்களா?", "Learning from outside India?")}</h3>
                 <p class="pl-ab__lede">{t("உங்களுக்கும் ஆசிரியருக்கும் மட்டுமான ஆன்லைன் வகுப்புகள், உங்கள் நேரத்துக்கு ஏற்ப. கட்டணம் அமெரிக்க டாலரில்.",
