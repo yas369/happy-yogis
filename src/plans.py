@@ -2,9 +2,10 @@
 
 Every price and plan here was set by the owner (via yas, 17 Dec 2026):
   - every plan is monthly, 5 classes a week, Monday to Friday
-  - group class, 1 person: Rs 1,999 a month
-  - group class, 2 people from the same home: Rs 3,799 a month (saves Rs 199)
-  - no three-person offer
+  - group class, 1 person: Rs 1,799 a month
+  - group class, 2 people from the same home: Rs 3,449 a month (saves Rs 149)
+  - group class, 3 people from the same home: Rs 5,099 a month (saves Rs 298)
+    (prices changed on 17 Dec 2026; the owner keeps the ...99 pattern)
   - one-on-one online: "from Rs 5,999", depending on how many classes the
     student wants; the price is agreed with the owner, so it is an enquiry
   - one-on-one classes are 50 minutes
@@ -35,17 +36,24 @@ def _plans(tamil):
     return [
         dict(key="solo", kind="group",
              name=t("குழு வகுப்பு, 1 நபர்", "Group class, 1 person"),
-             price=f"{RUPEE}1,999", per=f"/ {month}", tag="",
-             msg_price="₹1,999",
+             price=f"{RUPEE}1,799", per=f"/ {month}", tag="",
+             msg_price="₹1,799",
              note=t("வாரத்தில் 5 நாள், திங்கள் முதல் வெள்ளி.",
                     "5 classes a week, Monday to Friday.")),
         dict(key="duo", kind="group",
              name=t("ஒரே வீட்டிலிருந்து 2 பேர்", "2 people from the same home"),
-             price=f"{RUPEE}3,799", per=f"/ {month}",
-             tag=t(f"{RUPEE}199 சேமிப்பு", f"Save {RUPEE}199"),
-             msg_price="₹3,799",
+             price=f"{RUPEE}3,449", per=f"/ {month}",
+             tag=t(f"{RUPEE}149 சேமிப்பு", f"Save {RUPEE}149"),
+             msg_price="₹3,449",
              note=t("இருவருக்கும் சேர்த்து. வாரத்தில் 5 நாள்.",
                     "Total for both of you. 5 classes a week.")),
+        dict(key="trio", kind="group",
+             name=t("ஒரே வீட்டிலிருந்து 3 பேர்", "3 people from the same home"),
+             price=f"{RUPEE}5,099", per=f"/ {month}",
+             tag=t(f"{RUPEE}298 சேமிப்பு", f"Save {RUPEE}298"),
+             msg_price="₹5,099",
+             note=t("மூவருக்கும் சேர்த்து. வாரத்தில் 5 நாள்.",
+                    "Total for all three of you. 5 classes a week.")),
         dict(key="one", kind="one",
              name=t("ஒருவருக்கு ஒருவர், ஆன்லைன்", "One-on-one, online"),
              price=t(f"{RUPEE}5,999 <small>முதல்</small>", f"<small>from</small> {RUPEE}5,999"), per=f"/ {month}", tag="",

@@ -37,8 +37,8 @@ def join_us(para, bullets, lead):
                       "<strong>6:15 am</strong> &mdash; our busiest hour, mixed ages and abilities",
                       "<strong>10:00 am</strong> &mdash; women only",
                       "<strong>5:00 pm</strong> &mdash; the evening batch")
-            + para(f"Plans are monthly, five classes a week: {RS}1,999 per person, or "
-                   f"{RS}3,799 for two from the same home. See them in "
+            + para(f"Plans are monthly, five classes a week: {RS}1,799 per person, "
+                   f"{RS}3,449 for two from the same home, or {RS}5,099 for three. See them in "
                    + a("/#plans", "the plans section") + ". Before you decide, "
                    "there is a 2-day trial: message us on WhatsApp and we will book "
                    "you into a batch. Coming from further out? "

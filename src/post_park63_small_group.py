@@ -34,7 +34,7 @@ def make(para, bullets, photo):
         "short": [
             "One batch inside the Park 63 complex, for Park 63 residents only: 5:30 to 6:30 am, Monday to Friday.",
             "The group is kept small, so the teacher can watch and adjust each person.",
-            f"Monthly plans: {RS}1,999 per person, or {RS}3,799 for two from the same home.",
+            f"Monthly plans: {RS}1,799 per person, {RS}3,449 for two from the same home, or {RS}5,099 for three.",
         ],
         "body": [
             ("A class inside the community", para(
@@ -88,8 +88,9 @@ def make(para, bullets, photo):
                     + " compares the two.")),
 
             ("Fees and how to start",
-             para(f"Plans are monthly, five classes a week, Monday to Friday: {RS}1,999 "
-                  f"per person, or {RS}3,799 in total for two people from the same home. "
+             para(f"Plans are monthly, five classes a week, Monday to Friday: {RS}1,799 "
+                  f"per person, {RS}3,449 in total for two people from the same home, "
+                  f"or {RS}5,099 for three. "
                   "You can see the plans and send an enquiry from "
                   + a("/#plans", "the plans section of our home page") + ".",
                   "Before you decide anything there is a 2-day trial: come for two "
