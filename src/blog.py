@@ -1305,7 +1305,8 @@ TRANSLATED = {"how-often-should-you-do-yoga.html",
               "morning-or-evening-yoga-class.html",
               "yoga-for-back-pain-chennai.html",
               "kids-yoga-students-on-stage.html",
-              "children-yoga-poses-our-students-hold.html"}
+              "children-yoga-poses-our-students-hold.html",
+              "small-group-yoga-classes-park-63-perungalathur.html"}
 
 import posts_more  # noqa: E402
 POSTS += posts_more.make(para, bullets, photo, qa, cite, DISCLAIMER)
@@ -1317,6 +1318,8 @@ import post_yoga_nidra  # noqa: E402
 POSTS.append(post_yoga_nidra.make(para, bullets, cite))
 import post_kids_stage  # noqa: E402
 POSTS += post_kids_stage.make(para, bullets, photo)
+import post_park63_small_group  # noqa: E402
+POSTS.append(post_park63_small_group.make(para, bullets, photo))
 
 
 if __name__ == "__main__":

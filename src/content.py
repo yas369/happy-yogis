@@ -198,10 +198,11 @@ PHOTOS = {
               "stretch, an arm balance and side poses at the same moment"),
     "ima43": ("Backbends, standing balances and an inversion in the second half of "
               "the Navaratri demonstration at Park 63"),
-    # Indoor practice, added December 2026
-    "ima44": "Two students resting in savasana on their mats in front of a yoga mural",
-    "ima45": "Three students lying on their mats with their legs raised up against the wall",
-    "ima46": "Two students in a wall-supported chair pose, arms stretched forward",
+    # Indoor practice, added December 2026. ima44-46 were taken in the yoga
+    # room at Park 63 (yas, 17 December 2026), so they say so.
+    "ima44": "Two students resting in savasana in the yoga room at Park 63, a yoga mural behind them",
+    "ima45": "Three students in the yoga room at Park 63, lying on their mats with their legs raised up against the wall",
+    "ima46": "Two students at Park 63 in a wall-supported chair pose, arms stretched forward",
     "ima47": "A teacher seated cross-legged in namaste, facing a student in a Happy Yogis T-shirt",
     # Students performing on stage, added 16 December 2026. Described from the
     # frames only: no names, results, place, date or organiser. The other

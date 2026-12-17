@@ -397,7 +397,9 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
             "Surekha teaches it.",
             "It is one batch, not four: 5:30 to 6:30 in the morning, Monday "
             "to Friday. The SSM Nagar centre carries on exactly as before, "
-            "with all four batches and Karthika teaching every one of them.")),
+            "with all four batches and Karthika teaching every one of them.")
+       + photo("ima46", "Morning practice in the yoga room at Tower&nbsp;20, "
+                        "Park&nbsp;63.")),
 
       ("Who it is for",
        para("Mostly, people who live in Park&nbsp;63. The thing that stops "
@@ -419,7 +421,12 @@ def make(para, bullets, photo, qa, cite, DISCLAIMER):
             "condition gets the practice adapted rather than being told to "
             "sit it out.",
             "If you have never done yoga before, that is the ordinary case "
-            "here, not the exception.")),
+            "here, not the exception. The group is small, and "
+            "<a href=\"small-group-yoga-classes-park-63-perungalathur.html\" "
+            "class=\"text-blue font-medium hover:underline\">here is what "
+            "that means for the hour</a>.")
+       + photo("ima45", "Legs up the wall in the yoga room at "
+                        "Park&nbsp;63.")),
 
       ("How to start",
        para("Message or call Surekha on 90256&nbsp;29706. The 2-day trial "
