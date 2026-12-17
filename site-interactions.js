@@ -521,7 +521,11 @@ if (plans) {
         const name = nameInput.value.trim();
         if (plan.dataset.kind === 'one') {
             lines.push(w('one'));
-            if (state.count) lines.push(`${w('count')}: ${label(pressed('count'))}`);
+            if (state.count) {
+                const chip = pressed('count');
+                const price = chip.dataset.price ? ` (${chip.dataset.price} ${w('month')})` : '';
+                lines.push(`${w('count')}: ${label(chip)}${price}`);
+            }
             if (state.time) lines.push(`${w('time')}: ${label(pressed('time'))}`);
         } else {
             lines.push(w('group'));

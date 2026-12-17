@@ -29,8 +29,8 @@ These were confirmed by the owner and must not be changed without asking:
 - **Monthly plans (set by the owner, Dec 2026), shown in the Plans section of both
   homepages (`src/plans.py`):** every plan is monthly, 5 classes a week, Mon–Fri.
   Group class ₹1,799 per person; from the same home, 2 people ₹3,449 in total
-  (saves ₹149) and 3 people ₹5,099 in total (saves ₹298), changed 17 Dec 2026. One-on-one online "from ₹5,999", depending on
-  how many classes, agreed with the owner by enquiry; one-on-one classes are 50 minutes.
+  (saves ₹149) and 3 people ₹5,099 in total (saves ₹298), changed 17 Dec 2026. One-on-one online ₹5,999 a month for 3 days a
+  week or ₹6,499 for 5 days, by enquiry; one-on-one classes are 50 minutes.
   Group price is the same online or at the centre, and online students may also attend in person.
   These prices are for India; no overseas prices are set, so none are shown.
 - T-shirt provided to every student · mats can be left at the centre · online and

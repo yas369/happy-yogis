@@ -1,13 +1,13 @@
 """Monthly plans and the WhatsApp plan enquiry, for the English and Tamil homes.
 
 Every price and plan here was set by the owner (via yas, 17 Dec 2026):
-  - every plan is monthly, 5 classes a week, Monday to Friday
+  - every plan is monthly; group plans are 5 classes a week, Monday to Friday
   - group class, 1 person: Rs 1,799 a month
   - group class, 2 people from the same home: Rs 3,449 a month (saves Rs 149)
   - group class, 3 people from the same home: Rs 5,099 a month (saves Rs 298)
     (prices changed on 17 Dec 2026; the owner keeps the ...99 pattern)
-  - one-on-one online: "from Rs 5,999", depending on how many classes the
-    student wants; the price is agreed with the owner, so it is an enquiry
+  - one-on-one online (yas, 17 Dec 2026): Rs 5,999 a month for 3 classes a
+    week, Rs 6,499 a month for 5 classes a week; the visitor sends an enquiry
   - one-on-one classes are 50 minutes
   - these rupee prices are for India; there are no overseas prices yet,
     so none are shown
@@ -58,12 +58,13 @@ def _plans(tamil):
              name=t("ஒருவருக்கு ஒருவர், ஆன்லைன்", "One-on-one, online"),
              price=t(f"{RUPEE}5,999 <small>முதல்</small>", f"<small>from</small> {RUPEE}5,999"), per=f"/ {month}", tag="",
              msg_price="",
-             note=t("50 நிமிட வகுப்புகள். நீங்கள் விரும்பும் வகுப்புகளின் எண்ணிக்கையைப் பொறுத்து கட்டணம்.",
-                    "50-minute classes. The price depends on how many classes you want.")),
+             note=t(f"வாரத்தில் 3 நாள் {RUPEE}5,999, 5 நாள் {RUPEE}6,499. 50 நிமிட வகுப்புகள்.",
+                    f"{RUPEE}5,999 for 3 days a week, {RUPEE}6,499 for 5 days. 50-minute classes.")),
     ]
 
 
 def _chip(group, value, label, sub="", pressed=False, extra=""):
+    """A tap-to-pick chip. The WhatsApp message reads only the <span>."""
     small = f"<small>{sub}</small>" if sub else ""
     return (f'<button type="button" class="pl-chip" data-pl-{group}="{value}" '
             f'aria-pressed="{str(pressed).lower()}"{extra}><span>{label}</span>{small}</button>')
@@ -118,10 +119,15 @@ def plans_section(tamil=False):
     batch_chips += _chip("batch", "any", t("இன்னும் முடிவு செய்யவில்லை", "Not sure yet"),
                          extra=' data-centre="all"')
 
-    count_chips = "".join(_chip("count", v, l) for v, l in (
-        ("3", t("வாரத்தில் 3", "3 a week")),
-        ("5", t("வாரத்தில் 5", "5 a week")),
-        ("any", t("பேசி முடிவு செய்வோம்", "Let's discuss"))))
+    # One-on-one prices per week (yas, 17 Dec 2026). data-price goes into
+    # the WhatsApp message; the <small> shows it on the chip.
+    count_chips = "".join(
+        _chip("count", v, l, f"{RUPEE}{p} / {t('மாதம்', 'month')}" if p else "",
+              extra=f' data-price="₹{p}"' if p else "")
+        for v, l, p in (
+            ("3", t("வாரத்தில் 3 நாள்", "3 days a week"), "5,999"),
+            ("5", t("வாரத்தில் 5 நாள்", "5 days a week"), "6,499"),
+            ("any", t("பேசி முடிவு செய்வோம்", "Let's discuss"), "")))
     time_chips = "".join(_chip("time", v, l) for v, l in (
         ("morning", t("காலை", "Morning")),
         ("afternoon", t("மதியம்", "Afternoon")),
@@ -150,9 +156,9 @@ def plans_section(tamil=False):
 
     lbl = t("மாதாந்திர திட்டங்கள்", "Monthly plans")
     heading = t("உங்களுக்கு ஏற்ற திட்டத்தைத் தேர்ந்தெடுங்கள்", "Choose a plan that fits you")
-    lede = t("ஒவ்வொரு திட்டமும் மாதாந்திரம், வாரத்தில் 5 நாள், திங்கள் முதல் வெள்ளி வரை. "
+    lede = t("ஒவ்வொரு திட்டமும் மாதாந்திரம். குழு வகுப்புகள் வாரத்தில் 5 நாள், திங்கள் முதல் வெள்ளி வரை. "
              "தேர்வுகளைத் தொட்டால் WhatsApp செய்தி தானாகத் தயாராகும்.",
-             "Every plan is monthly, with classes 5 days a week, Monday to Friday. "
+             "Every plan is monthly. Group classes run 5 days a week, Monday to Friday. "
              "Tap your choices and we will write the WhatsApp message for you.")
     same = t("ஆன்லைனிலும் மையத்திலும் ஒரே கட்டணம். ஆன்லைன் வகுப்புகள் அனைவருக்கும்; ஆன்லைனில் சேர்ந்தவர்கள் "
              "எஸ்.எஸ்.எம். நகருக்கு நேரில் வந்தும் பயிற்சி செய்யலாம். பார்க் 63 யோகா அறை " + "பார்க் 63 குடியிருப்போருக்கு மட்டும்" + ".",
@@ -193,7 +199,7 @@ def plans_section(tamil=False):
 
                     <div class="pl-flow" data-pl-flow="one" hidden>
                         <div class="pl-step">
-                            <p class="tb-step__l"><span class="tp-n" aria-hidden="true">2</span>{t("வாரத்துக்கு எத்தனை வகுப்புகள்?", "How many classes a week?")}</p>
+                            <p class="tb-step__l"><span class="tp-n" aria-hidden="true">2</span>{t("வாரத்துக்கு எத்தனை நாள்?", "How many days a week?")}</p>
                             <div class="pl-chips" role="group" aria-label="{words["count"]}">{count_chips}</div>
                         </div>
                         <div class="pl-step">
