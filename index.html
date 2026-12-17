@@ -1602,6 +1602,85 @@
         </div>
     </section>
 
+    <!-- Monthly plans and the WhatsApp plan enquiry (plans.py). -->
+    <section id="plans" aria-labelledby="plans-h" class="pl-band py-16 lg:py-24">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="max-w-2xl">
+                <p class="lbl">Monthly plans</p>
+                <h2 id="plans-h" class="mt-3 text-d2 text-ink">Choose a plan that fits you</h2>
+                <p class="mt-5 text-[17px] leading-relaxed text-ink/75">Every plan is monthly, with classes 5 days a week, Monday to Friday. Tap your choices and we will write the WhatsApp message for you.</p>
+            </div>
+
+            <div class="pl mt-10" data-plans data-wa="https://wa.me/919994247450" data-w-hello="Hello Happy Yogis!" data-w-group="I&#x27;d like to join the monthly group class." data-w-one="I&#x27;d like to ask about one-on-one online sessions." data-w-plan="Plan" data-w-month="a month" data-w-centre="Centre" data-w-batch="Batch" data-w-count="Classes" data-w-time="Preferred time" data-w-name="Name" data-w-fallback="Hello Happy Yogis! I&#x27;d like to ask about your monthly plans." data-w-ready="Your message is ready" data-w-pick="Pick a plan to start.">
+                <div class="pl-step">
+                    <p class="tb-step__l"><span class="tp-n" aria-hidden="true">1</span>Pick your plan</p>
+                    <ul class="pl-cards" role="list"><li><button type="button" class="pl-card" data-pl-plan="solo" data-kind="group"
+                data-label="Group class, 1 person" data-price="₹1,999" aria-pressed="false">
+                <span class="pl-card__top"><span class="pl-card__name">Group class, 1 person</span></span>
+                <span class="pl-card__price"><span class="pl-rs">&#8377;</span>1,999<span class="pl-card__per">/ month</span></span>
+                <span class="pl-card__note">5 classes a week, Monday to Friday.</span>
+                <span class="pl-card__pick" aria-hidden="true"><svg class="i w-4 h-4" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></span>
+            </button></li><li><button type="button" class="pl-card" data-pl-plan="duo" data-kind="group"
+                data-label="2 people from the same home" data-price="₹3,799" aria-pressed="false">
+                <span class="pl-card__top"><span class="pl-card__name">2 people from the same home</span><span class="pl-tag">Save <span class="pl-rs">&#8377;</span>199</span></span>
+                <span class="pl-card__price"><span class="pl-rs">&#8377;</span>3,799<span class="pl-card__per">/ month</span></span>
+                <span class="pl-card__note">Total for both of you. 5 classes a week.</span>
+                <span class="pl-card__pick" aria-hidden="true"><svg class="i w-4 h-4" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></span>
+            </button></li><li><button type="button" class="pl-card" data-pl-plan="one" data-kind="one"
+                data-label="One-on-one, online" data-price="" aria-pressed="false">
+                <span class="pl-card__top"><span class="pl-card__name">One-on-one, online</span></span>
+                <span class="pl-card__price"><small>from</small> <span class="pl-rs">&#8377;</span>5,999<span class="pl-card__per">/ month</span></span>
+                <span class="pl-card__note">50-minute classes. The price depends on how many classes you want.</span>
+                <span class="pl-card__pick" aria-hidden="true"><svg class="i w-4 h-4" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></span>
+            </button></li></ul>
+                    <p class="pl-fine">These prices are for students in India. Joining from abroad? Ask us on WhatsApp.</p>
+                </div>
+
+                <div class="pl-builder card" data-enhanced hidden>
+                    <div class="pl-flow" data-pl-flow="group" hidden>
+                        <div class="pl-step">
+                            <p class="tb-step__l"><span class="tp-n" aria-hidden="true">2</span>Where would you like to join?</p>
+                            <div class="pl-chips" role="group" aria-label="Centre"><button type="button" class="pl-chip" data-pl-centre="ssm" aria-pressed="false"><span>SSM Nagar</span></button><button type="button" class="pl-chip" data-pl-centre="park" aria-pressed="false"><span>Park 63</span></button><button type="button" class="pl-chip" data-pl-centre="online" aria-pressed="false"><span>Online</span><small>From home</small></button></div>
+                        </div>
+                        <div class="pl-step">
+                            <p class="tb-step__l"><span class="tp-n" aria-hidden="true">3</span>Pick a batch</p>
+                            <div class="pl-chips pl-chips--batch" role="group" aria-label="Batch"><button type="button" class="pl-chip" data-pl-batch="ssm-0" aria-pressed="false" data-centre="ssm"><span>5:30 – 6:15 am</span></button><button type="button" class="pl-chip" data-pl-batch="ssm-1" aria-pressed="false" data-centre="ssm"><span>6:15 – 7:15 am</span></button><button type="button" class="pl-chip" data-pl-batch="ssm-2" aria-pressed="false" data-centre="ssm"><span>10:00 – 11:00 am</span><small>Ladies only</small></button><button type="button" class="pl-chip" data-pl-batch="ssm-3" aria-pressed="false" data-centre="ssm"><span>5:00 – 6:00 pm</span></button><button type="button" class="pl-chip" data-pl-batch="park-0" aria-pressed="false" data-centre="park"><span>5:30 – 6:30 am</span></button><button type="button" class="pl-chip" data-pl-batch="any" aria-pressed="false" data-centre="all"><span>Not sure yet</span></button></div>
+                            <p class="pl-fine">India Standard Time (IST).</p>
+                        </div>
+                    </div>
+
+                    <div class="pl-flow" data-pl-flow="one" hidden>
+                        <div class="pl-step">
+                            <p class="tb-step__l"><span class="tp-n" aria-hidden="true">2</span>How many classes a week?</p>
+                            <div class="pl-chips" role="group" aria-label="Classes"><button type="button" class="pl-chip" data-pl-count="3" aria-pressed="false"><span>3 a week</span></button><button type="button" class="pl-chip" data-pl-count="5" aria-pressed="false"><span>5 a week</span></button><button type="button" class="pl-chip" data-pl-count="any" aria-pressed="false"><span>Let's discuss</span></button></div>
+                        </div>
+                        <div class="pl-step">
+                            <p class="tb-step__l"><span class="tp-n" aria-hidden="true">3</span>What time suits you?</p>
+                            <div class="pl-chips" role="group" aria-label="Preferred time"><button type="button" class="pl-chip" data-pl-time="morning" aria-pressed="false"><span>Morning</span></button><button type="button" class="pl-chip" data-pl-time="afternoon" aria-pressed="false"><span>Afternoon</span></button><button type="button" class="pl-chip" data-pl-time="evening" aria-pressed="false"><span>Evening</span></button><button type="button" class="pl-chip" data-pl-time="any" aria-pressed="false"><span>Flexible</span></button></div>
+                        </div>
+                    </div>
+
+                    <div class="pl-step" data-pl-namestep hidden>
+                        <label class="tb-step__l" for="pl-name-en"><span class="tp-n" aria-hidden="true">4</span>Your name (optional)</label>
+                        <input id="pl-name-en" class="pl-input" type="text" data-pl-name autocomplete="name" maxlength="60"
+                               placeholder="Your name">
+                    </div>
+
+                    <div class="pl-preview" aria-live="polite">
+                        <p class="pl-preview__l"><svg class="i w-4 h-4" aria-hidden="true" focusable="false"><use href="#i-message-circle"></use></svg><span data-pl-status>Pick a plan to start.</span></p>
+                        <p class="pl-preview__msg" data-pl-preview></p>
+                    </div>
+                </div>
+
+                <div class="pl-actions">
+                    <a data-pl-link class="pl-cta" href="https://wa.me/919994247450?text=Hello%20Happy%20Yogis%21%20I%27d%20like%20to%20ask%20about%20your%20monthly%20plans." target="_blank" rel="noopener noreferrer"><svg class="i w-5 h-5" aria-hidden="true" focusable="false"><use href="#i-message-circle"></use></svg>Send on WhatsApp</a>
+                    <a href="tel:+919994247450" class="tp-call border font-medium"><svg class="i w-4 h-4" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg>Call +91 99942 47450</a>
+                </div>
+                <p class="tp-hint">WhatsApp opens with your message typed in. Press Send and the centre owner will reply.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- What we teach. Tiles in a grid, on paper so the sand timetable band
          above reads as a separate block. The chips sit directly over the grid
          they filter. -->

@@ -6,7 +6,8 @@ interview. Nothing in this file may be invented or inferred:
   - 4 batches (the 8-9am batch was removed; it does not run)
   - opening hours Mon-Fri 05:30-19:00 (classes to 18:00, reception to 19:00)
   - a 2-day trial, with NO price shown anywhere on the site
-  - no fees of any kind published
+  - no other fees published; the monthly plan prices the owner set in
+    Dec 2026 live in plans.py and nowhere else
   - no social links (sameAs removed at the owner's instruction)
 """
 

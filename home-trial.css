@@ -246,3 +246,111 @@ html:has(.trial-dialog[open]) { overflow: hidden; }
     .photo-strip { overflow-x: auto; }
     .photo-strip__track { animation: none; }
 }
+
+/* Monthly plans and the WhatsApp plan enquiry (src/plans.py). The plan cards
+   are plain content without JavaScript; the steps under them appear once the
+   script runs. Picked things fill with saffron, the same language as the
+   timetable's centre buttons, so a choice always looks like a choice. */
+.pl-band { background: var(--paper); }
+.pl { display: grid; gap: 1.4rem; max-width: 56rem; }
+.pl-step { display: grid; gap: .7rem; }
+.pl-step[hidden], .pl-flow[hidden] { display: none; }
+.pl-fine { margin: 0; font-size: .85rem; line-height: 1.55; color: var(--muted); }
+
+.pl-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+@media (min-width: 768px) { .pl-cards { grid-template-columns: repeat(3, 1fr); } }
+.pl-cards li { display: flex; }
+.pl-card {
+    position: relative; display: grid; align-content: start; gap: .45rem; width: 100%;
+    padding: 1.1rem 1.15rem 1.15rem; text-align: start; cursor: pointer;
+    background: var(--card, #fff); color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 1rem;
+    box-shadow: 0 1px 2px #0e24390d;
+    transition: border-color .2s, box-shadow .25s var(--ease), transform .2s var(--ease), background-color .2s;
+}
+.pl-card:hover { border-color: var(--saffron); box-shadow: 0 8px 24px #0e243914; transform: translateY(-2px); }
+.pl-card:active { transform: scale(.985); }
+.pl-card:focus-visible { outline: 2px solid var(--saffron); outline-offset: 3px; }
+.pl-card__top { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; padding-inline-end: 2rem; }
+.pl-card__name { font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.pl-tag {
+    display: inline-flex; align-items: center; padding: .15rem .55rem; border-radius: 999px;
+    background: #E6F4EA; color: #1E6B3A; font-size: .75rem; font-weight: 600;
+}
+.pl-card__price {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem;
+    font: 600 2rem/1.1 'DM Sans', system-ui, sans-serif; letter-spacing: -.01em; color: var(--ink);
+}
+.pl-card__price small { font-size: .95rem; font-weight: 500; color: var(--muted); }
+.pl-card__per { font-size: .9rem; font-weight: 500; color: var(--muted); }
+.pl-rs { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Tamil', sans-serif; font-weight: 600; margin-inline-end: .05em; }
+.pl-card__note { font-size: .88rem; line-height: 1.5; color: var(--muted); }
+.pl-card__pick {
+    position: absolute; top: 1rem; inset-inline-end: 1rem; display: grid; place-items: center;
+    width: 1.6rem; height: 1.6rem; border-radius: 999px; border: 1.5px solid var(--line);
+    color: transparent; transition: background-color .2s, border-color .2s, color .2s, transform .3s var(--ease);
+}
+.pl-card[aria-pressed="true"] {
+    border-color: var(--saffron); background: #FFF7F0;
+    box-shadow: 0 0 0 3px rgba(255, 106, 0, .14), 0 8px 24px #0e243914;
+}
+.pl-card[aria-pressed="true"] .pl-card__pick { background: var(--saffron); border-color: var(--saffron); color: #fff; transform: scale(1.08); }
+.js .pl-card { cursor: pointer; }
+html:not(.js) .pl-card { cursor: default; }
+html:not(.js) .pl-card__pick { display: none; }
+
+.pl-builder { display: grid; gap: 1.3rem; padding: clamp(1rem, 3vw, 1.5rem); border-radius: 1.1rem; }
+.pl-builder[hidden] { display: none; }
+.pl-flow { display: grid; gap: 1.3rem; }
+.pl-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pl-chip {
+    display: inline-grid; gap: .05rem; justify-items: start; min-height: 48px;
+    padding: .55rem 1rem; border: 1.5px solid var(--line); border-radius: .8rem;
+    background: var(--paper); color: var(--ink); text-align: start; cursor: pointer;
+    font-weight: 600; font-size: .95rem; line-height: 1.3;
+    transition: border-color .2s, background-color .2s, color .2s, transform .15s var(--ease), opacity .2s;
+}
+.pl-chip small { font-weight: 400; font-size: .76rem; color: var(--muted); }
+.pl-chip:hover { border-color: var(--saffron); }
+.pl-chip:active { transform: scale(.96); }
+.pl-chip:focus-visible { outline: 2px solid var(--saffron); outline-offset: 2px; }
+.pl-chip[aria-pressed="true"] { border-color: var(--saffron); background: var(--saffron); color: #fff; }
+.pl-chip[aria-pressed="true"] small { color: #fff; opacity: .9; }
+.pl-chip[hidden] { display: none; }
+.pl-input {
+    width: 100%; max-width: 24rem; min-height: 48px; padding: .6rem .9rem;
+    border: 1.5px solid var(--line); border-radius: .8rem; background: var(--paper);
+    font-size: 1rem; color: var(--ink);
+}
+.pl-input:focus { outline: none; border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(255, 106, 0, .14); }
+
+.pl-preview { padding: .9rem 1rem; border-radius: .9rem; background: var(--sand); }
+.pl-preview__l { display: flex; align-items: center; gap: .45rem; margin: 0; font-size: .85rem; font-weight: 600; color: var(--blue); }
+.pl-preview__msg { margin: .55rem 0 0; white-space: pre-line; font-size: .92rem; line-height: 1.55; color: var(--ink); }
+.pl-preview__msg:empty { display: none; }
+
+.pl-actions { display: grid; gap: .6rem; }
+.pl-cta {
+    display: flex; align-items: center; justify-content: center; gap: .55rem;
+    min-height: 52px; padding: 0 1.5rem; border-radius: 999px;
+    background: #128C4A; color: #fff; font-size: 1.02rem; font-weight: 600; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(18, 140, 74, .25);
+    transition: transform .15s var(--ease), background-color .2s, box-shadow .2s;
+}
+.pl-cta:hover { background: #0F7A40; color: #fff; }
+.pl-cta:active { transform: scale(.97); }
+.pl-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.pl-cta[aria-disabled="true"] { background: #6B8F7A; box-shadow: none; }
+@media (min-width: 520px) {
+    .pl-actions { grid-template-columns: auto auto; justify-content: start; align-items: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pl-flow:not([hidden]), .pl-step[data-pl-namestep]:not([hidden]) { animation: pl-in .35s var(--ease) both; }
+    .pl-preview__msg.is-new { animation: pl-in .3s var(--ease) both; }
+}
+@keyframes pl-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+    .pl-card, .pl-chip, .pl-cta, .pl-card__pick { transition: none; }
+    .pl-card:hover { transform: none; }
+}

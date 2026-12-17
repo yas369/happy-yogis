@@ -21,6 +21,7 @@ import ta_strings as T
 OUT = os.path.join(B.OUT, "ta")
 
 
+from plans import plans_section
 from discovery import article_contents, hero_review, post_topic, topic_buttons, trial_dialog
 
 def wa(msg):
@@ -344,6 +345,7 @@ def build_index():
         </div>
     </section>
 
+{plans_section(tamil=True)}
     <!-- About -->
     <section id="about" aria-labelledby="about-h" class="py-16 lg:py-24">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">

@@ -478,3 +478,110 @@ if (analytics) {
     if (enabled) loadAnalytics();
     show(analytics);
 }
+
+// Monthly plans (src/plans.py): tap a plan, then the options under it, and
+// the WhatsApp button carries a message built from those choices. Without
+// this script the plan cards are plain content and the button opens a
+// general plans message.
+const plans = document.querySelector('[data-plans]');
+if (plans) {
+    const w = (key) => plans.dataset['w' + key[0].toUpperCase() + key.slice(1)];
+    const cards = [...plans.querySelectorAll('[data-pl-plan]')];
+    const flows = [...plans.querySelectorAll('[data-pl-flow]')];
+    const nameStep = plans.querySelector('[data-pl-namestep]');
+    const nameInput = plans.querySelector('[data-pl-name]');
+    const preview = plans.querySelector('[data-pl-preview]');
+    const status = plans.querySelector('[data-pl-status]');
+    const link = plans.querySelector('[data-pl-link]');
+    const batchChips = [...plans.querySelectorAll('[data-pl-batch]')];
+    const state = {plan: null, centre: '', batch: '', count: '', time: ''};
+    const label = (el) => el ? el.querySelector('span').textContent.trim() : '';
+    const pressed = (group) => plans.querySelector(`[data-pl-${group}][aria-pressed="true"]`);
+
+    function press(group, button) {
+        plans.querySelectorAll(`[data-pl-${group}]`).forEach(b => {
+            b.setAttribute('aria-pressed', String(b === button));
+        });
+    }
+
+    function filterBatches() {
+        const centre = state.centre;
+        batchChips.forEach(chip => {
+            const at = chip.dataset.centre;
+            chip.hidden = Boolean(centre) && centre !== 'online' && at !== 'all' && at !== centre;
+        });
+        const current = pressed('batch');
+        if (current && current.hidden) { press('batch', null); state.batch = ''; }
+    }
+
+    function message() {
+        const plan = state.plan;
+        if (!plan) return '';
+        const lines = [w('hello')];
+        const name = nameInput.value.trim();
+        if (plan.dataset.kind === 'one') {
+            lines.push(w('one'));
+            if (state.count) lines.push(`${w('count')}: ${label(pressed('count'))}`);
+            if (state.time) lines.push(`${w('time')}: ${label(pressed('time'))}`);
+        } else {
+            lines.push(w('group'));
+            lines.push(`${w('plan')}: ${plan.dataset.label} (${plan.dataset.price} ${w('month')})`);
+            if (state.centre) lines.push(`${w('centre')}: ${label(pressed('centre'))}`);
+            if (state.batch) {
+                const chip = pressed('batch');
+                const where = state.centre === 'online' && chip.dataset.centre !== 'all'
+                    ? ` (${label(plans.querySelector(`[data-pl-centre="${chip.dataset.centre}"]`))})` : '';
+                lines.push(`${w('batch')}: ${label(chip)}${where}`);
+            }
+        }
+        if (name) lines.push(`${w('name')}: ${name}`);
+        return lines.join('\n');
+    }
+
+    function update() {
+        const text = message();
+        if (text) {
+            link.href = `${plans.dataset.wa}?text=${encodeURIComponent(text)}`;
+            if (preview.textContent !== text) {
+                preview.textContent = text;
+                preview.classList.remove('is-new');
+                void preview.offsetWidth;
+                preview.classList.add('is-new');
+            }
+            status.textContent = w('ready');
+        } else {
+            link.href = `${plans.dataset.wa}?text=${encodeURIComponent(w('fallback'))}`;
+            preview.textContent = '';
+            status.textContent = w('pick');
+        }
+    }
+
+    cards.forEach(card => card.addEventListener('click', () => {
+        const changed = state.plan !== card;
+        state.plan = card;
+        press('plan', card);
+        const kind = card.dataset.kind;
+        flows.forEach(flow => { flow.hidden = flow.dataset.plFlow !== kind; });
+        nameStep.hidden = false;
+        update();
+        if (changed && window.matchMedia('(max-width: 767px)').matches) {
+            const target = plans.querySelector(`[data-pl-flow="${kind}"]`);
+            const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            target.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'nearest'});
+        }
+    }));
+
+    for (const group of ['centre', 'batch', 'count', 'time']) {
+        plans.querySelectorAll(`[data-pl-${group}]`).forEach(button => button.addEventListener('click', () => {
+            const again = button.getAttribute('aria-pressed') === 'true';
+            press(group, again ? null : button);
+            state[group] = again ? '' : button.dataset['pl' + group[0].toUpperCase() + group.slice(1)];
+            if (group === 'centre') filterBatches();
+            update();
+        }));
+    }
+    nameInput.addEventListener('input', update);
+
+    plans.querySelectorAll('[data-enhanced]').forEach(show);
+    update();
+}

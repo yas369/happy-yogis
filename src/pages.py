@@ -9,6 +9,7 @@ from build import (head, nav, footer, SCRIPT, icon, wa, BASE, PHONE_HREF,
 import content as C
 from blog import newest_first
 from discovery import batch_panel, hero_review, trial_dialog, trial_picker
+from plans import plans_section
 
 # The site root, derived from this file's location so a clone works
 # wherever it sits. HAPPY_YOGIS_ROOT overrides it if ever needed.
@@ -595,6 +596,7 @@ def build_index():
         </div>
     </section>
 
+{plans_section()}
     <!-- What we teach. Tiles in a grid, on paper so the sand timetable band
          above reads as a separate block. The chips sit directly over the grid
          they filter. -->

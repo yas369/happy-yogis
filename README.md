@@ -23,9 +23,15 @@ These were confirmed by the owner and must not be changed without asking:
 - **SSM Nagar batches, Monday to Friday:** 5:30–6:15 am (45 min) · 6:15–7:15 am ·
   10:00–11:00 am (**women only**) · 5:00–6:00 pm. There is no 8–9 am batch.
 - **Opening hours 5:30 am – 7:00 pm**, Mon–Fri. Closed weekends and public holidays.
-- **A 2-day trial. The price is deliberately not published anywhere on the site**,
-  and regular class fees are not published on the site. One-off workshop fees may be
-  listed only when explicitly supplied and approved by the owner for that event.
+- **A 2-day trial. The trial price is deliberately not published anywhere on the site.**
+  One-off workshop fees may be listed only when explicitly supplied and approved by
+  the owner for that event.
+- **Monthly plans (set by the owner, Dec 2026), shown in the Plans section of both
+  homepages (`src/plans.py`):** every plan is monthly, 5 classes a week, Mon–Fri.
+  Group class ₹1,999 per person; 2 people from the same home ₹3,799 in total
+  (saves ₹199); no three-person offer. One-on-one online "from ₹5,999", depending on
+  how many classes, agreed with the owner by enquiry; one-on-one classes are 50 minutes.
+  These prices are for India; no overseas prices are set, so none are shown.
 - T-shirt provided to every student · mats can be left at the centre · online and
   in-person both offered, and students may switch between them.
 - **No social media links.** `sameAs` was removed from the schema at the owner's
