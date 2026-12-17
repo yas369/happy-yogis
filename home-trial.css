@@ -354,3 +354,5 @@ html:not(.js) .pl-card__pick { display: none; }
     .pl-card, .pl-chip, .pl-cta, .pl-card__pick { transition: none; }
     .pl-card:hover { transform: none; }
 }
+.pl-same { display: flex; align-items: flex-start; gap: .5rem; margin: 0; font-size: .92rem; line-height: 1.5; color: var(--ink); }
+.pl-same svg { flex: 0 0 auto; margin-top: .2rem; color: #1E6B3A; }

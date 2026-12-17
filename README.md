@@ -31,6 +31,7 @@ These were confirmed by the owner and must not be changed without asking:
   Group class ₹1,999 per person; 2 people from the same home ₹3,799 in total
   (saves ₹199); no three-person offer. One-on-one online "from ₹5,999", depending on
   how many classes, agreed with the owner by enquiry; one-on-one classes are 50 minutes.
+  Group price is the same online or at the centre, and online students may also attend in person.
   These prices are for India; no overseas prices are set, so none are shown.
 - T-shirt provided to every student · mats can be left at the centre · online and
   in-person both offered, and students may switch between them.

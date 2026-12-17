@@ -139,6 +139,8 @@ def plans_section(tamil=False):
              "தேர்வுகளைத் தொட்டால் WhatsApp செய்தி தானாகத் தயாராகும்.",
              "Every plan is monthly, with classes 5 days a week, Monday to Friday. "
              "Tap your choices and we will write the WhatsApp message for you.")
+    same = t("ஆன்லைனிலும் மையத்திலும் ஒரே கட்டணம். ஆன்லைனில் சேர்ந்தவர்கள் மையத்துக்கு நேரில் வந்தும் பயிற்சி செய்யலாம்.",
+             "Same price online or at the centre, and if you join online you can come to the centre in person too.")
     india = t("இந்தக் கட்டணங்கள் இந்தியாவில் உள்ளவர்களுக்கு. வெளிநாட்டிலிருந்து சேர விரும்பினால் WhatsApp-ல் கேளுங்கள்.",
               "These prices are for students in India. Joining from abroad? Ask us on WhatsApp.")
 
@@ -155,6 +157,7 @@ def plans_section(tamil=False):
                 <div class="pl-step">
                     <p class="tb-step__l"><span class="tp-n" aria-hidden="true">1</span>{t("திட்டத்தைத் தேர்ந்தெடுங்கள்", "Pick your plan")}</p>
                     <ul class="pl-cards" role="list">{''.join(cards)}</ul>
+                    <p class="pl-same">{icon("check", "w-4 h-4")}<span>{same}</span></p>
                     <p class="pl-fine">{india}</p>
                 </div>
 
