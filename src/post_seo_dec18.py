@@ -5,7 +5,7 @@ Rules kept on purpose:
 - Every post names the 10:00 to 11:00 am women-only batch at SSM Nagar
   (yas, 18 Dec 2026: "Mention women batches in new blogs").
 - Only site facts: content.BATCHES, the 2-day trial (price unpublished), the
-  monthly plans in plans.PRICES, online at all four times with the same
+  monthly packs in plans.PRICES, online at all four times with the same
   teachers, Karthika teaching every SSM Nagar batch, the privacy policy's own
   words on enquiries, disappearing messages and photo removal.
 - Nothing is said about how teachers correct (by hand or by word), about who
@@ -31,7 +31,7 @@ def a(href, text):
 
 
 LADIES = "the 10:00 to 11:00 am women-only batch"
-PLANS = a("/#plans", "the plans section")
+PLANS = a("/#packs", "the packs section")
 TAMB = a("yoga-classes-tambaram.html", "Yoga classes near Tambaram")
 PERU = a("yoga-classes-perungalathur.html", "yoga classes in Perungalathur")
 WOMEN = a("yoga-classes-near-me-for-women-chennai.html", "yoga classes for women")
@@ -46,7 +46,7 @@ def batches(bullets):
 
 
 def price_line():
-    return (f"Plans are monthly, five classes a week: {RS}{PRICES['g1']} per person, "
+    return (f"Packs are monthly, five classes a week: {RS}{PRICES['g1']} per person, "
             f"{RS}{PRICES['g2']} for two from the same home, or {RS}{PRICES['g3']} for three. "
             f"The price is the same online or at the centre. See {PLANS}. Before you "
             "decide, there is a 2-day trial: message us on WhatsApp and we will book you "
@@ -81,7 +81,7 @@ def make(para, bullets, photo, qa):
         "short": [
             "The 10:00 to 11:00 am batch at SSM Nagar is for women only, Monday to Friday.",
             "A woman teacher, Karthika, teaches it. You can join in person or online.",
-            "Plans start at " + RS + PRICES["g1"] + " a month, with a 2-day trial first.",
+            "Packs start at " + RS + PRICES["g1"] + " a month, with a 2-day trial first.",
         ],
         "body": [
             ("Why 10 in the morning", para(
@@ -209,7 +209,7 @@ def make(para, bullets, photo, qa):
          "tell you what to change. That is the point of a live class over a recording."),
         ("What if I am not comfortable on camera?",
          "Tell us before you join and ask how the batch works. You can also come to SSM "
-         "Nagar in person instead, on the same plan."),
+         "Nagar in person instead, on the same pack."),
     ]
     w3 = {
         "slug": "women-only-online-yoga-at-home.html",
@@ -257,7 +257,7 @@ def make(para, bullets, photo, qa):
                 "it falls after the morning rush at home.",
                 "If something about the online class makes you uneasy, say so before "
                 "you join and ask how the batch works. Nothing stops you coming to SSM "
-                "Nagar instead: online students can attend in person on the same plan.")),
+                "Nagar instead: online students can attend in person on the same pack.")),
 
             ("Joining", batches(bullets)
              + para(price_line() + " Our guide to "
@@ -329,7 +329,7 @@ def make(para, bullets, photo, qa):
 
             ("What we keep, and what we do not", bullets(
                 "<strong>The website does not ask for health details.</strong> The class "
-                "picker and plans only build a WhatsApp message with the centre, format "
+                "picker and packs only build a WhatsApp message with the centre, format "
                 "and batch you chose.",
                 "<strong>The chat helper keeps a phone number or email</strong>, only if "
                 "you leave one so the centre can call you back. It goes into the centre's "
@@ -519,7 +519,7 @@ def make(para, bullets, photo, qa):
             ("Two ways to practise from Selaiyur", para(
                 "Selaiyur students practise with us in one of two ways: at the SSM Nagar "
                 "centre in New Perungalathur, or online from home, taught live by the "
-                "same teacher. Many mix the two, and the plan is the same price either way.")),
+                "same teacher. Many mix the two, and the pack is the same price either way.")),
 
             ("Women: the women-only batch, without the trip", para(
                 LADIES[0].upper() + LADIES[1:] + " is taught at SSM Nagar and live online "
@@ -553,7 +553,7 @@ def make(para, bullets, photo, qa):
     l4_faq = [
         ("How much is it for a mother and child?",
          "Two people from the same home pay " + RS + PRICES["g2"] + " a month in total, and "
-         "three pay " + RS + PRICES["g3"] + ". Each plan is five classes a week."),
+         "three pay " + RS + PRICES["g3"] + ". Each pack is five classes a week."),
         ("Can a child come to the women-only batch with their mother?",
          "No. The 10:00 to 11:00 am batch is for women only. Children can join any other "
          "batch."),
@@ -562,13 +562,13 @@ def make(para, bullets, photo, qa):
          "batch is also taught live online."),
     ]
     l4 = {
-        "slug": "mother-and-child-yoga-family-plans.html",
+        "slug": "mother-and-child-yoga-family-packs.html",
         "date": DATE, "date_text": DATE_TEXT,
-        "title": "Yoga for mothers and children: family plans",
-        "meta": ("Mother and child yoga near Tambaram, Perungalathur and Selaiyur: plans for "
+        "title": "Yoga for mothers and children: family packs",
+        "meta": ("Mother and child yoga near Tambaram, Perungalathur and Selaiyur: packs for "
                  "two or three from one home, a women-only 10 am batch, children in the rest."),
         "standfirst": ("It is easier to keep going when someone at home is going too. "
-                       "Our plans for two or three people from the same home make that "
+                       "Our packs for two or three people from the same home make that "
                        "cheaper, and our timetable makes room for mothers on their own too."),
         "photo": "ima22",
         "short": [
@@ -583,12 +583,12 @@ def make(para, bullets, photo, qa):
                 "together usually get each other out of the door on the mornings it is "
                 "hard. A child on the next mat copies what you do.")),
 
-            ("The plans for one home", bullets(
+            ("The packs for one home", bullets(
                 f"<strong>Two people</strong> &mdash; {RS}{PRICES['g2']} a month in total, "
-                f"which saves {RS}{PRICES['save2']} against two single plans.",
+                f"which saves {RS}{PRICES['save2']} against two single packs.",
                 f"<strong>Three people</strong> &mdash; {RS}{PRICES['g3']} a month in total, "
                 f"which saves {RS}{PRICES['save3']}.",
-                "Every group plan is five classes a week, Monday to Friday, and the price "
+                "Every group pack is five classes a week, Monday to Friday, and the price "
                 "is the same online or at the centre.")
              + para("See " + PLANS + " for the details, and start with a 2-day trial.")),
 

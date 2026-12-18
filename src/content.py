@@ -412,7 +412,7 @@ def plan_offers():
                                        "price": price.replace(",", ""), "priceCurrency": "INR",
                                        "unitText": "month"},
                 "eligibleRegion": {"@type": "Country", "name": "India"},
-                "url": f"{BASE}/#plans"}
+                "url": f"{BASE}/#packs"}
     return [
         offer("Group class, 1 person", p["g1"], "Monthly, 5 classes a week, Monday to Friday, at a centre or online."),
         offer("Group class, 2 people from the same home", p["g2"], "Monthly, 5 classes a week each, total for two."),

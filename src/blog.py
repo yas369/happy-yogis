@@ -1332,7 +1332,7 @@ TRANSLATED = {"how-often-should-you-do-yoga.html",
               "yoga-selaiyur-women-children.html",
               "yoga-near-tambaram-women-children.html",
               "yoga-perungalathur-women-children.html",
-              "mother-and-child-yoga-family-plans.html"}
+              "mother-and-child-yoga-family-packs.html"}
 
 import posts_more  # noqa: E402
 POSTS += posts_more.make(para, bullets, photo, qa, cite, DISCLAIMER)

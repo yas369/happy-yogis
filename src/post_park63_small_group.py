@@ -3,7 +3,7 @@
 
 Built from the three Park 63 photos (ima44-46) and facts already on the site:
 the room at Tower 20, the one 5:30-6:30 am batch, Surekha and her number, the
-shape of the hour, the 2-day trial and the monthly plans yas set on
+shape of the hour, the 2-day trial and the monthly packs yas set on
 17 December. On purpose, nothing else: no group size, because none was given;
 no claim that the complex is gated; no names of the people in the photos.
 yas confirmed the same day that Park 63 is for Park 63 residents only and that
@@ -34,7 +34,7 @@ def make(para, bullets, photo):
         "short": [
             "One batch inside the Park 63 complex, for Park 63 residents only: 5:30 to 6:30 am, Monday to Friday.",
             "The group is kept small, so the teacher can watch and adjust each person.",
-            f"Monthly plans: {RS}1,799 per person, {RS}3,449 for two from the same home, or {RS}5,099 for three.",
+            f"Monthly packs: {RS}1,799 per person, {RS}3,449 for two from the same home, or {RS}5,099 for three.",
         ],
         "body": [
             ("A class inside the community", para(
@@ -79,7 +79,7 @@ def make(para, bullets, photo):
                 "ready for, and in a small group the teacher can show you each one.",
                 "<strong>Anyone who would rather practise in a quiet room</strong> than "
                 "in a busy class.",
-                "<strong>Two people from the same home.</strong> There is a plan for two "
+                "<strong>Two people from the same home.</strong> There is a pack for two "
                 "people who live together.")
              + para("If you live elsewhere, SSM Nagar is open to everyone and runs four "
                     "batches a day, and every batch is also available online. "
@@ -88,11 +88,11 @@ def make(para, bullets, photo):
                     + " compares the two.")),
 
             ("Fees and how to start",
-             para(f"Plans are monthly, five classes a week, Monday to Friday: {RS}1,799 "
+             para(f"Packs are monthly, five classes a week, Monday to Friday: {RS}1,799 "
                   f"per person, {RS}3,449 in total for two people from the same home, "
                   f"or {RS}5,099 for three. "
-                  "You can see the plans and send an enquiry from "
-                  + a("/#plans", "the plans section of our home page") + ".",
+                  "You can see the packs and send an enquiry from "
+                  + a("/#packs", "the packs section of our home page") + ".",
                   "Before you decide anything there is a 2-day trial: come for two "
                   "mornings, do the class, and decide afterwards. To book it, call or "
                   "message Surekha on 90256&nbsp;29706.")

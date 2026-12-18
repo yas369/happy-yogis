@@ -10,7 +10,7 @@ Rules kept on purpose:
   are about the pose, so these posts do not compete with those pages for
   "yoga in Tambaram" style searches.
 - Only site facts: SSM Nagar batch times (content.BATCHES), the 2-day trial,
-  the monthly plans (linked, not repeated at length), "chair and wall support"
+  the monthly packs (linked, not repeated at length), "chair and wall support"
   from the seniors class, every batch ending with a few minutes lying still.
 - Benefits stay modest ("many people find", "works the thighs"), each pose
   carries who should check with a doctor first, and the shared health note
@@ -26,7 +26,7 @@ def a(href, text):
 
 
 def join_us(para, bullets, lead):
-    """The shared closing section: SSM Nagar or online, the trial, the plans."""
+    """The shared closing section: SSM Nagar or online, the trial, the packs."""
     return (para(lead,
                  "SSM Nagar is in New Perungalathur, near Perungalathur railway "
                  "station: one stop from Tambaram on the Chengalpattu line, or a "
@@ -37,9 +37,9 @@ def join_us(para, bullets, lead):
                       "<strong>6:15 am</strong> &mdash; our busiest hour, mixed ages and abilities",
                       "<strong>10:00 am</strong> &mdash; women only",
                       "<strong>5:00 pm</strong> &mdash; the evening batch")
-            + para(f"Plans are monthly, five classes a week: {RS}1,799 per person, "
+            + para(f"Packs are monthly, five classes a week: {RS}1,799 per person, "
                    f"{RS}3,449 for two from the same home, or {RS}5,099 for three. See them in "
-                   + a("/#plans", "the plans section") + ". Before you decide, "
+                   + a("/#packs", "the packs section") + ". Before you decide, "
                    "there is a 2-day trial: message us on WhatsApp and we will book "
                    "you into a batch. Coming from further out? "
                    + a("yoga-classes-tambaram.html", "Yoga classes near Tambaram")

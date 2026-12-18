@@ -61,11 +61,11 @@ def build():
 - Three people from the same home: Rs {P['g3']} a month in total.
 - One-on-one online (50 minutes): Rs {P['o3']} a month for 3 days a week, Rs {P['o5']} a month for 5 days a week.
 - Students living outside India: one-on-one online only, US${A['o3']} a month for 3 days a week, US${A['o5']} a month for 5 days a week; a trial of 2 classes for US${A['trial']}.
-- Details: {BASE}/#plans
+- Details: {BASE}/#packs
 
 ## Main pages
 
-- [Home]({BASE}/): batches, plans, teachers, centres and FAQ.
+- [Home]({BASE}/): batches, packs, teachers, centres and FAQ.
 - [Yoga classes in Perungalathur]({BASE}/yoga-classes-perungalathur.html)
 - [Yoga classes near Tambaram and Selaiyur]({BASE}/yoga-classes-tambaram.html)
 - [Yoga classes for women]({BASE}/yoga-classes-near-me-for-women-chennai.html): the ladies-only batch.

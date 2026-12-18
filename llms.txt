@@ -28,11 +28,11 @@
 - Three people from the same home: Rs 5,099 a month in total.
 - One-on-one online (50 minutes): Rs 5,999 a month for 3 days a week, Rs 6,499 a month for 5 days a week.
 - Students living outside India: one-on-one online only, US$169 a month for 3 days a week, US$189 a month for 5 days a week; a trial of 2 classes for US$19.
-- Details: https://happyyogis.in/#plans
+- Details: https://happyyogis.in/#packs
 
 ## Main pages
 
-- [Home](https://happyyogis.in/): batches, plans, teachers, centres and FAQ.
+- [Home](https://happyyogis.in/): batches, packs, teachers, centres and FAQ.
 - [Yoga classes in Perungalathur](https://happyyogis.in/yoga-classes-perungalathur.html)
 - [Yoga classes near Tambaram and Selaiyur](https://happyyogis.in/yoga-classes-tambaram.html)
 - [Yoga classes for women](https://happyyogis.in/yoga-classes-near-me-for-women-chennai.html): the ladies-only batch.
@@ -59,7 +59,7 @@
 
 ## Journal (English)
 
-- [Yoga for mothers and children: family plans](https://happyyogis.in/mother-and-child-yoga-family-plans.html): Mother and child yoga near Tambaram, Perungalathur and Selaiyur: plans for two or three from one home, a women-only 10 am batch, children in the rest.
+- [Yoga for mothers and children: family packs](https://happyyogis.in/mother-and-child-yoga-family-packs.html): Mother and child yoga near Tambaram, Perungalathur and Selaiyur: packs for two or three from one home, a women-only 10 am batch, children in the rest.
 - [Selaiyur yoga for women and children](https://happyyogis.in/yoga-selaiyur-women-children.html): Yoga for women and children in Selaiyur: a women-only 10 am batch, online or at SSM Nagar, and children welcome in every other batch. 2-day trial.
 - [Yoga in Perungalathur for women and children](https://happyyogis.in/yoga-perungalathur-women-children.html): Yoga in Perungalathur for women and children: a women-only 10 am batch with a woman teacher, and children welcome in every other batch at SSM Nagar.
 - [Yoga near Tambaram for women and children](https://happyyogis.in/yoga-near-tambaram-women-children.html): Yoga near Tambaram for women and children: a women-only 10 am batch, children welcome in every other batch, one train stop away at SSM Nagar.
@@ -125,4 +125,4 @@
 - [தாம்பரம் அருகே பெண்களுக்கும் குழந்தைகளுக்கும் யோகா](https://happyyogis.in/ta/yoga-near-tambaram-women-children.html)
 - [பெருங்களத்தூரில் பெண்களுக்கும் குழந்தைகளுக்கும் யோகா](https://happyyogis.in/ta/yoga-perungalathur-women-children.html)
 - [சேலையூர் பெண்களுக்கும் குழந்தைகளுக்கும் யோகா](https://happyyogis.in/ta/yoga-selaiyur-women-children.html)
-- [அம்மாக்களுக்கும் குழந்தைகளுக்கும் யோகா: குடும்பத் திட்டங்கள்](https://happyyogis.in/ta/mother-and-child-yoga-family-plans.html)
+- [அம்மாக்களுக்கும் குழந்தைகளுக்கும் யோகா: குடும்பத் தொகுப்புகள்](https://happyyogis.in/ta/mother-and-child-yoga-family-packs.html)

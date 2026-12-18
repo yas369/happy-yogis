@@ -124,7 +124,7 @@ def _abroad(tamil):
     month = t("/ மாதம்", "/ month")
     hello = t("வணக்கம் Happy Yogis! நான் இந்தியாவுக்கு வெளியே இருக்கிறேன். ஒருவருக்கு ஒருவர் ஆன்லைன் வகுப்புகள் பற்றி அறிய விரும்புகிறேன்.",
               "Hello Happy Yogis! I live outside India and I'd like to ask about one-on-one online classes.")
-    plan_w, country_w = t("திட்டம்", "Plan"), t("நாடு", "Country")
+    plan_w, country_w = t("தொகுப்பு", "Pack"), t("நாடு", "Country")
     cards = [
         (t("அறிமுகத் தொகுப்பு", "Trial pack"), A["trial"], "",
          t("2 ஒருவருக்கு ஒருவர் வகுப்புகள். ஒருவருக்கு ஒரு முறை மட்டும்.", "2 one-on-one classes. One per student."),
@@ -208,25 +208,25 @@ def plans_section(tamil=False):
                    "I'd like to join the monthly group class."),
         "one": t("ஒருவருக்கு ஒருவர் ஆன்லைன் வகுப்புகள் பற்றி அறிய விரும்புகிறேன்.",
                  "I'd like to ask about one-on-one online sessions."),
-        "plan": t("திட்டம்", "Plan"),
+        "plan": t("தொகுப்பு", "Pack"),
         "month": t("/ மாதம்", "a month"),
         "centre": t("மையம்", "Centre"),
         "batch": t("வகுப்பு நேரம்", "Batch"),
         "count": t("வகுப்புகள்", "Classes"),
         "time": t("விருப்பமான நேரம்", "Preferred time"),
         "name": t("பெயர்", "Name"),
-        "fallback": t("வணக்கம் Happy Yogis! உங்கள் மாதாந்திர திட்டங்கள் பற்றி அறிய விரும்புகிறேன்.",
-                      "Hello Happy Yogis! I'd like to ask about your monthly plans."),
+        "fallback": t("வணக்கம் Happy Yogis! உங்கள் மாதாந்திரத் தொகுப்புகள் பற்றி அறிய விரும்புகிறேன்.",
+                      "Hello Happy Yogis! I'd like to ask about your monthly packs."),
         "ready": t("உங்கள் செய்தி தயார்", "Your message is ready"),
-        "pick": t("தொடங்க ஒரு திட்டத்தைத் தேர்ந்தெடுங்கள்.", "Pick a plan to start."),
+        "pick": t("தொடங்க ஒரு தொகுப்பைத் தேர்ந்தெடுங்கள்.", "Pick a pack to start."),
     }
     data = " ".join(f'data-w-{k}="{escape(v, quote=True)}"' for k, v in words.items())
 
-    lbl = t("மாதாந்திர திட்டங்கள்", "Monthly plans")
-    heading = t("உங்களுக்கு ஏற்ற திட்டத்தைத் தேர்ந்தெடுங்கள்", "Choose a plan that fits you")
-    lede = t("ஒவ்வொரு திட்டமும் மாதாந்திரம். குழு வகுப்புகள் வாரத்தில் 5 நாள், திங்கள் முதல் வெள்ளி வரை. "
+    lbl = t("மாதாந்திரத் தொகுப்புகள்", "Monthly packs")
+    heading = t("உங்களுக்கு ஏற்ற தொகுப்பைத் தேர்ந்தெடுங்கள்", "Choose a pack that fits you")
+    lede = t("ஒவ்வொரு தொகுப்பும் மாதாந்திரம். குழு வகுப்புகள் வாரத்தில் 5 நாள், திங்கள் முதல் வெள்ளி வரை. "
              "தேர்வுகளைத் தொட்டால் WhatsApp செய்தி தானாகத் தயாராகும்.",
-             "Every plan is monthly. Group classes run 5 days a week, Monday to Friday. "
+             "Every pack is monthly. Group classes run 5 days a week, Monday to Friday. "
              "Tap your choices and we will write the WhatsApp message for you.")
     same = t("ஆன்லைனிலும் மையத்திலும் ஒரே கட்டணம். ஆன்லைன் வகுப்புகள் அனைவருக்கும்; ஆன்லைனில் சேர்ந்தவர்கள் "
              "எஸ்.எஸ்.எம். நகருக்கு நேரில் வந்தும் பயிற்சி செய்யலாம். பார்க் 63 யோகா அறை " + "பார்க் 63 குடியிருப்போருக்கு மட்டும்" + ". "
@@ -234,11 +234,11 @@ def plans_section(tamil=False):
              "Same price online or at the centre. Online classes are open to everyone, and if you join "
              "online you can come to SSM Nagar in person too. The Park 63 room is for Park 63 residents only. "
              "Want a class with women only? Pick the 10:00 to 11:00 am ladies batch at SSM Nagar, in person or online.")
-    india = t('இந்தக் கட்டணங்கள் இந்தியாவில் உள்ளவர்களுக்கு. இந்தியாவுக்கு வெளியே இருந்து கற்கிறீர்களா? <a href="#plans-abroad">உங்களுக்கான திட்டங்கள் கீழே</a>.',
-              'These prices are for students in India. Learning from outside India? <a href="#plans-abroad">Your plans are below</a>.')
+    india = t('இந்தக் கட்டணங்கள் இந்தியாவில் உள்ளவர்களுக்கு. இந்தியாவுக்கு வெளியே இருந்து கற்கிறீர்களா? <a href="#plans-abroad">உங்களுக்கான தொகுப்புகள் கீழே</a>.',
+              'These prices are for students in India. Learning from outside India? <a href="#plans-abroad">Your packs are below</a>.')
 
     return f'''    <!-- Monthly plans and the WhatsApp plan enquiry (plans.py). -->
-    <section id="plans" aria-labelledby="plans-h" class="pl-band py-16 lg:py-24"><div class="pl-glow" aria-hidden="true"></div>
+    <section id="packs" aria-labelledby="plans-h" class="pl-band py-16 lg:py-24"><span id="plans" aria-hidden="true"></span><div class="pl-glow" aria-hidden="true"></div>
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="max-w-2xl">
                 <p class="lbl">{lbl}</p>
@@ -248,7 +248,7 @@ def plans_section(tamil=False):
 
             <div class="pl mt-10" data-plans data-wa="{WA}" {data}>
                 <div class="pl-step">
-                    <p class="tb-step__l"><span class="tp-n" aria-hidden="true">1</span>{t("திட்டத்தைத் தேர்ந்தெடுங்கள்", "Pick your plan")}</p>
+                    <p class="tb-step__l"><span class="tp-n" aria-hidden="true">1</span>{t("தொகுப்பைத் தேர்ந்தெடுங்கள்", "Pick your pack")}</p>
                     {_sale(tamil)}
                     <ul class="pl-cards" role="list">{''.join(cards)}</ul>
                     <p class="pl-same">{icon("check", "w-4 h-4")}<span>{same}</span></p>
