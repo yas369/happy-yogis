@@ -46,6 +46,14 @@ PAGES = [
     ("ta/legs-up-the-wall-pose-after-gst-road-traffic.html","0.7", "yearly"),
     ("ta/wall-chair-pose-for-beginners-and-seniors.html","0.7", "yearly"),
     ("ta/savasana-how-to-really-rest.html","0.7", "yearly"),
+    ("ta/yoga-for-homemakers-ladies-batch.html", "0.7", "yearly"),
+    ("ta/lady-yoga-teacher-what-to-ask.html", "0.7", "yearly"),
+    ("ta/online-yoga-for-women-at-home-privacy.html", "0.7", "yearly"),
+    ("ta/tell-your-yoga-teacher-about-health-privately.html", "0.7", "yearly"),
+    ("ta/yoga-classes-for-selaiyur-in-person-or-online.html", "0.7", "yearly"),
+    ("ta/yoga-for-college-students-tambaram.html", "0.7", "yearly"),
+    ("ta/yoga-for-seniors-perungalathur.html", "0.7", "yearly"),
+    ("ta/family-yoga-plans-tambaram-perungalathur-selaiyur.html", "0.7", "yearly"),
     ("index.html",                                 "1.0", "monthly"),
     ("yoga-classes-perungalathur.html",            "0.9", "monthly"),
     ("yoga-classes-tambaram.html",                 "0.9", "monthly"),
@@ -68,6 +76,14 @@ PAGES = [
     ("legs-up-the-wall-pose-after-gst-road-traffic.html","0.7", "yearly"),
     ("wall-chair-pose-for-beginners-and-seniors.html","0.7", "yearly"),
     ("savasana-how-to-really-rest.html","0.7", "yearly"),
+    ("yoga-for-homemakers-ladies-batch.html", "0.7", "yearly"),
+    ("lady-yoga-teacher-what-to-ask.html", "0.7", "yearly"),
+    ("online-yoga-for-women-at-home-privacy.html", "0.7", "yearly"),
+    ("tell-your-yoga-teacher-about-health-privately.html", "0.7", "yearly"),
+    ("yoga-classes-for-selaiyur-in-person-or-online.html", "0.7", "yearly"),
+    ("yoga-for-college-students-tambaram.html", "0.7", "yearly"),
+    ("yoga-for-seniors-perungalathur.html", "0.7", "yearly"),
+    ("family-yoga-plans-tambaram-perungalathur-selaiyur.html", "0.7", "yearly"),
     ("why-yoga-is-good-for-children.html",          "0.8", "yearly"),
     ("children-yoga-poses-at-home.html",            "0.7", "yearly"),
     ("yoga-for-women-over-40.html",                 "0.7", "yearly"),
@@ -98,6 +114,11 @@ PAGES = [
 
 CANON = re.compile(r'<link rel="canonical" href="([^"]+)"')
 ROBOTS = re.compile(r'<meta name="robots" content="([^"]+)"')
+# The language alternates a page already declares in its <head>. They are
+# copied into the sitemap as xhtml:link entries, read from the page, so the
+# sitemap and the page cannot disagree about which English and Tamil pages
+# are a pair (Google reads either; both is belt and braces).
+ALTS = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"')
 
 # Every photograph on a page, with the description it already carries: an
 # <img> with its alt, or a gallery button with its caption (the button holds
@@ -162,7 +183,8 @@ def build():
     old = previous_lastmods()
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-           '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+           '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
+           '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 
     for page, priority, freq in PAGES:
         path = os.path.join(OUT, page)
@@ -188,6 +210,13 @@ def build():
                 f"    <lastmod>{lastmod}</lastmod>",
                 f"    <changefreq>{freq}</changefreq>",
                 f"    <priority>{priority}</priority>"]
+
+        # Only pages that really have a pair: a lone en/x-default pointing at
+        # itself adds nothing.
+        alts = ALTS.findall(html)
+        if len({h for _, h in alts}) > 1:
+            for lang, href in alts:
+                out.append(f'    <xhtml:link rel="alternate" hreflang="{esc(lang)}" href="{esc(href)}"/>')
 
         for url, title in photos(html, loc):
             out += ["    <image:image>",

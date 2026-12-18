@@ -126,6 +126,12 @@ FAQS = [
      "Park 63 residents only."),
     ("Are the classes in Tamil or English?",
      "Both. Instructions are given in whichever language the batch is comfortable with."),
+    ("Is there a women-only yoga batch?",
+     "Yes. The 10:00 to 11:00 am batch at SSM Nagar, Monday to Friday, is for "
+     "women only, and Karthika teaches it. You can join it in person or online. "
+     "It suits homemakers and anyone whose mornings are taken up by school runs "
+     "or shifts. More on <a href=\"yoga-classes-near-me-for-women-chennai.html\" "
+     "class=\"text-blue underline\">yoga classes for women</a>."),
     ("Do you teach men as well as women?",
      "Yes. The 5:30 am, 6:15 am and 5:00 pm batches are for everyone. The "
      "10:00 am batch is women only. See <a href=\"yoga-classes-for-men-perungalathur.html\" class=\"text-blue underline\">yoga for men</a> and <a href=\"yoga-classes-near-me-for-women-chennai.html\" class=\"text-blue underline\">yoga for women</a>."),
@@ -362,9 +368,57 @@ def business_node():
                     "serviceType": name, "provider": {"@id": f"{BASE}/#business"},
                     "areaServed": {"@type": "City", "name": "Chennai"},
                 }} for name, desc in CLASSES
-            ],
+            ] + [ladies_batch_offer()],
         },
+        "priceRange": f"\u20b9{_P()['g1']} to \u20b9{_P()['o5']} a month",
+        "makesOffer": plan_offers(),
     }
+
+
+def _P():
+    # plans.py imports this module, so its prices are read at call time, when
+    # both are loaded; the prices then live in one place only.
+    import plans
+    return plans.PRICES
+
+
+def ladies_batch_offer():
+    """The ladies-only batch as its own Service, with its hours, so a search
+    engine or an AI assistant reading the markup finds it without having to
+    parse the timetable (yas, 18 Dec 2026: make it easy to find)."""
+    return {"@type": "Offer", "itemOffered": {
+        "@type": "Service", "name": "Ladies-only yoga batch",
+        "description": ("A women-only group yoga class at the SSM Nagar centre, "
+                        "New Perungalathur, 10:00 to 11:00 am, Monday to Friday, "
+                        "taught by Karthika. Also available online."),
+        "serviceType": "Women-only yoga class",
+        "audience": {"@type": "PeopleAudience", "suggestedGender": "female"},
+        "hoursAvailable": {"@type": "OpeningHoursSpecification",
+                           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                           "opens": "10:00", "closes": "11:00"},
+        "provider": {"@id": f"{BASE}/#business"},
+        "areaServed": {"@type": "City", "name": "Chennai"},
+    }}
+
+
+def plan_offers():
+    """The monthly plans in India, with their prices, read from plans.PRICES."""
+    p = _P()
+    def offer(name, price, desc):
+        return {"@type": "Offer", "name": name, "description": desc,
+                "price": price.replace(",", ""), "priceCurrency": "INR",
+                "priceSpecification": {"@type": "UnitPriceSpecification",
+                                       "price": price.replace(",", ""), "priceCurrency": "INR",
+                                       "unitText": "month"},
+                "eligibleRegion": {"@type": "Country", "name": "India"},
+                "url": f"{BASE}/#plans"}
+    return [
+        offer("Group class, 1 person", p["g1"], "Monthly, 5 classes a week, Monday to Friday, at a centre or online."),
+        offer("Group class, 2 people from the same home", p["g2"], "Monthly, 5 classes a week each, total for two."),
+        offer("Group class, 3 people from the same home", p["g3"], "Monthly, 5 classes a week each, total for three."),
+        offer("One-on-one online, 3 classes a week", p["o3"], "Monthly, 50-minute classes, by enquiry."),
+        offer("One-on-one online, 5 classes a week", p["o5"], "Monthly, 50-minute classes, by enquiry."),
+    ]
 
 
 def branch_node():

@@ -73,7 +73,7 @@ def main():
     print("pass 2: regenerating with the stylesheet inlined")
     generate(OUT)
 
-    for script in ("sync_sprite.py", "sitemap.py"):
+    for script in ("sync_sprite.py", "sitemap.py", "llms.py"):
         subprocess.run([sys.executable, script], cwd=HERE, check=True)
 
     shutil.rmtree(SCAN, ignore_errors=True)

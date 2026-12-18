@@ -5,7 +5,9 @@ The owner asked for structure only, no real posts. The single post below is
 written from facts already confirmed for the site (batch times, what a class
 contains, the trial) so it is publishable as-is rather than lorem filler.
 """
+import html
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1031,6 +1033,17 @@ POSTS = [{
 }]
 
 
+def faq_node(pairs, node_id, lang):
+    """FAQPage for the questions a post answers on the page itself. Plain text
+    only, so markup in an answer never leaks into the structured data."""
+    def plain(t):
+        return html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+    return {"@type": "FAQPage", "@id": node_id, "inLanguage": lang,
+            "mainEntity": [{"@type": "Question", "name": plain(q),
+                            "acceptedAnswer": {"@type": "Answer", "text": plain(ans)}}
+                           for q, ans in pairs]}
+
+
 def post_schema(p):
     return {
         "@context": "https://schema.org",
@@ -1048,6 +1061,7 @@ def post_schema(p):
              "mainEntityOfPage": {"@id": f"{BASE}/{p['slug']}#webpage"},
              "isPartOf": {"@id": f"{BASE}/blog.html#blog"}},
             *([p["event"]] if p.get("event") else []),
+            *([faq_node(p["faq"], f"{BASE}/{p['slug']}#faq", "en-IN")] if p.get("faq") else []),
             C.person_node(),
             C.surekha_node(),
             {"@type": "BreadcrumbList", "@id": f"{BASE}/{p['slug']}#breadcrumb",
@@ -1310,7 +1324,15 @@ TRANSLATED = {"how-often-should-you-do-yoga.html",
               "small-group-yoga-classes-park-63-perungalathur.html",
               "legs-up-the-wall-pose-after-gst-road-traffic.html",
               "wall-chair-pose-for-beginners-and-seniors.html",
-              "savasana-how-to-really-rest.html"}
+              "savasana-how-to-really-rest.html",
+              "yoga-for-homemakers-ladies-batch.html",
+              "lady-yoga-teacher-what-to-ask.html",
+              "online-yoga-for-women-at-home-privacy.html",
+              "tell-your-yoga-teacher-about-health-privately.html",
+              "yoga-classes-for-selaiyur-in-person-or-online.html",
+              "yoga-for-college-students-tambaram.html",
+              "yoga-for-seniors-perungalathur.html",
+              "family-yoga-plans-tambaram-perungalathur-selaiyur.html"}
 
 import posts_more  # noqa: E402
 POSTS += posts_more.make(para, bullets, photo, qa, cite, DISCLAIMER)
@@ -1326,6 +1348,8 @@ import post_park63_small_group  # noqa: E402
 POSTS.append(post_park63_small_group.make(para, bullets, photo))
 import post_wall_poses  # noqa: E402
 POSTS += post_wall_poses.make(para, bullets, photo)
+import post_seo_dec18  # noqa: E402
+POSTS += post_seo_dec18.make(para, bullets, photo, qa)
 
 
 if __name__ == "__main__":

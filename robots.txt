@@ -4,4 +4,17 @@
 User-agent: *
 Allow: /
 
+# AI assistants and their search crawlers are welcome. The "*" rule above
+# already allows them; they are named so nobody blocks them by accident.
+# A plain-text summary for them is at https://happyyogis.in/llms.txt
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://happyyogis.in/sitemap.xml

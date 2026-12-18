@@ -260,8 +260,20 @@ def schema_for(path, title, desc):
              "isPartOf": {"@id": f"{B.BASE}/#website"},
              "about": {"@id": f"{B.BASE}/#business"},
              "translationOfWork": {"@id": f"{B.BASE}/{en}" if en else f"{B.BASE}/"}},
-        ],
+        ] + ([_ta_faq_node()] if path == "ta/index.html" else []),
     }
+
+
+def _ta_faq_node():
+    """The Tamil homepage's questions as FAQPage, so the Tamil answers (the
+    ladies-only batch among them) can be read without the English page."""
+    import re
+    def plain(x):
+        return _html.unescape(re.sub(r"<[^>]+>", "", x))
+    return {"@type": "FAQPage", "@id": f"{B.BASE}/ta/index.html#faq", "inLanguage": "ta-IN",
+            "mainEntity": [{"@type": "Question", "name": plain(q),
+                            "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                           for q, a in T.FAQS]}
 
 
 def build_index():
@@ -679,7 +691,7 @@ def build_post(p):
             "publisher": {"@id": f"{B.BASE}/#business"},
             "translationOfWork": {"@id": f"{B.BASE}/{p['slug']}"},
             "mainEntityOfPage": {"@id": f"{B.BASE}/{path}"},
-        }],
+        }] + ([BL.faq_node(p["faq"], f"{B.BASE}/{path}#faq", "ta-IN")] if p.get("faq") else []),
     }
 
     head = B.head(title=f"{p['title']} | Happy Yogis", desc=p["meta"], path=path,

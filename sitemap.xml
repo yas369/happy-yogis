@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
     <loc>https://happyyogis.in/ta/index.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima47.jpeg</image:loc>
       <image:title>ஆசிரியர் சம்மணமிட்டு அமர்ந்து வணக்கம் செய்கிறார்; முன்னால் Happy Yogis டி-ஷர்ட் அணிந்த ஒரு மாணவர்</image:title>
@@ -106,6 +110,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-classes-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-classes-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-classes-perungalathur.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima1.jpeg</image:loc>
       <image:title>Happy Yogis மையத்தில் ஆசிரியரை நோக்கி பெரியவர்களும் குழந்தைகளும் தியானத்தில் அமர்ந்திருக்கிறார்கள்</image:title>
@@ -117,6 +124,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-classes-tambaram.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-classes-tambaram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-classes-tambaram.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima6.jpeg</image:loc>
       <image:title>எல்லா வயதினரும் சேர்ந்து விருட்சாசனம் செய்கிறார்கள்</image:title>
@@ -125,9 +135,44 @@
 
   <url>
     <loc>https://happyyogis.in/ta/blog.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/blog.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima10.jpeg</image:loc>
+      <image:title>மகளிர் வகுப்பினர் பூனை–பசு நீட்சிப் பயிற்சி செய்கிறார்கள்</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima47.jpeg</image:loc>
+      <image:title>ஆசிரியர் சம்மணமிட்டு அமர்ந்து வணக்கம் செய்கிறார்; முன்னால் Happy Yogis டி-ஷர்ட் அணிந்த ஒரு மாணவர்</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima3.jpeg</image:loc>
+      <image:title>மையத்தில் ஒரு மாணவி பாயில் அதோமுக ஸ்வானாசனம் செய்கிறார்</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima5.jpeg</image:loc>
+      <image:title>பல்வேறு வயதினர் கொண்ட குழுவுக்கு ஆசிரியர் அமர்ந்த நிலையில் மூச்சுப் பயிற்சி நடத்துகிறார்</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima4.jpeg</image:loc>
+      <image:title>புதிய பெருங்களத்தூர் மையத்தில் காலை வகுப்பினர் தியானத்தில் அமர்ந்திருக்கிறார்கள்</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima21.jpeg</image:loc>
+      <image:title>இரு மாணவிகள் புஜங்காசனத்தில், மார்பை உயர்த்தி தலையைப் பின்னால் சாய்த்து</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima6.jpeg</image:loc>
+      <image:title>எல்லா வயதினரும் சேர்ந்து விருட்சாசனம் செய்கிறார்கள்</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima1.jpeg</image:loc>
+      <image:title>Happy Yogis மையத்தில் ஆசிரியரை நோக்கி பெரியவர்களும் குழந்தைகளும் தியானத்தில் அமர்ந்திருக்கிறார்கள்</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
       <image:title>பார்க் 63-இல் இரண்டு மாணவிகள் சுவரில் சாய்ந்து, கைகளை முன்னே நீட்டி நாற்காலி ஆசனத்தில் இருக்கிறார்கள்</image:title>
@@ -153,10 +198,6 @@
       <image:title>ஒரு மாணவி நின்றபடி முன்னோக்கி வளைந்து, உள்ளங்கைகளைப் பாயில் பதித்திருக்கிறார்</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://happyyogis.in/ima3.jpeg</image:loc>
-      <image:title>மையத்தில் ஒரு மாணவி பாயில் அதோமுக ஸ்வானாசனம் செய்கிறார்</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://happyyogis.in/ima20.jpeg</image:loc>
       <image:title>மையத்தில் ஒரு மாணவி பாயில் கால்களை அகல விரித்து முன்னோக்கி வளைந்திருக்கிறார்</image:title>
     </image:image>
@@ -171,6 +212,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/how-often-should-you-do-yoga.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/how-often-should-you-do-yoga.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/how-often-should-you-do-yoga.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima24.jpeg</image:loc>
       <image:title>ஒரு மாணவி நின்றபடி முன்னோக்கி வளைந்து, உள்ளங்கைகளைப் பாயில் பதித்திருக்கிறார்</image:title>
@@ -182,6 +226,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-or-gym-which-should-you-pick.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-or-gym-which-should-you-pick.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-or-gym-which-should-you-pick.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima3.jpeg</image:loc>
       <image:title>மையத்தில் ஒரு மாணவி பாயில் அதோமுக ஸ்வானாசனம் செய்கிறார்</image:title>
@@ -193,6 +240,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/morning-or-evening-yoga-class.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/morning-or-evening-yoga-class.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/morning-or-evening-yoga-class.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima20.jpeg</image:loc>
       <image:title>மையத்தில் ஒரு மாணவி பாயில் கால்களை அகல விரித்து முன்னோக்கி வளைந்திருக்கிறார்</image:title>
@@ -204,6 +254,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-for-back-pain-chennai.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-for-back-pain-chennai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-for-back-pain-chennai.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima7.jpeg</image:loc>
       <image:title>யோகா ஆசிரியர் அமர்ந்த நிலையில் முதுகுத்தண்டு முறுக்கு ஆசனத்தைச் செய்து காட்டுகிறார்</image:title>
@@ -215,6 +268,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/kids-yoga-students-on-stage.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/kids-yoga-students-on-stage.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/kids-yoga-students-on-stage.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima48.jpeg</image:loc>
       <image:title>மேடையில் பயிற்சி செய்து காட்டிய நாளில் Happy Yogis மாணவர்கள் ஒன்றாக</image:title>
@@ -238,6 +294,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/children-yoga-poses-our-students-hold.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/children-yoga-poses-our-students-hold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/children-yoga-poses-our-students-hold.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima56.jpeg</image:loc>
       <image:title>ஒரு மாணவி நின்றபடி பின்னோக்கி ஆழமாக வளைந்து, கால்களுக்கு இடையிலிருந்து புன்னகைக்கிறார்</image:title>
@@ -277,6 +336,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/small-group-yoga-classes-park-63-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/small-group-yoga-classes-park-63-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/small-group-yoga-classes-park-63-perungalathur.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
       <image:title>பார்க் 63-இல் இரண்டு மாணவிகள் சுவரில் சாய்ந்து, கைகளை முன்னே நீட்டி நாற்காலி ஆசனத்தில் இருக்கிறார்கள்</image:title>
@@ -296,6 +358,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/legs-up-the-wall-pose-after-gst-road-traffic.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/legs-up-the-wall-pose-after-gst-road-traffic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/legs-up-the-wall-pose-after-gst-road-traffic.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima45.jpeg</image:loc>
       <image:title>பார்க் 63 யோகா அறையில் மூன்று மாணவிகள் பாயில் படுத்து, கால்களைச் சுவரில் உயர்த்தி வைத்திருக்கிறார்கள்</image:title>
@@ -307,6 +372,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/wall-chair-pose-for-beginners-and-seniors.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/wall-chair-pose-for-beginners-and-seniors.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/wall-chair-pose-for-beginners-and-seniors.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
       <image:title>பார்க் 63-இல் இரண்டு மாணவிகள் சுவரில் சாய்ந்து, கைகளை முன்னே நீட்டி நாற்காலி ஆசனத்தில் இருக்கிறார்கள்</image:title>
@@ -318,9 +386,124 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/savasana-how-to-really-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/savasana-how-to-really-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/savasana-how-to-really-rest.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima44.jpeg</image:loc>
       <image:title>பார்க் 63 யோகா அறையில், சுவரோவியத்தின் முன் இரண்டு மாணவிகள் பாயில் சவாசனத்தில் ஓய்வெடுக்கிறார்கள்</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/yoga-for-homemakers-ladies-batch.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-for-homemakers-ladies-batch.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-for-homemakers-ladies-batch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-for-homemakers-ladies-batch.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima10.jpeg</image:loc>
+      <image:title>மகளிர் வகுப்பினர் பூனை–பசு நீட்சிப் பயிற்சி செய்கிறார்கள்</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/lady-yoga-teacher-what-to-ask.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/lady-yoga-teacher-what-to-ask.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/lady-yoga-teacher-what-to-ask.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/lady-yoga-teacher-what-to-ask.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima47.jpeg</image:loc>
+      <image:title>ஆசிரியர் சம்மணமிட்டு அமர்ந்து வணக்கம் செய்கிறார்; முன்னால் Happy Yogis டி-ஷர்ட் அணிந்த ஒரு மாணவர்</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/online-yoga-for-women-at-home-privacy.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/online-yoga-for-women-at-home-privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/online-yoga-for-women-at-home-privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/online-yoga-for-women-at-home-privacy.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima3.jpeg</image:loc>
+      <image:title>மையத்தில் ஒரு மாணவி பாயில் அதோமுக ஸ்வானாசனம் செய்கிறார்</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/tell-your-yoga-teacher-about-health-privately.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/tell-your-yoga-teacher-about-health-privately.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/tell-your-yoga-teacher-about-health-privately.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/tell-your-yoga-teacher-about-health-privately.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima5.jpeg</image:loc>
+      <image:title>பல்வேறு வயதினர் கொண்ட குழுவுக்கு ஆசிரியர் அமர்ந்த நிலையில் மூச்சுப் பயிற்சி நடத்துகிறார்</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/yoga-classes-for-selaiyur-in-person-or-online.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-classes-for-selaiyur-in-person-or-online.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-classes-for-selaiyur-in-person-or-online.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-classes-for-selaiyur-in-person-or-online.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima4.jpeg</image:loc>
+      <image:title>புதிய பெருங்களத்தூர் மையத்தில் காலை வகுப்பினர் தியானத்தில் அமர்ந்திருக்கிறார்கள்</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/yoga-for-college-students-tambaram.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-for-college-students-tambaram.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-for-college-students-tambaram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-for-college-students-tambaram.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima21.jpeg</image:loc>
+      <image:title>இரு மாணவிகள் புஜங்காசனத்தில், மார்பை உயர்த்தி தலையைப் பின்னால் சாய்த்து</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/yoga-for-seniors-perungalathur.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-for-seniors-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-for-seniors-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-for-seniors-perungalathur.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima6.jpeg</image:loc>
+      <image:title>எல்லா வயதினரும் சேர்ந்து விருட்சாசனம் செய்கிறார்கள்</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/family-yoga-plans-tambaram-perungalathur-selaiyur.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/family-yoga-plans-tambaram-perungalathur-selaiyur.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/family-yoga-plans-tambaram-perungalathur-selaiyur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/family-yoga-plans-tambaram-perungalathur-selaiyur.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima1.jpeg</image:loc>
+      <image:title>Happy Yogis மையத்தில் ஆசிரியரை நோக்கி பெரியவர்களும் குழந்தைகளும் தியானத்தில் அமர்ந்திருக்கிறார்கள்</image:title>
     </image:image>
   </url>
 
@@ -329,6 +512,9 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima47.jpeg</image:loc>
       <image:title>A teacher seated cross-legged in namaste, facing a student in a Happy Yogis T-shirt</image:title>
@@ -378,8 +564,8 @@
       <image:title>Surekha, yoga teacher at the Happy Yogis centre at Park 63, New Perungalathur</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://happyyogis.in/ima44.jpeg</image:loc>
-      <image:title>Two students resting in savasana in the yoga room at Park 63, a yoga mural behind them</image:title>
+      <image:loc>https://happyyogis.in/ima1.jpeg</image:loc>
+      <image:title>Adults and children seated in meditation facing their teacher at Happy Yogis</image:title>
     </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
@@ -388,6 +574,10 @@
     <image:image>
       <image:loc>https://happyyogis.in/ima45.jpeg</image:loc>
       <image:title>Three students in the yoga room at Park 63, lying on their mats with their legs raised up against the wall</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima44.jpeg</image:loc>
+      <image:title>Two students resting in savasana in the yoga room at Park 63, a yoga mural behind them</image:title>
     </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima56.jpeg</image:loc>
@@ -406,10 +596,6 @@
       <image:title>A young boy balancing on his hands in a wide-legged arm balance</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://happyyogis.in/ima1.jpeg</image:loc>
-      <image:title>Adults and children seated in meditation facing their teacher at Happy Yogis</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://happyyogis.in/ima13.jpeg</image:loc>
       <image:title>The Happy Yogis group photographed together at the beach session</image:title>
     </image:image>
@@ -421,9 +607,12 @@
 
   <url>
     <loc>https://happyyogis.in/yoga-classes-perungalathur.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-classes-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-classes-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-classes-perungalathur.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima1.jpeg</image:loc>
       <image:title>Adults and children seated in meditation facing their teacher at Happy Yogis</image:title>
@@ -432,9 +621,12 @@
 
   <url>
     <loc>https://happyyogis.in/yoga-classes-tambaram.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-classes-tambaram.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-classes-tambaram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-classes-tambaram.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima6.jpeg</image:loc>
       <image:title>Students of all ages holding tree pose together</image:title>
@@ -443,9 +635,12 @@
 
   <url>
     <loc>https://happyyogis.in/blog.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/blog.html"/>
   </url>
 
   <url>
@@ -472,14 +667,14 @@
 
   <url>
     <loc>https://happyyogis.in/faq.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://happyyogis.in/reviews.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -504,6 +699,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/how-often-should-you-do-yoga.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/how-often-should-you-do-yoga.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/how-often-should-you-do-yoga.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima24.jpeg</image:loc>
       <image:title>A student in a standing forward bend with the palms flat on the mat</image:title>
@@ -515,6 +713,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-or-gym-which-should-you-pick.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-or-gym-which-should-you-pick.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-or-gym-which-should-you-pick.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima3.jpeg</image:loc>
       <image:title>Student holding downward dog on a mat at the centre</image:title>
@@ -526,6 +727,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/morning-or-evening-yoga-class.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/morning-or-evening-yoga-class.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/morning-or-evening-yoga-class.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima20.jpeg</image:loc>
       <image:title>A student holding a wide-legged seated forward fold on a mat at the centre</image:title>
@@ -537,6 +741,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-for-back-pain-chennai.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-for-back-pain-chennai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-for-back-pain-chennai.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima7.jpeg</image:loc>
       <image:title>Yoga teacher demonstrating a seated spinal twist</image:title>
@@ -663,6 +870,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/small-group-yoga-classes-park-63-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/small-group-yoga-classes-park-63-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/small-group-yoga-classes-park-63-perungalathur.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
       <image:title>Two students at Park 63 in a wall-supported chair pose, arms stretched forward</image:title>
@@ -682,6 +892,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/legs-up-the-wall-pose-after-gst-road-traffic.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/legs-up-the-wall-pose-after-gst-road-traffic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/legs-up-the-wall-pose-after-gst-road-traffic.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima45.jpeg</image:loc>
       <image:title>Three students in the yoga room at Park 63, lying on their mats with their legs raised up against the wall</image:title>
@@ -693,6 +906,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/wall-chair-pose-for-beginners-and-seniors.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/wall-chair-pose-for-beginners-and-seniors.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/wall-chair-pose-for-beginners-and-seniors.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
       <image:title>Two students at Park 63 in a wall-supported chair pose, arms stretched forward</image:title>
@@ -704,9 +920,124 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/savasana-how-to-really-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/savasana-how-to-really-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/savasana-how-to-really-rest.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima44.jpeg</image:loc>
       <image:title>Two students resting in savasana in the yoga room at Park 63, a yoga mural behind them</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/yoga-for-homemakers-ladies-batch.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-for-homemakers-ladies-batch.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-for-homemakers-ladies-batch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-for-homemakers-ladies-batch.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima10.jpeg</image:loc>
+      <image:title>Ladies batch moving through cat-cow stretches</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/lady-yoga-teacher-what-to-ask.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/lady-yoga-teacher-what-to-ask.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/lady-yoga-teacher-what-to-ask.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/lady-yoga-teacher-what-to-ask.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima47.jpeg</image:loc>
+      <image:title>A teacher seated cross-legged in namaste, facing a student in a Happy Yogis T-shirt</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/online-yoga-for-women-at-home-privacy.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/online-yoga-for-women-at-home-privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/online-yoga-for-women-at-home-privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/online-yoga-for-women-at-home-privacy.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima3.jpeg</image:loc>
+      <image:title>Student holding downward dog on a mat at the centre</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/tell-your-yoga-teacher-about-health-privately.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/tell-your-yoga-teacher-about-health-privately.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/tell-your-yoga-teacher-about-health-privately.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/tell-your-yoga-teacher-about-health-privately.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima5.jpeg</image:loc>
+      <image:title>Teacher leading a seated breathing practice for a mixed-age group</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/yoga-classes-for-selaiyur-in-person-or-online.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-classes-for-selaiyur-in-person-or-online.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-classes-for-selaiyur-in-person-or-online.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-classes-for-selaiyur-in-person-or-online.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima4.jpeg</image:loc>
+      <image:title>Morning batch seated in meditation at the New Perungalathur centre</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/yoga-for-college-students-tambaram.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-for-college-students-tambaram.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-for-college-students-tambaram.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-for-college-students-tambaram.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima21.jpeg</image:loc>
+      <image:title>Two students in cobra pose, chests lifted and heads back</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/yoga-for-seniors-perungalathur.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/yoga-for-seniors-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/yoga-for-seniors-perungalathur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/yoga-for-seniors-perungalathur.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima6.jpeg</image:loc>
+      <image:title>Students of all ages holding tree pose together</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/family-yoga-plans-tambaram-perungalathur-selaiyur.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/family-yoga-plans-tambaram-perungalathur-selaiyur.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/family-yoga-plans-tambaram-perungalathur-selaiyur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/family-yoga-plans-tambaram-perungalathur-selaiyur.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima1.jpeg</image:loc>
+      <image:title>Adults and children seated in meditation facing their teacher at Happy Yogis</image:title>
     </image:image>
   </url>
 
@@ -775,6 +1106,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/kids-yoga-students-on-stage.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/kids-yoga-students-on-stage.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/kids-yoga-students-on-stage.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima48.jpeg</image:loc>
       <image:title>A group of Happy Yogis students together on the day they performed on stage</image:title>
@@ -798,6 +1132,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/children-yoga-poses-our-students-hold.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/children-yoga-poses-our-students-hold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/children-yoga-poses-our-students-hold.html"/>
     <image:image>
       <image:loc>https://happyyogis.in/ima56.jpeg</image:loc>
       <image:title>A student in a deep standing backbend, smiling at the camera from between her legs</image:title>
@@ -1177,6 +1514,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/privacy-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/privacy-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/privacy-policy.html"/>
   </url>
 
   <url>
@@ -1184,6 +1524,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/terms-of-service.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/terms-of-service.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/terms-of-service.html"/>
   </url>
 
   <url>
@@ -1191,6 +1534,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/privacy-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/privacy-policy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/privacy-policy.html"/>
   </url>
 
   <url>
@@ -1198,6 +1544,9 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/terms-of-service.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/terms-of-service.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/terms-of-service.html"/>
   </url>
 
 </urlset>

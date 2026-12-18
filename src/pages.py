@@ -533,7 +533,7 @@ def build_index():
                     Yoga classes in <span>New Perungalathur.</span>
                 </h1>
                 <p class="lede mt-6 text-ink/70 max-w-xl mx-auto">
-                    Small weekday classes at SSM Nagar and Park 63, with every batch available online.
+                    Small weekday classes at SSM Nagar and Park 63, a ladies-only batch from 10 to 11 am, and every batch available online.
                 </p>
                 <div class="studio-hero__actions gap-x-6 gap-y-3">
                     <a href="#enquire" data-trial-open class="studio-hero__primary btn-saffron px-7">
@@ -574,7 +574,7 @@ def build_index():
                     </p>
                     <ul class="mt-7 space-y-2.5 text-[15px] text-ink/80">
                         <li class="flex items-center gap-2.5">{icon('check', 'w-4 h-4 text-blue shrink-0')}Weekday batches at SSM Nagar and Park 63</li>
-                        <li class="flex items-center gap-2.5">{icon('check', 'w-4 h-4 text-blue shrink-0')}A ladies-only batch mid-morning</li>
+                        <li class="flex items-center gap-2.5">{icon('check', 'w-4 h-4 text-blue shrink-0')}Ladies-only batch, 10&ndash;11 am at SSM Nagar</li>
                         <li class="flex items-center gap-2.5">{icon('check', 'w-4 h-4 text-blue shrink-0')}Online and in person</li>
                     </ul>
                 </div>

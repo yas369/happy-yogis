@@ -229,9 +229,11 @@ def plans_section(tamil=False):
              "Every plan is monthly. Group classes run 5 days a week, Monday to Friday. "
              "Tap your choices and we will write the WhatsApp message for you.")
     same = t("ஆன்லைனிலும் மையத்திலும் ஒரே கட்டணம். ஆன்லைன் வகுப்புகள் அனைவருக்கும்; ஆன்லைனில் சேர்ந்தவர்கள் "
-             "எஸ்.எஸ்.எம். நகருக்கு நேரில் வந்தும் பயிற்சி செய்யலாம். பார்க் 63 யோகா அறை " + "பார்க் 63 குடியிருப்போருக்கு மட்டும்" + ".",
+             "எஸ்.எஸ்.எம். நகருக்கு நேரில் வந்தும் பயிற்சி செய்யலாம். பார்க் 63 யோகா அறை " + "பார்க் 63 குடியிருப்போருக்கு மட்டும்" + ". "
+             "பெண்கள் மட்டும் உள்ள வகுப்பு வேண்டுமா? எஸ்.எஸ்.எம். நகரில் காலை 10:00 முதல் 11:00 வரை நடக்கும் பெண்கள் வகுப்பைத் தேர்ந்தெடுங்கள்; நேரிலும் ஆன்லைனிலும் உண்டு.",
              "Same price online or at the centre. Online classes are open to everyone, and if you join "
-             "online you can come to SSM Nagar in person too. The Park 63 room is for Park 63 residents only.")
+             "online you can come to SSM Nagar in person too. The Park 63 room is for Park 63 residents only. "
+             "Want a class with women only? Pick the 10:00 to 11:00 am ladies batch at SSM Nagar, in person or online.")
     india = t('இந்தக் கட்டணங்கள் இந்தியாவில் உள்ளவர்களுக்கு. இந்தியாவுக்கு வெளியே இருந்து கற்கிறீர்களா? <a href="#plans-abroad">உங்களுக்கான திட்டங்கள் கீழே</a>.',
               'These prices are for students in India. Learning from outside India? <a href="#plans-abroad">Your plans are below</a>.')
 
