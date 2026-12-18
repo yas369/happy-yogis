@@ -535,10 +535,10 @@ def make(para, bullets, photo, qa):
                 "batch suits a family that likes to start early together.")),
 
             ("Coming in to SSM Nagar", para(
-                "From Selaiyur, the way in goes through Tambaram: by train, Perungalathur "
-                "is the next stop after Tambaram on the Chengalpattu line, and SSM Nagar "
-                "is near the station; by road, it is down the GST Road past Tambaram. "
-                + TAMB + " has the details.")
+                "SSM Nagar is in New Perungalathur, near Perungalathur railway station, "
+                "one stop from Tambaram on the Chengalpattu line, just off the GST Road. "
+                "Ask us on WhatsApp for the easiest way from your street. "
+                + TAMB + " has more on getting here.")
              + batches(bullets) + para(price_line())),
 
             faq_section(l3_faq),
