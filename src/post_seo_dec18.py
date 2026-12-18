@@ -557,6 +557,9 @@ def make(para, bullets, photo, qa):
         ("Can a child come to the women-only batch with their mother?",
          "No. The 10:00 to 11:00 am batch is for women only. Children can join any other "
          "batch."),
+        ("Can people on one family pack come to different batches?",
+         "Yes. Each person on a family pack can come to any batch, except that the "
+         "10:00 to 11:00 am batch is for women only."),
         ("Do you come from Tambaram, Perungalathur and Selaiyur?",
          "Yes. Families come to SSM Nagar in New Perungalathur from all three, and every "
          "batch is also taught live online."),
@@ -597,8 +600,9 @@ def make(para, bullets, photo, qa):
                 "So a mother and child can practise side by side at 5:30 am, 6:15 am or "
                 "5:00 pm. A mother who wants an hour of her own can take "
                 + LADIES + ", Monday to Friday, taught by a woman teacher, Karthika, in "
-                "person or online. If two of you would come to different batches, tell "
-                "us when you book.")),
+                "person or online. On a family pack, each of you can pick any batch, so "
+                "two of you can come at different times. The one limit is the 10 am "
+                "batch, which is for women only.")),
 
             ("From Tambaram, Perungalathur or Selaiyur", para(
                 "SSM Nagar is in New Perungalathur, near the railway station, one stop past "

@@ -139,6 +139,9 @@ FAQS = [
      "Yes. Children can join any batch except the 10:00 am one, which is for women only. "
      "There is no separate children's batch: they practise alongside the adults, often next to a parent. "
      "More on <a href=\"yoga-classes-for-children-perungalathur.html\" class=\"text-blue underline\">yoga classes for children</a>."),
+    ("Can people on a family pack come to different batches?",
+     "Yes. On a pack for two or three people from the same home, each person can pick any batch. "
+     "The 10:00 am batch is for women only, so men and children choose one of the others."),
     ("I have a knee problem, back pain or PCOD. Can I still practise?",
      "In most cases yes, with the practice adapted. Tell us before you start, "
      "and check with your doctor if you are under treatment for anything. "

@@ -59,6 +59,7 @@ def build():
 - One person: Rs {P['g1']} a month.
 - Two people from the same home: Rs {P['g2']} a month in total.
 - Three people from the same home: Rs {P['g3']} a month in total.
+- On a pack for two or three, each person can attend any batch (the 10:00 to 11:00 am batch is women only).
 - One-on-one online (50 minutes): Rs {P['o3']} a month for 3 days a week, Rs {P['o5']} a month for 5 days a week.
 - Students living outside India: one-on-one online only, US${A['o3']} a month for 3 days a week, US${A['o5']} a month for 5 days a week; a trial of 2 classes for US${A['trial']}.
 - Details: {BASE}/#packs
