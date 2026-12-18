@@ -428,9 +428,6 @@ def build_index():
                     <div class="mt-4 space-y-4 text-[16px] leading-relaxed text-ink/80">
 {chr(10).join(f'                        <p>{x}</p>' for x in T.TEACHER)}
                     </div>
-                    <a href="{B.PHONE_HREF}" class="mt-5 inline-flex items-center gap-2 py-1 text-blue font-medium hover:underline">
-                        {B.icon('phone', 'w-4 h-4')}{B.PHONE_TEXT}
-                    </a>
                 </div>
 
                 <div class="reveal" style="--d:90ms">
@@ -449,9 +446,6 @@ def build_index():
                     <div class="mt-4 space-y-4 text-[16px] leading-relaxed text-ink/80">
                         <p>{T.SUREKHA_BODY}</p>
                     </div>
-                    <a href="{P.SRIRAM['phone_href']}" class="mt-5 inline-flex items-center gap-2 py-1 text-blue font-medium hover:underline">
-                        {B.icon('phone', 'w-4 h-4')}{P.SRIRAM['phone_text']}
-                    </a>
                 </div>
             </div>
 

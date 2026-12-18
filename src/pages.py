@@ -702,9 +702,6 @@ def build_index():
                             than being told to sit it out.
                         </p>
                     </div>
-                    <a href="{PHONE_HREF}" class="mt-5 inline-flex items-center gap-2 py-1 text-blue font-medium hover:underline">
-                        {icon('phone', 'w-4 h-4')}{PHONE_TEXT}
-                    </a>
                 </div>
 
                 <div class="reveal" style="--d:90ms">
@@ -728,9 +725,6 @@ def build_index():
                             living on the campus.
                         </p>
                     </div>
-                    <a href="{SRIRAM['phone_href']}" class="mt-5 inline-flex items-center gap-2 py-1 text-blue font-medium hover:underline">
-                        {icon('phone', 'w-4 h-4')}{SRIRAM['phone_text']}
-                    </a>
                 </div>
             </div>
 
