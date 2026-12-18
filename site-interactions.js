@@ -272,7 +272,10 @@ if (reel) {
     toggle.addEventListener('click', () => setPaused(!paused));
     // Progressive enhancement retains the native scrollbar without scripting.
     track.setAttribute('data-moving', '');
-    new ResizeObserver(resize).observe(track);
+    // Guarded so an older phone without ResizeObserver still runs the rest
+    // of this file (the analytics choice and the chat live further down).
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(track);
+    else window.addEventListener('resize', resize, { passive: true });
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         sync();
@@ -412,6 +415,11 @@ if (analytics) {
     function loadClarity() {
         if (document.getElementById('happy-yogis-clarity-tag')) return;
         window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        // Tell Clarity the visitor said yes. Without this signal Clarity
+        // runs cookieless for visitors in Europe, the UK and Switzerland
+        // (enforced since Oct 2025): every page view becomes its own
+        // session and recordings break apart. Ads storage stays denied.
+        clarityConsent(true);
         const script = document.createElement('script');
         script.id = 'happy-yogis-clarity-tag';
         script.async = true;
@@ -419,12 +427,26 @@ if (analytics) {
         document.head.append(script);
     }
 
+    function clarityConsent(allowed) {
+        if (typeof window.clarity !== 'function') return;
+        window.clarity('consentv2', {
+            ad_Storage: 'denied',
+            analytics_Storage: allowed ? 'granted' : 'denied',
+        });
+    }
+
     function apply(allowed) {
         try { localStorage.setItem(key, allowed ? 'allowed' : 'declined'); } catch {}
         window['ga-disable-' + measurementId] = !allowed;
         setting.checked = allowed;
-        if (allowed) loadAnalytics();
-        else {
+        if (allowed) {
+            const hadClarity = !!document.getElementById('happy-yogis-clarity-tag');
+            loadAnalytics();
+            // Turned back on later in the same visit: the tag is already here.
+            if (hadClarity) clarityConsent(true);
+        } else {
+            clarityConsent(false);
+            // Older call kept too: it erases Clarity's cookies at once.
             if (typeof window.clarity === 'function') window.clarity('consent', false);
             for (const cookie of document.cookie.split(';')) {
                 const name = cookie.split('=')[0].trim();
