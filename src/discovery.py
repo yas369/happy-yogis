@@ -139,7 +139,7 @@ def post_topic(slug):
         return "studio"
     if any(word in slug for word in ("back-pain", "weight-loss", "women-over-40", "good-health",
                                      "mind-relaxation", "nidra", "legs-up-the-wall", "savasana",
-                                     "seniors", "health-privately")):
+                                     "pcod")):
         return "health"
     if any(word in slug for word in ("morning", "evening", "often", "before-work")):
         return "timing"

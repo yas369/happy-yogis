@@ -70,8 +70,8 @@ CLASS_GROUPS = [
     ]),
     ("Beyond the batches", [
         ("Yoga for children",
-         "Children practise in the morning and evening batches alongside "
-         "their parents &mdash; balance, concentration, and enjoying it."),
+         "Children can join any batch except the 10:00 am women-only one, "
+         "practising alongside their parents &mdash; balance, concentration, and enjoying it."),
         ("Corporate and group sessions",
          "For offices and residential associations, at your premises or "
          "online. Ask us for details."),
@@ -136,7 +136,8 @@ FAQS = [
      "Yes. The 5:30 am, 6:15 am and 5:00 pm batches are for everyone. The "
      "10:00 am batch is women only. See <a href=\"yoga-classes-for-men-perungalathur.html\" class=\"text-blue underline\">yoga for men</a> and <a href=\"yoga-classes-near-me-for-women-chennai.html\" class=\"text-blue underline\">yoga for women</a>."),
     ("Can my child join?",
-     "Yes, children practise alongside their parents in the morning and evening batches. "
+     "Yes. Children can join any batch except the 10:00 am one, which is for women only. "
+     "There is no separate children's batch: they practise alongside the adults, often next to a parent. "
      "More on <a href=\"yoga-classes-for-children-perungalathur.html\" class=\"text-blue underline\">yoga classes for children</a>."),
     ("I have a knee problem, back pain or PCOD. Can I still practise?",
      "In most cases yes, with the practice adapted. Tell us before you start, "

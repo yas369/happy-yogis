@@ -2,7 +2,7 @@
 batches and privacy, four for readers in Tambaram, Perungalathur and Selaiyur.
 
 Rules kept on purpose:
-- Every post names the 10:00 to 11:00 am ladies-only batch at SSM Nagar
+- Every post names the 10:00 to 11:00 am women-only batch at SSM Nagar
   (yas, 18 Dec 2026: "Mention women batches in new blogs").
 - Only site facts: content.BATCHES, the 2-day trial (price unpublished), the
   monthly plans in plans.PRICES, online at all four times with the same
@@ -30,7 +30,7 @@ def a(href, text):
     return f'<a href="{href}" {LINK}>{text}</a>'
 
 
-LADIES = "the 10:00 to 11:00 am ladies-only batch"
+LADIES = "the 10:00 to 11:00 am women-only batch"
 PLANS = a("/#plans", "the plans section")
 TAMB = a("yoga-classes-tambaram.html", "Yoga classes near Tambaram")
 PERU = a("yoga-classes-perungalathur.html", "yoga classes in Perungalathur")
@@ -41,7 +41,7 @@ def batches(bullets):
     return bullets(
         "<strong>5:30 am</strong> &mdash; 45 minutes, done before the day starts",
         "<strong>6:15 am</strong> &mdash; our busiest hour, mixed ages and abilities",
-        "<strong>10:00 am</strong> &mdash; women only, taught by Karthika",
+        "<strong>10:00 am</strong> &mdash; women only, taught by a woman teacher, Karthika",
         "<strong>5:00 pm</strong> &mdash; the evening batch")
 
 
@@ -62,25 +62,25 @@ def make(para, bullets, photo, qa):
         ("Is the 10 am batch only for women?",
          "Yes. The 10:00 to 11:00 am batch at SSM Nagar, Monday to Friday, is for "
          "women only. The other three batches are open to everyone."),
-        ("Can I join the ladies batch online?",
-         "Yes. Every batch, the ladies batch included, is also taught live online, "
+        ("Can I join the women-only batch online?",
+         "Yes. Every batch, the women-only batch included, is also taught live online, "
          "and you can move between online and SSM Nagar as your week allows."),
         ("I have never done yoga. Can I still join?",
          "Yes. Most people who join have never done yoga before, and the practice is "
          "adjusted person by person."),
     ]
     w1 = {
-        "slug": "yoga-for-homemakers-ladies-batch.html",
+        "slug": "women-only-yoga-classes-10am-batch.html",
         "date": DATE, "date_text": DATE_TEXT,
-        "title": "Yoga for homemakers: the 10 am ladies batch",
-        "meta": "A ladies-only yoga batch, 10 to 11 am, Monday to Friday, at SSM Nagar, New Perungalathur, or online. Made for homemakers in Tambaram and Selaiyur.",
+        "title": "Women-only yoga classes: the 10 am batch",
+        "meta": "Women-only yoga classes, 10 to 11 am, Monday to Friday, at SSM Nagar, New Perungalathur, or online, with a woman teacher. Near Tambaram, Selaiyur.",
         "standfirst": ("The tiffin is packed, the school van has gone, and the house is "
-                       "quiet for a while. That is the hour our ladies-only batch was "
-                       "made for."),
+                       "quiet for a while. That is the hour our women-only batch was "
+                       "made for: women students, taught by a woman teacher."),
         "photo": "ima10",
         "short": [
             "The 10:00 to 11:00 am batch at SSM Nagar is for women only, Monday to Friday.",
-            "Karthika teaches it. You can join in person or online.",
+            "A woman teacher, Karthika, teaches it. You can join in person or online.",
             "Plans start at " + RS + PRICES["g1"] + " a month, with a 2-day trial first.",
         ],
         "body": [
@@ -106,7 +106,7 @@ def make(para, bullets, photo, qa):
 
             ("If leaving the house is the hard part", para(
                 "Some days you cannot step out: a child is home sick, someone is coming "
-                "to fix the fridge. The ladies batch is also taught live online at the "
+                "to fix the fridge. The women-only batch is also taught live online at the "
                 "same time, so you can join from home on those days and come to SSM "
                 "Nagar on the others. The price does not change.")),
 
@@ -128,7 +128,7 @@ def make(para, bullets, photo, qa):
 
     # ------------------------------------------------------------ women 2
     w2_faq = [
-        ("Who teaches the ladies-only batch?",
+        ("Who teaches the women-only batch?",
          "Karthika. She teaches every batch at the SSM Nagar centre, including the "
          "10:00 to 11:00 am batch for women."),
         ("Is the teacher the same every day?",
@@ -138,12 +138,12 @@ def make(para, bullets, photo, qa):
          "the class for yourself before you pay for a month."),
     ]
     w2 = {
-        "slug": "lady-yoga-teacher-what-to-ask.html",
+        "slug": "woman-yoga-teacher-women-only-batch.html",
         "date": DATE, "date_text": DATE_TEXT,
-        "title": "Want a lady yoga teacher? What to ask",
-        "meta": "Want a woman yoga teacher and a women-only class? Questions to ask any centre, and our answer: Karthika's 10 am ladies batch at SSM Nagar.",
-        "standfirst": ("Plenty of women would simply rather learn from a woman, in a "
-                       "room of women. That is a reasonable thing to want, and a few "
+        "title": "A woman yoga teacher for a women-only batch",
+        "meta": "Want a women-only yoga batch with a woman teacher? Questions to ask any centre, and our answer: Karthika's 10 am women-only batch at SSM Nagar.",
+        "standfirst": ("Plenty of women would simply rather learn from a woman teacher, in a "
+                       "women-only batch. That is a reasonable thing to want, and a few "
                        "plain questions will tell you whether a class offers it."),
         "photo": "ima47",
         "short": [
@@ -181,9 +181,9 @@ def make(para, bullets, photo, qa):
                 "The 10:00 to 11:00 am batch, Monday to Friday, is for women only. The "
                 "other three batches are open to everyone.",
                 "The online classes run at all four times, taught by the same teachers, "
-                "so the ladies batch can be joined from home too. For the questions about "
+                "so the women-only batch can be joined from home too. For the questions about "
                 "messages and health details, our post on "
-                + a("tell-your-yoga-teacher-about-health-privately.html",
+                + a("women-only-yoga-pcod-tell-your-teacher.html",
                     "telling your teacher about your health, privately")
                 + " goes through what we keep and what we do not.")),
 
@@ -202,7 +202,7 @@ def make(para, bullets, photo, qa):
     # ------------------------------------------------------------ women 3
     w3_faq = [
         ("Can I join the women-only batch online?",
-         "Yes. The 10:00 to 11:00 am ladies batch is taught live online as well as at "
+         "Yes. The 10:00 to 11:00 am women-only batch is taught live online as well as at "
          "SSM Nagar, Monday to Friday."),
         ("Does the teacher see me in an online class?",
          "Yes. The online classes are live, so the teacher can see your posture and "
@@ -212,18 +212,19 @@ def make(para, bullets, photo, qa):
          "Nagar in person instead, on the same plan."),
     ]
     w3 = {
-        "slug": "online-yoga-for-women-at-home-privacy.html",
+        "slug": "women-only-online-yoga-at-home.html",
         "date": DATE, "date_text": DATE_TEXT,
-        "title": "Online yoga for women at home, kept private",
-        "meta": "Live online yoga for women at home, including the 10 am ladies-only batch: how to set up so the camera shows your mat, not your house.",
-        "standfirst": ("A live online class means a teacher can see you. Set up well, "
+        "title": "Women-only online yoga at home, kept private",
+        "meta": "Women-only online yoga from home, live with a woman teacher at 10 am: how to set up so the camera shows your mat, not your house.",
+        "standfirst": ("In our women-only online batch, the people who see you are other "
+                       "women and a woman teacher. Set up well, "
                        "they see your mat and your posture, and very little of your home "
                        "or your family."),
         "photo": "ima3",
         "short": [
             "Our online classes are live, so the teacher can watch your posture and correct it.",
             "Point the camera at your mat, not the room, and use earphones.",
-            "The 10:00 to 11:00 am ladies-only batch is taught online too.",
+            "The 10:00 to 11:00 am women-only batch is taught online too, by a woman teacher.",
         ],
         "body": [
             ("Why the camera matters", para(
@@ -249,7 +250,7 @@ def make(para, bullets, photo, qa):
                 "<strong>Wear what you would wear to class.</strong> Comfortable "
                 "clothes you can move in, the same as at the centre.")),
 
-            ("Why the ladies batch online", para(
+            ("Why the women-only batch online", para(
                 "If you would rather share the screen only with other women, join "
                 + LADIES + ". It runs online at the same time as it runs at SSM Nagar, "
                 "Monday to Friday, and Karthika teaches it. Many women choose it because "
@@ -285,11 +286,12 @@ def make(para, bullets, photo, qa):
          "Yes. Ask the owner on WhatsApp, by phone or in person."),
     ]
     w4 = {
-        "slug": "tell-your-yoga-teacher-about-health-privately.html",
+        "slug": "women-only-yoga-pcod-tell-your-teacher.html",
         "date": DATE, "date_text": DATE_TEXT,
-        "title": "Tell your yoga teacher about PCOD, privately",
-        "meta": "What to tell a yoga teacher about PCOD, thyroid, periods or pregnancy, how to say it privately, and what Happy Yogis keeps from your messages.",
-        "standfirst": ("Your teacher needs to know a little about your health to adapt "
+        "title": "Women-only yoga and PCOD: tell your teacher",
+        "meta": "In a women-only yoga class, what to tell your teacher about PCOD, thyroid, periods or pregnancy, how to say it privately, and what we keep.",
+        "standfirst": ("A women-only class with a woman teacher makes this easier. "
+                       "Your teacher needs to know a little about your health to adapt "
                        "the practice. Nobody else does. Here is how to share the first "
                        "without the second."),
         "photo": "ima5",
@@ -352,234 +354,234 @@ def make(para, bullets, photo, qa):
                     "A ladies-only morning batch, mixed batches at other times, and what to tell your teacher."),
     }
 
-    # ------------------------------------------------------------ local 1: Selaiyur
+    # Children (yas, 18 Dec 2026): "The kids can join in any batch excluding
+    # the women batch". There is no separate children's batch; children
+    # practise in the same batches as adults. Park 63 in person stays
+    # residents only, so these posts point to SSM Nagar or online.
+    KIDS = a("yoga-classes-for-children-perungalathur.html", "yoga classes for children")
+    KIDS_RULE = ("Children can join any batch except the 10:00 am one, which is for "
+                 "women only. There is no separate children's batch: they practise in "
+                 "the same class as the adults, often next to a parent.")
+
+    # ------------------------------------------------------------ local 1: Tambaram
     l1_faq = [
-        ("Is there a Happy Yogis class in Selaiyur itself?",
-         "No. Our centres are in New Perungalathur. Selaiyur students come to SSM Nagar "
-         "or join the same batches online."),
-        ("Is there a women-only batch for Selaiyur students?",
-         "Yes: the 10:00 to 11:00 am ladies batch at SSM Nagar, Monday to Friday, in person "
-         "or online."),
-        ("Can I switch between online and coming in?",
-         "Yes, on the same plan. Plenty of students do online on busy days and come in on "
-         "the others."),
+        ("Can children from Tambaram join?",
+         "Yes. Children can join any batch except the 10:00 to 11:00 am batch, which is "
+         "for women only. There is no separate children's batch."),
+        ("Is there a women-only batch near Tambaram?",
+         "Yes. The 10:00 to 11:00 am batch at SSM Nagar, one train stop from Tambaram, is "
+         "for women only, Monday to Friday, taught by a woman teacher, Karthika."),
+        ("Can a mother and child come together?",
+         "Yes, in the 5:30 am, 6:15 am or 5:00 pm batch. The 10:00 am batch is for women "
+         "only, so children do not come to that one."),
     ]
     l1 = {
-        "slug": "yoga-classes-for-selaiyur-in-person-or-online.html",
+        "slug": "yoga-near-tambaram-women-children.html",
         "date": DATE, "date_text": DATE_TEXT,
-        "title": "Yoga classes for Selaiyur: in person or online",
-        "meta": "Yoga classes for Selaiyur: come to SSM Nagar, New Perungalathur, or join the same live batches online. Ladies-only batch at 10 am. 2-day trial.",
-        "standfirst": ("We do not have a centre in Selaiyur, and we would rather say so "
-                       "up front. What we do have is a centre one train stop past "
-                       "Tambaram, and every batch taught live online."),
-        "photo": "ima4",
+        "title": "Yoga near Tambaram for women and children",
+        "meta": ("Yoga near Tambaram for women and children: a women-only 10 am batch, "
+                 "children welcome in every other batch, one train stop away at SSM Nagar."),
+        "standfirst": ("Many Tambaram families split the day the same way: the children "
+                       "at school in the morning, everyone home in the evening. Our "
+                       "batches fit around both."),
+        "photo": "ima1",
         "short": [
-            "Our nearest centre to Selaiyur is SSM Nagar in New Perungalathur, open to everyone.",
-            "Every batch, including the 10 to 11 am ladies-only batch, is also live online.",
-            "You can mix: online on busy days, in person on the others, on one plan.",
+            "Women: the 10:00 to 11:00 am batch at SSM Nagar is women only, taught by a woman teacher.",
+            "Children can join any other batch: 5:30 am, 6:15 am or 5:00 pm.",
+            "SSM Nagar is one train stop from Tambaram, near Perungalathur station.",
         ],
         "body": [
-            ("Two ways to practise from Selaiyur", para(
-                "Selaiyur students practise with us in one of two ways. Some come to "
-                "the centre at SSM Nagar in New Perungalathur. Others join the same "
-                "batches online from home, taught live by the same teacher. Many do "
-                "both, and the plan is the same price either way.")),
+            ("Fitting yoga around the school day", para(
+                "Our SSM Nagar centre in New Perungalathur is one stop from Tambaram on "
+                "the Chengalpattu line, close to Perungalathur station, or a short way "
+                "down the GST Road. Many of our students come from Tambaram, and a lot "
+                "of them are mothers working out how yoga fits around school.",
+                "The answer most of them land on has two parts: a women-only hour for "
+                "themselves in the morning, and a batch the children can share with "
+                "them in the evening or before school.")),
 
-            ("Coming in to SSM Nagar", para(
-                "From Selaiyur, the way in goes through Tambaram. By train, Perungalathur "
-                "is the next stop after Tambaram on the Chengalpattu line, and SSM Nagar "
-                "is close to the station. By road, it is down the GST Road past "
-                "Tambaram. " + TAMB + " covers the journey in more detail, and "
-                + PERU + " shows where both of our centres are.",
-                "If you are coming in, the batch to pick depends on your day. The 6:15 am "
-                "batch is our busiest, with every age from school children to retired "
-                "members. The 5:00 pm batch has a lot of school and college students.")),
+            ("For women: the 10 am women-only batch", para(
+                LADIES[0].upper() + LADIES[1:] + " runs Monday to Friday, after the school "
+                "run. Only women attend, and a woman teacher, Karthika, teaches it. "
+                "It is also taught live online at the same time, for the days you "
+                "cannot make the trip.")),
 
-            ("For women in Selaiyur", para(
-                LADIES[0].upper() + LADIES[1:] + " at SSM Nagar runs Monday to Friday. "
-                "Karthika teaches it, and it is taught live online at the same time, so a "
-                "woman in Selaiyur can join it from home without making the trip at all.")),
+            ("For children: any other batch", para(
+                KIDS_RULE,
+                "The 6:15 am batch has the widest mix, from school children to retired "
+                "members. The 5:00 pm batch fits after school and has a lot of school "
+                "and college students. For children the focus is balance, concentration "
+                "and enjoying it, not flexibility. " + KIDS + " explains what the hour "
+                "looks like for them.")),
 
-            ("Practising online", para(
-                "The online classes are live, in Tamil and English, at all four batch "
-                "times. The teacher can see you and correct you, which a recorded video "
-                "cannot do. If the evening traffic through Tambaram is the reason you "
-                "have not started, online takes that excuse away.")
-             + batches(bullets)
-             + para(price_line())),
+            ("Getting here and joining", batches(bullets)
+             + para(TAMB + " has the directions. " + price_line())),
 
             faq_section(l1_faq),
         ],
         "faq": l1_faq,
+        "related": ("yoga-classes-tambaram.html",
+                    "Yoga classes near Tambaram",
+                    "Getting to SSM Nagar from Tambaram and Selaiyur."),
+    }
+
+    # ------------------------------------------------------------ local 2: Perungalathur
+    l2_faq = [
+        ("Is there a children's yoga batch in Perungalathur?",
+         "There is no separate children's batch. Children join the adult batches, any "
+         "except the 10:00 to 11:00 am batch, which is for women only."),
+        ("Is there a women-only yoga class in Perungalathur?",
+         "Yes. The 10:00 to 11:00 am batch at SSM Nagar, New Perungalathur, Monday to "
+         "Friday, is for women only and taught by a woman teacher, Karthika."),
+        ("Can I join the Park 63 batch?",
+         "The Park 63 batch in person is for Park 63 residents only. Everyone else is "
+         "welcome at SSM Nagar or online."),
+    ]
+    l2 = {
+        "slug": "yoga-perungalathur-women-children.html",
+        "date": DATE, "date_text": DATE_TEXT,
+        "title": "Yoga in Perungalathur for women and children",
+        "meta": ("Yoga in Perungalathur for women and children: a women-only 10 am batch "
+                 "with a woman teacher, and children welcome in every other batch at SSM Nagar."),
+        "standfirst": ("If you live in Perungalathur, the centre is close enough that the "
+                       "hard part is not the journey. It is choosing the hour that suits "
+                       "you, and the one that suits the children."),
+        "photo": "ima10",
+        "short": [
+            "The 10:00 to 11:00 am batch at SSM Nagar is women only, with a woman teacher.",
+            "Children can join any other batch; there is no separate children's batch.",
+            "SSM Nagar is open to everyone; Park 63 in person is for its residents only.",
+        ],
+        "body": [
+            ("Two hours that matter to most families", para(
+                "Our SSM Nagar centre in New Perungalathur runs four batches, Monday to "
+                "Friday, and is open to everyone. For most Perungalathur families two of "
+                "those questions come up first: is there a class only for women, and can "
+                "the children come? Yes to both, at different times.")),
+
+            ("Women only, 10 to 11 am", para(
+                "The 10:00 am batch is for women only, and a woman teacher, Karthika, "
+                "teaches it. Homemakers come to it after the morning rush, and so do women "
+                "who work shifts. If you would rather start at dawn, the 5:30 and 6:15 am "
+                "batches are open to women too, alongside everyone else.",
+                "Our post on " + a("women-only-yoga-classes-10am-batch.html",
+                                    "women-only yoga classes") + " has more on that hour.")),
+
+            ("Children, in every other batch", para(
+                KIDS_RULE,
+                "A child next to a parent copies the parent, and both of you practising "
+                "is what lasts. Nobody is pushed into a pose and nobody is ranked. Our "
+                "students have also performed at competitions and on stage, which some "
+                "children find a good reason to keep going. " + KIDS + " covers the "
+                "rest.")),
+
+            ("Which centre", para(
+                "Park 63 has its own 5:30 am batch, for Park 63 residents only. Everyone "
+                "else, children included, is welcome at SSM Nagar or in the online "
+                "batches. " + PERU + " shows where both centres are.")
+             + batches(bullets) + para(price_line())),
+
+            faq_section(l2_faq),
+        ],
+        "faq": l2_faq,
+        "related": ("yoga-classes-for-children-perungalathur.html",
+                    "Yoga classes for children in New Perungalathur",
+                    "Children practise with the grown-ups, not away from them."),
+    }
+
+    # ------------------------------------------------------------ local 3: Selaiyur
+    l3_faq = [
+        ("Is there a Happy Yogis centre in Selaiyur?",
+         "No. Our centres are in New Perungalathur. Selaiyur students come to SSM Nagar or "
+         "join the same batches online."),
+        ("Can women in Selaiyur join the women-only batch from home?",
+         "Yes. The 10:00 to 11:00 am women-only batch is also taught live online, Monday to "
+         "Friday, by a woman teacher, Karthika."),
+        ("Can my child join from Selaiyur?",
+         "Yes. Children can join any batch except the 10:00 am women-only batch."),
+    ]
+    l3 = {
+        "slug": "yoga-selaiyur-women-children.html",
+        "date": DATE, "date_text": DATE_TEXT,
+        "title": "Selaiyur yoga for women and children",
+        "meta": ("Yoga for women and children in Selaiyur: a women-only 10 am batch, online "
+                 "or at SSM Nagar, and children welcome in every other batch. 2-day trial."),
+        "standfirst": ("We do not have a centre in Selaiyur, and we would rather say so "
+                       "up front. What we do have is a women-only batch you can join from "
+                       "home, and batches the children can join too."),
+        "photo": "ima4",
+        "short": [
+            "Our nearest centre to Selaiyur is SSM Nagar in New Perungalathur; every batch is also live online.",
+            "Women can join the 10 to 11 am women-only batch from home.",
+            "Children can join any batch except that one.",
+        ],
+        "body": [
+            ("Two ways to practise from Selaiyur", para(
+                "Selaiyur students practise with us in one of two ways: at the SSM Nagar "
+                "centre in New Perungalathur, or online from home, taught live by the "
+                "same teacher. Many mix the two, and the plan is the same price either way.")),
+
+            ("Women: the women-only batch, without the trip", para(
+                LADIES[0].upper() + LADIES[1:] + " is taught at SSM Nagar and live online "
+                "at the same time, Monday to Friday, by a woman teacher, Karthika. A "
+                "woman in Selaiyur can join it from home on busy days and come in on the "
+                "others. Our post on " + a("women-only-online-yoga-at-home.html",
+                                           "women-only online yoga at home")
+                + " covers setting up so the camera shows your mat, not your house.")),
+
+            ("Children: any other batch", para(
+                KIDS_RULE,
+                "For children the 5:00 pm batch usually fits best after school; the 6:15 am "
+                "batch suits a family that likes to start early together.")),
+
+            ("Coming in to SSM Nagar", para(
+                "From Selaiyur, the way in goes through Tambaram: by train, Perungalathur "
+                "is the next stop after Tambaram on the Chengalpattu line, and SSM Nagar "
+                "is near the station; by road, it is down the GST Road past Tambaram. "
+                + TAMB + " has the details.")
+             + batches(bullets) + para(price_line())),
+
+            faq_section(l3_faq),
+        ],
+        "faq": l3_faq,
         "related": ("online-or-in-person-yoga-how-to-decide.html",
                     "Online or in person yoga? How to decide",
                     "When the room helps, when home is better, and why most people mix."),
     }
 
-    # ------------------------------------------------------------ local 2: Tambaram students
-    l2_faq = [
-        ("Which batch suits college students?",
-         "Most come to the 5:00 to 6:00 pm batch. If your timetable allows, the 5:30 and "
-         "6:15 am batches are open to everyone too."),
-        ("Is there a batch for women students?",
-         "Yes. The 10:00 to 11:00 am batch at SSM Nagar is for women only, in person or "
-         "online, if your timetable has a free morning."),
-        ("What does it cost?",
-         "A group plan is " + RS + PRICES["g1"] + " a month for five classes a week, the "
-         "same online or in person. There is a 2-day trial first."),
-    ]
-    l2 = {
-        "slug": "yoga-for-college-students-tambaram.html",
-        "date": DATE, "date_text": DATE_TEXT,
-        "title": "Yoga for Tambaram college students: 5 pm batch",
-        "meta": "Yoga for Tambaram college students: the 5 pm batch at SSM Nagar, one train stop away, online in exam weeks, and a 10 am ladies-only batch.",
-        "standfirst": ("Lectures end, the bus or train is crowded, and the evening "
-                       "disappears into a phone. One hour of yoga on the way home is a "
-                       "better use of it."),
-        "photo": "ima21",
-        "short": [
-            "The 5:00 to 6:00 pm batch at SSM Nagar is where most of our school and college students come.",
-            "Perungalathur is one train stop from Tambaram; the centre is near the station.",
-            "Women students with a free morning can also take the 10 to 11 am ladies-only batch.",
-        ],
-        "body": [
-            ("Why the 5 pm batch fills with students", para(
-                "Tambaram is full of colleges and schools, and a lot of their students "
-                "end up at our 5:00 pm batch. It fits after classes and before the "
-                "evening's studying. Perungalathur is the next stop after Tambaram on "
-                "the Chengalpattu line, and our SSM Nagar centre is close to the station, "
-                "so it can sit on the way home rather than being a separate trip.")),
-
-            ("What an hour gives you", para(
-                "Every batch is a warm-up, asanas, pranayama and a few minutes of lying "
-                "still at the end. For someone who sits through lectures all day, that "
-                "means moving properly, breathing slowly for a while, and an hour with "
-                "the phone put away.",
-                "We will not promise better marks. What we can promise is an hour a day "
-                "away from the desk and the screen, which is worth having in an exam "
-                "year.")),
-
-            ("Exam weeks and holidays", para(
-                "When there is no time to travel, the same batch is taught live online. "
-                "You can switch to online for exam weeks and come back to SSM Nagar "
-                "afterwards, on the same plan.")),
-
-            ("For women students", para(
-                "If your timetable has a free morning, " + LADIES + " at SSM Nagar is "
-                "another option. Karthika teaches it, Monday to Friday, in person or "
-                "online. The 5:00 pm batch is open to everyone, women included.")),
-
-            ("Joining", batches(bullets)
-             + para(price_line() + " " + TAMB + " has more on getting here.")),
-
-            faq_section(l2_faq),
-        ],
-        "faq": l2_faq,
-        "related": ("morning-or-evening-yoga-class.html",
-                    "Morning or evening yoga class?",
-                    "The honest trade-off between the two, and how to pick."),
-    }
-
-    # ------------------------------------------------------------ local 3: seniors
-    l3_faq = [
-        ("Which batch suits seniors?",
-         "The 6:15 am batch has the widest mix of ages, retired members included. Women "
-         "can also join the 10:00 to 11:00 am ladies-only batch."),
-        ("I have knee or joint pain. Can I still join?",
-         "Often yes, with the practice adapted and support where it helps. Tell the "
-         "teacher before you start, and check with your doctor first."),
-        ("Can I practise from home?",
-         "Yes. Every batch is also taught live online, so the teacher can still see you "
-         "and correct you."),
-    ]
-    l3 = {
-        "slug": "yoga-for-seniors-perungalathur.html",
-        "date": DATE, "date_text": DATE_TEXT,
-        "title": "Gentle yoga for seniors in Perungalathur",
-        "meta": "Gentle yoga for seniors in Perungalathur, with chair and wall support: which SSM Nagar batch to pick, the 10 am ladies batch, and online classes.",
-        "standfirst": ("You do not need to get down to the floor and back up gracefully "
-                       "on the first day. A chair and a wall can do a lot of the work "
-                       "while your legs and balance catch up."),
-        "photo": "ima6",
-        "short": [
-            "Our seniors' practice is low-impact, with chair and wall support where it helps.",
-            "The 6:15 am batch has every age, retired members included; women can also take the 10 am ladies batch.",
-            "Tell the teacher about joints, blood pressure or surgery first, and check with your doctor.",
-        ],
-        "body": [
-            ("What gentle means here", para(
-                "Yoga for seniors at Happy Yogis is low-impact. Where it helps, a chair "
-                "or the wall takes your weight or your balance, so the joints are not "
-                "loaded and you can work on mobility and steadiness without worrying "
-                "about falling. Poses are changed for you on the spot, and nobody is "
-                "pushed past what their body will do that day.",
-                "Our post on the " + a("wall-chair-pose-for-beginners-and-seniors.html",
-                                        "wall chair pose")
-                + " shows the kind of support we mean.")),
-
-            ("Which batch to choose", para(
-                "Retired members come to our SSM Nagar centre in New Perungalathur for "
-                "the joint mobility and for the company. The 6:15 am batch has the "
-                "widest mix: school children, people on their way to work, and retired "
-                "members, side by side.",
-                "Women who would rather not start at dawn can take " + LADIES + ", "
-                "Monday to Friday. Karthika teaches it, as she teaches every batch at "
-                "SSM Nagar.")),
-
-            ("Before you start", para(
-                "If you have knee or hip pain, blood pressure that is not under control, "
-                "a heart condition, or you have had surgery recently, talk to your doctor "
-                "before you begin and tell the teacher before your first class. Stop and "
-                "sit down if you feel dizzy, short of breath or in pain.")),
-
-            ("Getting here, or staying home", para(
-                "SSM Nagar is close to Perungalathur railway station, and " + PERU
-                + " has the details. If the journey is the problem, every batch is also "
-                "taught live online, so the teacher can still see how you are moving.")
-             + batches(bullets)
-             + para(price_line())),
-
-            faq_section(l3_faq),
-        ],
-        "faq": l3_faq,
-        "related": ("yoga-for-good-health.html",
-                    "Yoga for good health",
-                    "What the evidence does and does not support."),
-    }
-
-    # ------------------------------------------------------------ local 4: families
+    # ------------------------------------------------------------ local 4: mothers and children
     l4_faq = [
-        ("How does the family plan work?",
+        ("How much is it for a mother and child?",
          "Two people from the same home pay " + RS + PRICES["g2"] + " a month in total, and "
-         "three pay " + RS + PRICES["g3"] + ". Every group plan is five classes a week, "
-         "Monday to Friday."),
-        ("Can children come with their parents?",
-         "Yes. Children practise alongside their parents in the morning and evening "
-         "batches."),
-        ("Can two women from one home join the ladies batch?",
-         "Yes. The 10:00 to 11:00 am batch is for women only and open to any woman, so a "
-         "mother and daughter, or sisters, can both join it."),
+         "three pay " + RS + PRICES["g3"] + ". Each plan is five classes a week."),
+        ("Can a child come to the women-only batch with their mother?",
+         "No. The 10:00 to 11:00 am batch is for women only. Children can join any other "
+         "batch."),
+        ("Do you come from Tambaram, Perungalathur and Selaiyur?",
+         "Yes. Families come to SSM Nagar in New Perungalathur from all three, and every "
+         "batch is also taught live online."),
     ]
     l4 = {
-        "slug": "family-yoga-plans-tambaram-perungalathur-selaiyur.html",
+        "slug": "mother-and-child-yoga-family-plans.html",
         "date": DATE, "date_text": DATE_TEXT,
-        "title": "Family yoga near Tambaram and Selaiyur",
-        "meta": "Family yoga from Tambaram, Perungalathur and Selaiyur: plans for two or three from one home, children with parents, and a 10 am ladies batch.",
+        "title": "Yoga for mothers and children: family plans",
+        "meta": ("Mother and child yoga near Tambaram, Perungalathur and Selaiyur: plans for "
+                 "two or three from one home, a women-only 10 am batch, children in the rest."),
         "standfirst": ("It is easier to keep going when someone at home is going too. "
-                       "Our plans for two or three people from the same home are built "
-                       "for exactly that."),
-        "photo": "ima1",
+                       "Our plans for two or three people from the same home make that "
+                       "cheaper, and our timetable makes room for mothers on their own too."),
+        "photo": "ima22",
         "short": [
             "Two from one home pay " + RS + PRICES["g2"] + " a month in total; three pay " + RS + PRICES["g3"] + ".",
-            "Children practise alongside their parents in the morning and evening batches.",
-            "Women in the family can take the 10 to 11 am ladies-only batch.",
+            "Children can join any batch except the 10 to 11 am women-only batch.",
+            "Mothers can practise with their children, or take the women-only hour for themselves.",
         ],
         "body": [
             ("Why practise together", para(
-                "Most people who stop yoga stop because the habit slips, not because "
-                "they stop liking it. When a husband and wife, two sisters, or a parent "
-                "and child go together, one of you usually gets the other out of the "
-                "door on the mornings it is hard.")),
+                "Most people who stop yoga stop because the habit slips, not because they "
+                "stop liking it. A mother and child, two sisters, or a whole family going "
+                "together usually get each other out of the door on the mornings it is "
+                "hard. A child on the next mat copies what you do.")),
 
             ("The plans for one home", bullets(
                 f"<strong>Two people</strong> &mdash; {RS}{PRICES['g2']} a month in total, "
@@ -591,29 +593,27 @@ def make(para, bullets, photo, qa):
              + para("See " + PLANS + " for the details, and start with a 2-day trial.")),
 
             ("Which batch for whom", para(
-                "Children practise alongside their parents in the morning and evening "
-                "batches. The 6:15 am batch has the widest mix of ages, from school "
-                "children to retired members, and the 5:00 pm batch has a lot of school "
-                "and college students.",
-                LADIES[0].upper() + LADIES[1:] + " at SSM Nagar suits the women of the "
-                "family, a mother and daughter or sisters, who want to practise among "
-                "women. Karthika teaches it, Monday to Friday, in person or online. "
-                "Family members do not have to come to the same batch.")),
+                KIDS_RULE,
+                "So a mother and child can practise side by side at 5:30 am, 6:15 am or "
+                "5:00 pm. A mother who wants an hour of her own can take "
+                + LADIES + ", Monday to Friday, taught by a woman teacher, Karthika, in "
+                "person or online. If two of you would come to different batches, tell "
+                "us when you book.")),
 
-            ("Coming from Tambaram, Perungalathur or Selaiyur", para(
-                "SSM Nagar is in New Perungalathur, near the railway station, one stop "
-                "past Tambaram, so families from Tambaram and Selaiyur can come down the "
-                "GST Road or by train. "
-                + TAMB + " and " + PERU + " have the directions. On days when getting "
-                "everyone out is impossible, every batch is also taught live online.")
+            ("From Tambaram, Perungalathur or Selaiyur", para(
+                "SSM Nagar is in New Perungalathur, near the railway station, one stop past "
+                "Tambaram, so families from Tambaram and Selaiyur can come down the GST "
+                "Road or by train. " + TAMB + " and " + PERU + " have the directions. On "
+                "days when getting everyone out is impossible, every batch is also taught "
+                "live online.")
              + batches(bullets)),
 
             faq_section(l4_faq),
         ],
         "faq": l4_faq,
-        "related": ("yoga-classes-for-children-perungalathur.html",
-                    "Yoga classes for children in New Perungalathur",
-                    "Children practise with the grown-ups, not away from them."),
+        "related": ("kids-yoga-parent-guide.html",
+                    "Kids yoga: a parent's safe-start guide",
+                    "What to check before your child starts."),
     }
 
     return [w1, w2, w3, w4, l1, l2, l3, l4]

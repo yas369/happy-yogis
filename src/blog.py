@@ -1325,14 +1325,14 @@ TRANSLATED = {"how-often-should-you-do-yoga.html",
               "legs-up-the-wall-pose-after-gst-road-traffic.html",
               "wall-chair-pose-for-beginners-and-seniors.html",
               "savasana-how-to-really-rest.html",
-              "yoga-for-homemakers-ladies-batch.html",
-              "lady-yoga-teacher-what-to-ask.html",
-              "online-yoga-for-women-at-home-privacy.html",
-              "tell-your-yoga-teacher-about-health-privately.html",
-              "yoga-classes-for-selaiyur-in-person-or-online.html",
-              "yoga-for-college-students-tambaram.html",
-              "yoga-for-seniors-perungalathur.html",
-              "family-yoga-plans-tambaram-perungalathur-selaiyur.html"}
+              "women-only-yoga-classes-10am-batch.html",
+              "woman-yoga-teacher-women-only-batch.html",
+              "women-only-online-yoga-at-home.html",
+              "women-only-yoga-pcod-tell-your-teacher.html",
+              "yoga-selaiyur-women-children.html",
+              "yoga-near-tambaram-women-children.html",
+              "yoga-perungalathur-women-children.html",
+              "mother-and-child-yoga-family-plans.html"}
 
 import posts_more  # noqa: E402
 POSTS += posts_more.make(para, bullets, photo, qa, cite, DISCLAIMER)

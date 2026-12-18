@@ -41,6 +41,7 @@ def build():
 ## Key facts
 
 - Ladies-only batch: 10:00 to 11:00 am, Monday to Friday, at SSM Nagar, taught by {ssm['teacher']}. Women only. Join in person or live online.
+- Children: can join any batch except the 10:00 to 11:00 am women-only batch. There is no separate children's batch; they practise alongside the adults.
 - Centres: {plain(ssm['street'])}, Chennai {ssm['postal']} ({plain(ssm['access'])}; {plain(ssm['batches'])}; teacher {ssm['teacher']}). {plain(park['name'])}, {plain(park['street'])} ({plain(park['access'])}; {plain(park['batches'])}; teacher {park['teacher']}).
 - SSM Nagar is near Perungalathur railway station, one stop from Tambaram on the Chengalpattu suburban line, off the GST Road.
 - Opening hours: {plain(C.HOURS_TEXT)}. {plain(C.CLOSED_TEXT)}.
