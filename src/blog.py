@@ -1332,7 +1332,9 @@ TRANSLATED = {"how-often-should-you-do-yoga.html",
               "yoga-selaiyur-women-children.html",
               "yoga-near-tambaram-women-children.html",
               "yoga-perungalathur-women-children.html",
-              "mother-and-child-yoga-family-packs.html"}
+              "mother-and-child-yoga-family-packs.html",
+              "new-year-resolution-for-women-an-hour-for-yourself.html",
+              "new-year-resolutions-for-kids-one-small-habit.html"}
 
 import posts_more  # noqa: E402
 POSTS += posts_more.make(para, bullets, photo, qa, cite, DISCLAIMER)
@@ -1350,6 +1352,8 @@ import post_wall_poses  # noqa: E402
 POSTS += post_wall_poses.make(para, bullets, photo)
 import post_seo_dec18  # noqa: E402
 POSTS += post_seo_dec18.make(para, bullets, photo, qa)
+import post_new_year_2027  # noqa: E402
+POSTS += post_new_year_2027.make(para, bullets, photo, qa)
 
 
 if __name__ == "__main__":

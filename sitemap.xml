@@ -5,7 +5,7 @@
 
   <url>
     <loc>https://happyyogis.in/ta/index.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/index.html"/>
@@ -135,12 +135,20 @@
 
   <url>
     <loc>https://happyyogis.in/ta/blog.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/blog.html"/>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/blog.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/blog.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima14.jpeg</image:loc>
+      <image:title>கடற்கரையில் காலை வெளிச்சத்தில் ஒரு மாணவி இரு கைகளையும் தலைக்கு மேல் நீட்டுகிறார்</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima8.jpeg</image:loc>
+      <image:title>Happy Yogis வகுப்பில் குழந்தைகள் புஜங்காசனம் பயில்கிறார்கள்</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima10.jpeg</image:loc>
       <image:title>மகளிர் வகுப்பினர் பூனை–பசு நீட்சிப் பயிற்சி செய்கிறார்கள்</image:title>
@@ -504,8 +512,36 @@
   </url>
 
   <url>
+    <loc>https://happyyogis.in/ta/new-year-resolution-for-women-an-hour-for-yourself.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/new-year-resolution-for-women-an-hour-for-yourself.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/new-year-resolution-for-women-an-hour-for-yourself.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/new-year-resolution-for-women-an-hour-for-yourself.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima14.jpeg</image:loc>
+      <image:title>கடற்கரையில் காலை வெளிச்சத்தில் ஒரு மாணவி இரு கைகளையும் தலைக்கு மேல் நீட்டுகிறார்</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/ta/new-year-resolutions-for-kids-one-small-habit.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/new-year-resolutions-for-kids-one-small-habit.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/new-year-resolutions-for-kids-one-small-habit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/new-year-resolutions-for-kids-one-small-habit.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima8.jpeg</image:loc>
+      <image:title>Happy Yogis வகுப்பில் குழந்தைகள் புஜங்காசனம் பயில்கிறார்கள்</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://happyyogis.in/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/"/>
@@ -560,8 +596,8 @@
       <image:title>Surekha, yoga teacher at the Happy Yogis centre at Park 63, New Perungalathur</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://happyyogis.in/ima22.jpeg</image:loc>
-      <image:title>Three children folded forward together on one mat</image:title>
+      <image:loc>https://happyyogis.in/ima14.jpeg</image:loc>
+      <image:title>A student stretching both arms overhead in the morning light at the beach</image:title>
     </image:image>
     <image:image>
       <image:loc>https://happyyogis.in/ima46.jpeg</image:loc>
@@ -599,10 +635,6 @@
       <image:loc>https://happyyogis.in/ima13.jpeg</image:loc>
       <image:title>The Happy Yogis group photographed together at the beach session</image:title>
     </image:image>
-    <image:image>
-      <image:loc>https://happyyogis.in/ima14.jpeg</image:loc>
-      <image:title>A student stretching both arms overhead in the morning light at the beach</image:title>
-    </image:image>
   </url>
 
   <url>
@@ -635,7 +667,7 @@
 
   <url>
     <loc>https://happyyogis.in/blog.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/blog.html"/>
@@ -1038,6 +1070,34 @@
     <image:image>
       <image:loc>https://happyyogis.in/ima22.jpeg</image:loc>
       <image:title>Three children folded forward together on one mat</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/new-year-resolution-for-women-an-hour-for-yourself.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/new-year-resolution-for-women-an-hour-for-yourself.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/new-year-resolution-for-women-an-hour-for-yourself.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/new-year-resolution-for-women-an-hour-for-yourself.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima14.jpeg</image:loc>
+      <image:title>A student stretching both arms overhead in the morning light at the beach</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://happyyogis.in/new-year-resolutions-for-kids-one-small-habit.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://happyyogis.in/new-year-resolutions-for-kids-one-small-habit.html"/>
+    <xhtml:link rel="alternate" hreflang="ta-IN" href="https://happyyogis.in/ta/new-year-resolutions-for-kids-one-small-habit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyyogis.in/new-year-resolutions-for-kids-one-small-habit.html"/>
+    <image:image>
+      <image:loc>https://happyyogis.in/ima8.jpeg</image:loc>
+      <image:title>Children practising cobra pose in a class at Happy Yogis</image:title>
     </image:image>
   </url>
 
